@@ -45,7 +45,6 @@ and is not a programmer: reply in Spanish, short and plain.
 4. /donate in every language: `static/assets/donate/donate.js` and `page.js` still contain
    English strings (dialog messages, stats) that must move to the content files then.
 
-## Open questions for the owner
-
-- Bible Unlocked Steam URL (the card is a "coming soon" label without a link until then;
-  see the TODO in `content/en/pages/bible-unlocked.ts`).
+- Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
+- `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
+- No Cloudflare preview is connected yet; the owner wants one before publishing. Do not publish to the domain until they say so.

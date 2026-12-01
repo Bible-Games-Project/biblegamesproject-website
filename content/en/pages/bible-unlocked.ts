@@ -33,9 +33,8 @@ const page: Page = {
     {
       tone: "sand",
       blocks: [
-        { type: "cards", columns: 3, items: [
-          // TODO: the old site linked this to the page itself. Add the Steam link when the game has a Steam page.
-          { img: "bible-unlocked-steam", alt: "A teacher and children playing Bible Unlocked in a classroom", action: { text: "Add to your Steam wishlist", style: "soon" } },
+        { type: "cards", columns: 2, items: [
+          // The old site also had an "Add to your Steam wishlist" card; removed at the owner's request (no Steam version for now).
           { img: "bible-unlocked-android", alt: "Bible Unlocked gameplay: Jesus and the choices “Forgive someone today”, “Judge the crowd around you”, “Hold a grudge tightly”", href: STORE.bibleUnlockedAndroid, action: { text: "Play on Android", href: STORE.bibleUnlockedAndroid } },
           { img: "bible-unlocked-ios", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: STORE.bibleUnlockedIos, action: { text: "Play on iOS", href: STORE.bibleUnlockedIos } },
         ] },

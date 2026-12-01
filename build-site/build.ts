@@ -152,9 +152,16 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 fs.writeFileSync(path.join(DIST, "_redirects"), REDIRECTS.map(([from, to]) => `${from} ${to} 301`).join("\n") + "\n");
 
+// The *.pages.dev copies (previews) must never be indexed: only the real domain counts for Google.
 fs.writeFileSync(path.join(DIST, "_headers"), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
