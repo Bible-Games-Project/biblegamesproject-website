@@ -1,0 +1,51 @@
+# Bible Games Project website — notes for agents
+
+Static rebuild of biblegamesproject.com (it was on Google Sites). The owner writes in Spanish
+and is not a programmer: reply in Spanish, short and plain.
+
+## Build
+
+- `bun run build` → `dist/` (Cloudflare Pages: `dist/x.html` is served at `/x`).
+  It also writes `sitemap.xml`, `robots.txt`, `_redirects` (301s) and `_headers`, and fails
+  on an `<img>` without alt or a broken internal link.
+- `build-site/render.ts` is the one page template; `build-site/donate.ts` is /donate;
+  `build-site/build.ts` puts it together. Texts live in `content/en/` (pages, `ui.ts`,
+  `donate.ts`); shared links and facts in `content/site.ts`; image sizes in `content/images.json`.
+- Images: `node build-site/images.cjs <folder with originals> [ffmpeg path]` (run sharp with
+  node, it hangs under bun). Sources are listed in `build-site/image-sources.json`;
+  originals are only in `.cache/` (gitignored), re-download from the live site if missing.
+- `play` serves `index.html` for addresses without an extension: open `/page.html`, not `/page`.
+
+## Hard rules from the owner (SEO)
+
+- English URLs, texts, their order, links and H1/H2/H3 tags must stay exactly as on the old
+  site. Never change a tag or a text on your own: propose it and wait for a yes.
+- Never invent texts, figures or games. Only real images from the site; never generated
+  images for the games. If something is missing, ask.
+- Only the PayPal Client ID may be public; never a secret or API key in the repo.
+- Never touch the domain/DNS without asking.
+
+## Decisions already taken
+
+- Palette (approved): crimson #b3142e, amber #f5a524, ink #1a0b0d, paper #faf7f4, sand #f1ebe4
+  (full list at the top of `static/assets/site.css`). Fonts: Cormorant Garamond + Inter, self-hosted.
+- Canonical of `/christian-games-church-games` is `/` (same content).
+- 301s: `/game-2-the-lost-sheep` → `/the-lost-sheep`, `/game-3-true-christ` → `/true-christ`,
+  `/church-christian-game-development` → `/donate` (the game-development page was retired).
+- "Request a custom Bible game" banners removed; "Donate to support the mission" buttons go to `/donate`.
+
+## Phases
+
+1. English site (done, waiting for the owner's approval). After approval: explain DNS,
+   Search Console and sitemap step by step.
+2. Publish, then wait 2–3 weeks.
+3. 12 languages in folders `/es/ /fr/ /de/ /it/ /pt-br/ /pl/ /ru/ /ja/ /ko/ /tr/ /ar/ /zh-hans/`,
+   translated slugs proposed first, hreflang with x-default = en, language selector, no
+   auto-redirect, Arabic RTL. Add a language in `content/site.ts` (LANGUAGES) + `content/<code>/`.
+4. /donate in every language: `static/assets/donate/donate.js` and `page.js` still contain
+   English strings (dialog messages, stats) that must move to the content files then.
+
+## Open questions for the owner
+
+- Bible Unlocked Steam URL (the card is a "coming soon" label without a link until then;
+  see the TODO in `content/en/pages/bible-unlocked.ts`).

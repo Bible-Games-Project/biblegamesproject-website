@@ -1,0 +1,58 @@
+// Shapes of the content files in content/. Text fields may contain simple inline HTML
+// (<strong>, <em>, <a href>) exactly as on the original site.
+
+export type HeadingTag = "h1" | "h2" | "h3";
+
+/** A button or link label. href undefined = shown as a label, not a link. */
+export interface Action { text: string; href?: string; style?: "primary" | "outline" | "soon" | "light" }
+
+export type Block =
+  | { type: "heading"; tag: HeadingTag; html: string; center?: boolean }
+  | { type: "p"; html: string; center?: boolean; strong?: boolean; lead?: boolean }
+  | { type: "ul"; items: string[]; strong?: boolean }
+  | { type: "image"; img: string; alt: string; href?: string; shape?: "wide" | "square" }
+  | { type: "cards"; items: Card[]; columns?: 2 | 3 | 4 }
+  | { type: "gallery"; items: { img: string; alt: string; caption: string }[] }
+  | { type: "video"; youtube: string; title: string }
+  | { type: "social"; networks: string[] }
+  | { type: "actions"; items: Action[] };
+
+export interface Card {
+  img: string;
+  alt: string;
+  href?: string;          // link on the image
+  action?: Action;        // button under the image
+  title?: { tag: HeadingTag; html: string }; // heading after the button (shop)
+}
+
+export interface HeroLine { tag: HeadingTag | "p"; html: string; em?: boolean }
+
+export interface Hero {
+  img: string;            // key in content/images.json
+  alt: string;
+  lines: HeroLine[];
+  action?: Action;
+  focus?: string;         // CSS object-position for the background image
+}
+
+export interface Section {
+  tone?: "paper" | "sand" | "night" | "image";
+  bg?: string;            // image key for tone "image"
+  bgAlt?: string;
+  narrow?: boolean;       // text column width
+  blocks: Block[];
+}
+
+export interface Page {
+  id: string;             // stable id shared by every language (e.g. "kids")
+  slug: string;           // URL path without leading slash ("" = home)
+  title: string;          // <title>
+  description: string;    // meta description
+  breadcrumb: string;     // short name for BreadcrumbList
+  canonical?: string;     // id of the page this one is a duplicate of
+  game?: string;          // key in games (adds VideoGame structured data)
+  ogImage?: string;       // image key (defaults to the hero image)
+  hero: Hero;
+  sections: Section[];
+  sitemap?: boolean;      // default true
+}

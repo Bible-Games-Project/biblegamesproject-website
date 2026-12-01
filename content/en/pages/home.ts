@@ -1,0 +1,65 @@
+import type { Page } from "../../../build-site/types";
+import { STEAM } from "../../site";
+
+const home: Page = {
+  id: "home",
+  slug: "",
+  title: "Christian Games & Bible Games | Bible Games Project",
+  description: "Interactive Bible-based video games for kids, families, churches, and youth groups, made by Christian indie developers to bring the Bible to life through gameplay.",
+  breadcrumb: "Christian Games | Church Games",
+  hero: {
+    img: "home-true-christ-landscape",
+    alt: "Jesus walking along a sunny path among trees in the video game True Christ",
+    lines: [
+      { tag: "h1", html: "Christian Games" },
+      { tag: "h1", html: "| Church Games |" },
+      { tag: "h1", html: "Interactive Bible-based video games for kids, families, churches, and youth groups.", em: true },
+    ],
+  },
+  sections: [
+    {
+      narrow: true,
+      blocks: [
+        { type: "image", img: "pau-and-joan-sabe", alt: "Pau Sabé and Joan Sabé working on True Christ at their computers", shape: "wide" },
+        { type: "p", html: "We are Pau Sabé and Joan Sabé, <strong>Christian indie developers </strong>creating interactive Bible-based video games that bring the Bible to life through gameplay.", lead: true },
+        { type: "p", html: "<strong>Our mission is to help players explore Scripture</strong> through engaging Christian games designed for learning, reflection, and entertainment.", lead: true },
+      ],
+    },
+    {
+      tone: "sand",
+      blocks: [
+        { type: "p", html: "Featured Christian Games", strong: true, center: true, lead: true },
+        {
+          type: "cards",
+          columns: 3,
+          items: [
+            { img: "didactic-jesus-cover", alt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village", href: "/didactic-jesus", action: { text: "PLAY NOW", href: "/didactic-jesus" } },
+            { img: "the-lost-sheep-cover", alt: "The Lost Sheep cover: Jesus embracing a lamb among red trees", href: "/the-lost-sheep", action: { text: "PLAY NOW", href: "/the-lost-sheep" } },
+            { img: "bible-unlocked-cover", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "PLAY NOW", href: "/bible-unlocked" } },
+            { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", href: "/youth-group-games", action: { text: "COMING SOON", href: "/youth-group-games", style: "outline" } },
+            { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", href: "/bible-unlocked", action: { text: "COMING SOON", href: "/bible-games-for-adults", style: "outline" } },
+            { img: "bibledoo-cover", alt: "Bibledoo cover: a family playing a Bible board game at home", href: "/bible-games-for-kids", action: { text: "COMING SOON", href: "/bible-games-for-kids", style: "outline" } },
+            { img: "bible-trivia-run-cover", alt: "Bible Trivia Run cover: a white-bearded elder running past the game title", href: "/bible-trivia-run", action: { text: "PLAY NOW", href: "/bible-trivia-run" } },
+            { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "COMING SOON", href: STEAM.exodusSurvivors, style: "outline" } },
+            { img: "true-christ-cover", alt: "True Christ cover: Jesus walking along a sunny road toward a walled town", href: STEAM.trueChrist, action: { text: "ADD TO YOUR WISHLIST", href: STEAM.trueChrist } },
+          ],
+        },
+        { type: "actions", items: [{ text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" }] },
+      ],
+    },
+    {
+      tone: "night",
+      narrow: true,
+      blocks: [
+        { type: "p", html: "Our games can be used for: Sunday School lessons, Youth group activities, Family Bible study, Christian education.", strong: true, center: true, lead: true },
+        { type: "p", html: "Follow us for new Christian games, updates, and releases.", strong: true, center: true },
+        { type: "social", networks: ["tiktok", "instagram", "youtube", "patreon", "discord"] },
+      ],
+    },
+  ],
+};
+
+export default home;
+
+/** Same content at its old address; its canonical points to the home page. */
+export const homeAlias: Page = { ...home, id: "home-alias", slug: "christian-games-church-games", canonical: "home", sitemap: false };

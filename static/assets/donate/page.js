@@ -1,0 +1,165 @@
+/*
+ * Page content that comes from data files: the community statistics and the donation options
+ * in the support section. Donation checkout itself lives in donate.js. The "Our games" cards
+ * are written into the page when the site is built, and the scroll fade-in is in site.js.
+ */
+(function () {
+  'use strict';
+
+  var cfg = window.BGP_DONATE_CONFIG || {};
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  /* ---------- Donation options shown in the support section ---------- */
+
+  var money = function (n) {
+    return new Intl.NumberFormat('en-IE', { style: 'currency', currency: cfg.currency || 'EUR', maximumFractionDigits: 0 }).format(n);
+  };
+
+  var tierList = document.querySelector('[data-plan-tiers]');
+  if (tierList) {
+    (cfg.monthlyTiers || []).forEach(function (t, i) {
+      var li = el('li', t.recommended ? 'is-recommended' : '');
+      var btn = el('button', 'tiers__row');
+      btn.type = 'button';
+      btn.setAttribute('data-donate', '');
+      btn.dataset.mode = 'monthly';
+      btn.dataset.tier = String(i);
+      var amount = el('span', 'tiers__amount', money(t.amount));
+      amount.appendChild(el('small', null, '/month'));
+      btn.appendChild(amount);
+      var name = el('span', 'tiers__name', t.shortName || t.name);
+      if (t.recommended) name.appendChild(el('span', 'tiers__badge', 'Recommended'));
+      btn.appendChild(name);
+      li.appendChild(btn);
+      tierList.appendChild(li);
+    });
+  }
+
+  var amountBox = document.querySelector('[data-plan-amounts]');
+  if (amountBox) {
+    (cfg.oneTimeAmounts || []).forEach(function (n) {
+      var b = el('button', 'quick-amount', money(n));
+      b.type = 'button';
+      b.setAttribute('data-donate', '');
+      b.dataset.mode = 'once';
+      b.dataset.amount = String(n);
+      amountBox.appendChild(b);
+    });
+    var custom = el('button', 'quick-amount quick-amount--custom', 'Custom');
+    custom.type = 'button';
+    custom.setAttribute('data-donate', '');
+    custom.dataset.mode = 'once';
+    custom.dataset.custom = '1';
+    amountBox.appendChild(custom);
+  }
+
+  /* ---------- Community statistics ---------- */
+
+  /*
+   * data/stats.json holds, per platform, the figures it contributes to each statistic and the
+   * date they were last verified. A figure that is null is not included. See STATS.md.
+   */
+  var STATS = {
+    playersReached: { fields: ['players'] },
+    supporters: { fields: ['supporters', 'purchases'] },
+    totalContributions: { fields: ['contributions'], money: true },
+  };
+  var STALE_AFTER_MS = 2 * 24 * 60 * 60 * 1000; // a daily refresh that failed twice
+  var dateFmt = function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function toDate(v) { var d = v ? new Date(v) : null; return d && !isNaN(d) ? d : null; }
+
+  function loadStats() {
+    if (!window.fetch) return;
+    fetch('/data/stats.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(renderStats)
+      .catch(function () { /* keep the pending state; never show made-up numbers */ });
+  }
+
+  function renderStats(data) {
+    var platforms = (data && data.platforms) || {};
+    var currency = (data && data.currency) || 'EUR';
+    var now = Date.now();
+    var anyShown = false;
+    var stale = {};
+
+    Object.keys(STATS).forEach(function (key) {
+      var def = STATS[key];
+      var card = document.querySelector('[data-stat="' + key + '"]');
+      if (!card) return;
+      var total = 0;
+      var included = [];
+      Object.keys(platforms).forEach(function (id) {
+        var p = platforms[id] || {};
+        var used = false;
+        def.fields.forEach(function (field) {
+          if (!isNum(p[field])) return;
+          total += p[field];
+          used = true;
+          var asOf = toDate(p[field + 'AsOf']) || toDate(p.verifiedAt);
+          if (!asOf || now - asOf.getTime() > STALE_AFTER_MS) {
+            var name = p.name || id;
+            if (!stale[name] || (asOf && asOf < stale[name])) stale[name] = asOf || true;
+          }
+        });
+        if (used) included.push(p.name || id);
+      });
+      if (!included.length) return;
+
+      var format = def.money
+        ? function (n) { return new Intl.NumberFormat('en-IE', { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(n); }
+        : function (n) { return new Intl.NumberFormat('en-IE').format(n); };
+      card.classList.add('has-value');
+      countUp(card.querySelector('[data-value]'), Math.floor(total), format);
+      card.querySelector('[data-sources]').textContent = 'Includes ' + included.join(' · ');
+      anyShown = true;
+    });
+
+    if (!anyShown) return;
+    var updated = document.querySelector('[data-stats-updated]');
+    var updatedAt = toDate(data.updatedAt);
+    if (updated && updatedAt) updated.textContent = 'Last updated ' + dateFmt(updatedAt);
+
+    var staleBox = document.querySelector('[data-stats-stale]');
+    var names = Object.keys(stale);
+    if (staleBox && names.length) {
+      staleBox.textContent = names.map(function (name) {
+        return stale[name] === true
+          ? name + ' figures may be out of date.'
+          : name + ' figures were last verified on ' + dateFmt(stale[name]) + ' and may be out of date.';
+      }).join(' ');
+    }
+  }
+
+  function countUp(node, target, format) {
+    if (reduceMotion || typeof window.IntersectionObserver !== 'function') { node.textContent = format(target); return; }
+    node.textContent = format(0);
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      var start = null;
+      var duration = 1800;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        node.textContent = format(Math.round(target * eased));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }, { threshold: 0.5 });
+    io.observe(node);
+  }
+
+  loadStats();
+
+})();

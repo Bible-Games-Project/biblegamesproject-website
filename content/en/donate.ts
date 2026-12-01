@@ -1,0 +1,197 @@
+// Texts of the donation page (/donate), word for word from the supporter page.
+// The template is build-site/donate.ts. Translations (phase 4) copy this file.
+// Messages shown by the PayPal dialog itself are still in static/assets/donate/donate.js and page.js.
+
+export default {
+  slug: "donate",
+  title: "Bible Games Project — Bringing Faith to Life Through Games",
+  description: "Bible Games Project creates meaningful Christian video games that inspire, educate and bring people closer to the Bible. Discover our games and support our mission.",
+  ogTitle: "Bringing Faith to Life Through Games — Bible Games Project",
+  ogDescription: "Christian video games inspired by the Bible. Discover our games and support our mission.",
+  breadcrumb: "Donate",
+
+  hero: {
+    eyebrow: "Independent Christian video games",
+    h1: "Bringing Faith to Life <em>Through Games.</em>",
+    lead: "We create meaningful Christian games that inspire, educate and bring people closer to the Bible and the Christian faith.",
+    support: "Support Our Mission",
+    explore: "Explore Our Games",
+    readMore: "Read more",
+  },
+
+  community: {
+    eyebrow: "Our community",
+    h2: "A Growing Community of Players and Supporters",
+    stats: [
+      { key: "playersReached", label: "Players reached", desc: "People who have experienced the Bible and the Christian faith by playing our games." },
+      { key: "supporters", label: "Supporters", desc: "People who have contributed to making Bible Games Project possible." },
+      { key: "totalContributions", label: "Community contributions", desc: "The total financial support received from our community." },
+    ],
+    pending: "Verified figures will be published here soon.",
+    methodSummary: "How we count",
+    methodHtml: `<h3>Players reached</h3>
+              <p>Platforms report different things: <em>downloads</em> (every time a game is fetched, including re-downloads), <em>installations</em> (one per device), <em>active users</em> (people playing in a given month), <em>activated copies</em> (Steam keys) and <em>players</em> (accounts that actually launched the game). To count people reached, we use the figure closest to “one person, one game” on each platform:</p>
+              <ul>
+                <li><strong>Google Play</strong> — devices that installed the game for the first time. Updates and re-installs on the same device are excluded. Google no longer reports first installs per account, so someone with a phone and a tablet counts twice.</li>
+                <li><strong>App Store</strong> — first-time downloads. Apple counts these once per Apple ID; re-downloads and updates are excluded.</li>
+                <li><strong>Steam</strong> — lifetime unique users from Steamworks: Steam accounts that actually played the game.</li>
+              </ul>
+              <p>Google, Apple and Valve never tell us who their players are, so we cannot recognise the same person on two platforms or in two of our games. We add the platforms together and say so here, rather than claim to count unique people. Monthly active users are not added, because they measure who is playing now, not how many people we have reached.</p>
+
+              <h3>Supporters</h3>
+              <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted once as a supporter and once as a purchase.</p>
+
+              <h3>Community contributions</h3>
+              <p>The money the project actually receives, in euros. PayPal donations and monthly support are counted after PayPal's fees, refunds and chargebacks. Store sales are counted as the developer's share after Google's, Apple's or Valve's commission, taxes withheld by the store and refunds. Every transaction is counted once, by its transaction or order ID. Amounts in other currencies are converted with the European Central Bank reference rate of the day of the transaction or report.</p>
+
+              <h3>Updates</h3>
+              <p>The figures come from the official reports of PayPal, Google Play Console, App Store Connect and Steamworks, refreshed once a day. Store earnings reports are monthly, so the latest month's sales may appear a few weeks later. If a platform cannot be reached, we keep its last verified figure and mark it as possibly out of date. We never estimate or round up.</p>`,
+  },
+
+  games: {
+    eyebrow: "Our games",
+    h2: "The Games Behind the Mission",
+    lead: "Each of our games brings a part of the Bible and the Christian faith to life, for children, families and players of all ages.",
+    /** "{game} on {store}" for screen readers. */
+    linkLabel: "{game} on {store} (opens in a new tab)",
+    /** Statuses as shown on the badge; `kind` picks the colour of its dot. */
+    status: {
+      released: { text: "Released", kind: "released" },
+      dev: { text: "In development", kind: "dev" },
+      upcoming: { text: "Upcoming", kind: "soon" },
+    },
+    // Same games, order, descriptions and links as the supporter page. Images are real
+    // artwork from this website (never generated images).
+    items: [
+      {
+        title: "TRUE CHRIST",
+        description: "A 3D adventure through the life of Jesus that explores both His humanity and His divinity, including His miracles, healings and exorcisms.",
+        status: "upcoming",
+        image: "home-true-christ-landscape",
+        imageAlt: "Jesus walking along a sunny path among trees in the video game True Christ",
+        links: [{ label: "Steam", url: "https://store.steampowered.com/app/4244150/True_Christ/" }],
+      },
+      {
+        title: "Eden to Heaven",
+        description: "",
+        status: "",
+        image: "eden-to-heaven-cover",
+        imageAlt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross",
+        links: [],
+      },
+      {
+        title: "Bibledoo",
+        description: "",
+        status: "",
+        image: "kids-hero-bibledoo-family",
+        imageAlt: "A family playing the Bibledoo Bible board game together at home",
+        links: [],
+      },
+      {
+        title: "The Lost Sheep",
+        description: "Based on the parable of the lost sheep: two parallel stories, a lost sheep searching for its way home and a man finding forgiveness and a new life in Jesus.",
+        status: "released",
+        image: "the-lost-sheep-landscape",
+        imageAlt: "The lost sheep crossing a snowy landscape under the northern lights in The Lost Sheep game",
+        links: [
+          { label: "Steam", url: "https://store.steampowered.com/app/2298350/The_Lost_Sheep/" },
+          { label: "App Store", url: "https://apps.apple.com/app/the-lost-sheep-bible-game/id6740145333" },
+          { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.JoanSabe.TheLostSheep" },
+        ],
+      },
+      {
+        title: "Didactic Jesus",
+        description: "A free role-playing game about the life of Jesus. Play as Jesus, Mary, Joseph, the Wise Men and the Apostles while a teacher explains each moment of the Gospel.",
+        status: "released",
+        image: "didactic-jesus-cover",
+        imageAlt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village",
+        links: [
+          { label: "Steam", url: "https://store.steampowered.com/app/2138140/Didactic_Jesus_Game/" },
+          { label: "Google Play (demo)", url: "https://play.google.com/store/apps/details?id=com.biblegamesproject.didacticjesusgame" },
+        ],
+      },
+      {
+        title: "The Lady of Lourdes",
+        description: "Walk with Bernadette through the eighteen apparitions at the Grotto of Massabielle, Lourdes, 1858.",
+        status: "dev",
+        image: "/assets/donate/the-lady-of-lourdes.webp",
+        imageAlt: "Pixel-art scene from The Lady of Lourdes: Bernadette kneels before the Grotto, where Our Lady appears in white and blue.",
+        links: [],
+      },
+    ],
+  },
+
+  why: {
+    eyebrow: "Why support us?",
+    h2: "Every Contribution Makes a Difference",
+    lead: "Your support helps us create, improve and publish Christian video games, making the Bible and the Christian faith accessible to more people around the world.",
+    reasons: [
+      { icon: "controller", h3: "New Christian games", p: "Develop new games for children, families and players of all ages." },
+      { icon: "book", h3: "More Bible stories", p: "Turn more stories from Scripture into adventures people play and remember." },
+      { icon: "star", h3: "Better existing games", p: "Keep improving our games with fixes, polish and new content." },
+      { icon: "music", h3: "Art, music &amp; sound", p: "Create the artwork, music and sound that make each world feel alive." },
+      { icon: "globe", h3: "More languages", p: "Translate our games so families around the world can play them." },
+    ],
+    goesSummary: "Where Your Support Goes",
+    goesIntro: "Every contribution is spent on making and sharing our games:",
+    goesList: ["Game development", "Art, animation and visual effects", "Music and sound", "Translations", "Testing and optimization", "Publishing and maintenance"],
+  },
+
+  mission: {
+    imageAlt: "A stone house with a warm lamp in the window under a starry sky, with sheep resting nearby.",
+    eyebrow: "Who we are",
+    h2: "Two Brothers, One Mission",
+    paragraphs: [
+      "We are <strong>Pau and Joan Sabé</strong>, two brothers who started Bible Games Project with a simple wish: to make the Bible and the Christian faith more accessible through games that are fun to play and meaningful to remember.",
+      "We make our games for children, families and people around the world. We believe a game can be a beautiful way to walk alongside the people of the Bible, understand their faith and carry its message into everyday life.",
+    ],
+    signature: "— Pau &amp; Joan",
+  },
+
+  support: {
+    eyebrow: "Support our mission",
+    h2: "Help Us Create More Games",
+    lead: "Your contribution helps us keep creating, improving and publishing Christian video games. No account needed.",
+    monthly: {
+      kicker: "Monthly support",
+      h3: "Walk with us every month",
+      text: "Regular support lets us plan ahead and keep building new games.",
+      button: "Become a Monthly Supporter",
+      fine: "Cancel anytime from your PayPal account.",
+    },
+    once: {
+      kicker: "One-time donation",
+      h3: "Give once, any amount",
+      text: "Every contribution, no matter how small, helps us share the message of the Bible.",
+      button: "Donate",
+      fine: "Pay with PayPal or with a card.",
+    },
+    secure: "Payments are handled securely by PayPal. We never see your card or bank details.",
+    noscript: "Donate with PayPal",
+  },
+
+  footerNote: "Donations are processed securely by PayPal.",
+
+  dialog: {
+    close: "Close",
+    eyebrow: "Support our mission",
+    title: "Your contribution",
+    typeLabel: "Donation type",
+    once: "One-time",
+    monthly: "Monthly",
+    amountLabel: "Amount",
+    customPlaceholder: "Enter an amount",
+    customLabel: "Custom amount in euros",
+    monthlyLabel: "Monthly level",
+    monthlyFine: "Billed monthly by PayPal. Cancel anytime from your PayPal account.",
+    continue: "Continue with PayPal",
+    continueFine: "No account needed on our site. PayPal handles the payment securely.",
+    back: "Change amount",
+    payEyebrow: "Secure checkout",
+    payFine: "Choose how you want to pay. PayPal will open in a secure window.",
+    loading: "Loading PayPal…",
+    thanks: "Thank you!",
+    receipt: "PayPal will send a receipt to your email.",
+    backHome: "Back to Bible Games Project",
+  },
+};

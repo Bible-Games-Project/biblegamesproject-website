@@ -1,0 +1,445 @@
+{
+ "logo-flame": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   64,
+   192,
+   512
+  ]
+ },
+ "home-true-christ-landscape": {
+  "w": 1152,
+  "h": 648,
+  "widths": [
+   960,
+   1152
+  ],
+  "og": "/assets/img/home-true-christ-landscape-og.jpg",
+  "video": "/assets/video/home-true-christ-landscape.mp4"
+ },
+ "pau-and-joan-sabe": {
+  "w": 1280,
+  "h": 712,
+  "widths": [
+   640,
+   1280
+  ]
+ },
+ "didactic-jesus-cover": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "the-lost-sheep-cover": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "bible-unlocked-cover": {
+  "w": 748,
+  "h": 748,
+  "widths": [
+   480,
+   748
+  ]
+ },
+ "eden-to-heaven-cover": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "testalume-cover": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-cover": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bible-trivia-run-cover": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "exodus-survivors-cover": {
+  "w": 1254,
+  "h": 1254,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "true-christ-cover": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "kids-hero-bibledoo-family": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   960,
+   1600,
+   1672
+  ],
+  "og": "/assets/img/kids-hero-bibledoo-family-og.jpg"
+ },
+ "bibledoo-dominoes": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-guess-who": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-puzzle": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-game-of-the-goose": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-parcheesi": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-what-came-first": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-memory": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bibledoo-drag-and-drop": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "kids-child-with-tablet": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   540,
+   1080
+  ]
+ },
+ "youth-hero-group-playing": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   960,
+   1536
+  ],
+  "og": "/assets/img/youth-hero-group-playing-og.jpg"
+ },
+ "true-christ-gameplay": {
+  "w": 800,
+  "h": 422,
+  "widths": [
+   640,
+   800
+  ],
+  "video": "/assets/video/true-christ-gameplay.mp4"
+ },
+ "true-christ-cover-desert": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "bible-unlocked-cover-2": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "the-lost-sheep-cover-2": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "didactic-jesus-cover-2": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "adults-hero-playing": {
+  "w": 1536,
+  "h": 1024,
+  "widths": [
+   960,
+   1536
+  ],
+  "og": "/assets/img/adults-hero-playing-og.jpg"
+ },
+ "sunday-school-hero-class": {
+  "w": 1774,
+  "h": 887,
+  "widths": [
+   960,
+   1600,
+   1774
+  ],
+  "og": "/assets/img/sunday-school-hero-class-og.jpg"
+ },
+ "the-lost-sheep-cover-3": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "didactic-jesus-cover-3": {
+  "w": 1000,
+  "h": 1000,
+  "widths": [
+   480,
+   960
+  ],
+  "og": "/assets/img/didactic-jesus-cover-3-og.jpg"
+ },
+ "didactic-jesus-hero": {
+  "w": 1600,
+  "h": 400,
+  "widths": [
+   960,
+   1600
+  ],
+  "og": "/assets/img/didactic-jesus-hero-og.jpg"
+ },
+ "didactic-jesus-windows-mac": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "didactic-jesus-android": {
+  "w": 1280,
+  "h": 1280,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "didactic-jesus-ios": {
+  "w": 1280,
+  "h": 1280,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "the-lost-sheep-landscape": {
+  "w": 1152,
+  "h": 648,
+  "widths": [
+   960,
+   1152
+  ],
+  "og": "/assets/img/the-lost-sheep-landscape-og.jpg",
+  "video": "/assets/video/the-lost-sheep-landscape.mp4"
+ },
+ "the-lost-sheep-windows-mac": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "the-lost-sheep-android": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "the-lost-sheep-ios": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bible-unlocked-hero": {
+  "w": 1232,
+  "h": 706,
+  "widths": [
+   960,
+   1232
+  ],
+  "og": "/assets/img/bible-unlocked-hero-og.jpg"
+ },
+ "true-christ-gameplay-square": {
+  "w": 447,
+  "h": 450,
+  "widths": [
+   447
+  ],
+  "video": "/assets/video/true-christ-gameplay-square.mp4"
+ },
+ "bible-unlocked-steam": {
+  "w": 887,
+  "h": 887,
+  "widths": [
+   480,
+   887
+  ]
+ },
+ "bible-unlocked-android": {
+  "w": 1280,
+  "h": 1280,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bible-unlocked-ios": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "bible-trivia-run-hero": {
+  "w": 1672,
+  "h": 941,
+  "widths": [
+   960,
+   1600,
+   1672
+  ],
+  "og": "/assets/img/bible-trivia-run-hero-og.jpg"
+ },
+ "bible-trivia-run-steam": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bible-trivia-run-android": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "bible-trivia-run-ios": {
+  "w": 1024,
+  "h": 1024,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "true-christ-hero": {
+  "w": 2048,
+  "h": 661,
+  "widths": [
+   960,
+   1600,
+   2048
+  ],
+  "og": "/assets/img/true-christ-hero-og.jpg"
+ },
+ "true-christ-steam": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "true-christ-android": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ },
+ "true-christ-ios": {
+  "w": 512,
+  "h": 512,
+  "widths": [
+   480,
+   512
+  ]
+ }
+}

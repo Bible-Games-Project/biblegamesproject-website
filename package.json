@@ -1,0 +1,13 @@
+{
+  "name": "biblegamesproject-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build-site/build.ts",
+    "images": "node build-site/images.cjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0",
+    "simple-icons": "^16.39.0"
+  }
+}
