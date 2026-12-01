@@ -49,4 +49,4 @@ and is not a programmer: reply in Spanish, short and plain.
 
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
-- No Cloudflare preview is connected yet; the owner wants one before publishing. Do not publish to the domain until they say so.
+- Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
