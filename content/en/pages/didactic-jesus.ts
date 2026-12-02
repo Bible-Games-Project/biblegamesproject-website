@@ -49,8 +49,6 @@ const page: Page = {
         { type: "ul", items: ["Parables and teachings", "Key biblical moments", "Moral and spiritual lessons", "Interactive storytelling"] },
         { type: "p", html: "Key Features", strong: true },
         { type: "ul", items: ["Christian story-driven gameplay", "Focus on the teachings of Jesus", "Interactive Bible-based experience", "Educational and reflective content", "Suitable for kids, youth, and adults"] },
-        { type: "p", html: "Who Is Didactic Jesus For?", strong: true },
-        { type: "ul", items: forList },
         { type: "heading", tag: "h3", html: "Christian Bible Game About Jesus" },
         { type: "p", html: "This Christian video game is designed for:" },
         { type: "ul", items: forList },

@@ -46,10 +46,15 @@ const page: Page = {
       ],
     },
     {
-      narrow: true,
       blocks: [
-        { type: "heading", tag: "h2", html: "FEATURED GAMES (SOLO KIDS-SAFE)", center: true },
+        { type: "heading", tag: "h2", html: "Featured Games (Kids-Safe)", center: true },
         { type: "p", html: "This section features Christian games that are appropriate for children, including story-driven adventures, educational experiences, and Bible-based interactive games.", strong: true, center: true },
+        // Games whose own pages say they are for kids (added 2026-12-02: the old site had no games here).
+        { type: "cards", columns: 3, items: [
+          { img: "didactic-jesus-cover", alt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village", href: "/didactic-jesus", action: { text: "PLAY NOW", href: "/didactic-jesus" } },
+          { img: "the-lost-sheep-cover", alt: "The Lost Sheep cover: Jesus embracing a lamb among red trees", href: "/the-lost-sheep", action: { text: "PLAY NOW", href: "/the-lost-sheep" } },
+          { img: "bible-unlocked-cover", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "PLAY NOW", href: "/bible-unlocked" } },
+        ] },
       ],
     },
     {

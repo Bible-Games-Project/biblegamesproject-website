@@ -48,6 +48,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -235,6 +236,7 @@ a.btn:active { transform: translateY(0); }
 .section strong { font-weight: 600; color: var(--ink); }
 .section--night strong, .section--image strong { color: var(--white); }
 .is-center { text-align: center; }
+p.is-center { max-width: 46rem; margin-left: auto; margin-right: auto; }
 .lead { font-size: clamp(1.1rem, 1.8vw, 1.28rem); line-height: 1.65; }
 /* A bold lead paragraph used as a small title on the old site ("Featured Christian Games"). */
 .lead--title { font-family: var(--serif); font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.2; }
@@ -355,12 +357,18 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 @media (max-width: 600px) {
   body { font-size: 1rem; }
   .container, .container--narrow { width: calc(100% - 2.5rem); }
-  .topbar { font-size: .74rem; }
+  .topbar { font-size: .7rem; line-height: 1.4; }
+  .topbar p { padding: .4rem 0; }
   .brand span { font-size: 1.3rem; }
   .brand img { width: 2.1rem; height: 2.1rem; }
   .page-hero { min-height: 26rem; }
   .page-hero .btn { width: 100%; }
-  .cards, .cards--2, .cards--4 { grid-template-columns: 1fr; gap: 1.1rem; }
+  /* Two games per row on phones, so the lists stay short. */
+  .cards, .cards--2, .cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  .card { border-radius: 14px; }
+  .card__body { padding: .7rem .7rem .85rem; gap: .6rem; }
+  .card__body .btn { padding: .7rem .5rem; font-size: .74rem; letter-spacing: .02em; line-height: 1.25; min-height: 2.9rem; }
+  .section .card__title { font-size: 1.2rem; }
   .card.reveal:nth-child(n), .gallery .reveal:nth-child(n) { animation-delay: 0s; }
   .gallery { gap: .9rem; }
   .gallery figcaption { font-size: 1.15rem; }

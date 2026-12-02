@@ -15,6 +15,8 @@ const home: Page = {
       { tag: "h1", html: "| Church Games |" },
       { tag: "h1", html: "Interactive Bible-based video games for kids, families, churches, and youth groups.", em: true },
     ],
+    // Added at the owner's request (2026-12-02).
+    action: { text: "See our games", href: "#games", style: "primary" },
   },
   sections: [
     {
@@ -26,6 +28,7 @@ const home: Page = {
       ],
     },
     {
+      id: "games",
       tone: "sand",
       blocks: [
         { type: "p", html: "Featured Christian Games", strong: true, center: true, lead: true },
@@ -37,7 +40,7 @@ const home: Page = {
             { img: "the-lost-sheep-cover", alt: "The Lost Sheep cover: Jesus embracing a lamb among red trees", href: "/the-lost-sheep", action: { text: "PLAY NOW", href: "/the-lost-sheep" } },
             { img: "bible-unlocked-cover", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "PLAY NOW", href: "/bible-unlocked" } },
             { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", href: "/youth-group-games", action: { text: "COMING SOON", href: "/youth-group-games", style: "outline" } },
-            { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", href: "/bible-unlocked", action: { text: "COMING SOON", href: "/bible-games-for-adults", style: "outline" } },
+            { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", href: "/bible-games-for-adults", action: { text: "COMING SOON", href: "/bible-games-for-adults", style: "outline" } },
             { img: "bibledoo-cover", alt: "Bibledoo cover: a family playing a Bible board game at home", href: "/bible-games-for-kids", action: { text: "COMING SOON", href: "/bible-games-for-kids", style: "outline" } },
             { img: "bible-trivia-run-cover", alt: "Bible Trivia Run cover: a white-bearded elder running past the game title", href: "/bible-trivia-run", action: { text: "PLAY NOW", href: "/bible-trivia-run" } },
             { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "COMING SOON", href: STEAM.exodusSurvivors, style: "outline" } },

@@ -25,7 +25,7 @@ const page: Page = {
         { type: "heading", tag: "h2", html: "About True Christ" },
         { type: "p", html: "True Christ is a Christian video game inspired by the life and teachings of Jesus." },
         { type: "p", html: "It combines interactive storytelling and survival-style gameplay elements to create a unique experience that explores both the human and divine aspects of Christ." },
-        { type: "p", html: "Is a Bible-based video game that allows players to experience a narrative inspired by the life of Jesus." },
+        { type: "p", html: "It is a Bible-based video game that allows players to experience a narrative inspired by the life of Jesus." },
         { type: "p", html: "Through interactive gameplay, players explore themes such as faith, sacrifice, healing, and spiritual purpose." },
         { type: "image", img: "true-christ-gameplay-square", alt: "Gameplay of True Christ: Jesus climbing a rocky cliff", href: STEAM.trueChrist, shape: "square" },
       ],

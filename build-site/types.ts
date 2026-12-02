@@ -36,6 +36,7 @@ export interface Hero {
 }
 
 export interface Section {
+  id?: string;            // anchor (e.g. "games" for /#games)
   tone?: "paper" | "sand" | "night" | "image";
   bg?: string;            // image key for tone "image"
   bgAlt?: string;

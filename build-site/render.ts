@@ -135,7 +135,7 @@ function section(s: Section, ctx: Ctx): string {
   const tone = s.tone ?? "paper";
   const bg = s.bg ? picture(s.bg, { alt: s.bgAlt ?? "", sizes: "100vw", cls: "section__bg", ctx }) : "";
   const narrow = s.narrow ?? false;
-  return `<section class="section section--${tone}">${bg}<div class="container${narrow ? " container--narrow" : ""} flow">${s.blocks.map((b) => block(b, ctx, narrow)).join("\n")}</div></section>`;
+  return `<section class="section section--${tone}"${s.id ? ` id="${s.id}"` : ""}>${bg}<div class="container${narrow ? " container--narrow" : ""} flow">${s.blocks.map((b) => block(b, ctx, narrow)).join("\n")}</div></section>`;
 }
 
 function hero(h: Hero, ctx: Ctx): string {
