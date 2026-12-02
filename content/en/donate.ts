@@ -151,7 +151,7 @@ export default {
       },
       {
         title: "Testalume",
-        description: "",
+        description: "A fun way to learn the Bible a little every day, with short lessons and questions.",
         status: "upcoming",
         image: "testalume-cover",
         imageAlt: "Testalume cover: a smiling flame character with three crosses on a hill",
