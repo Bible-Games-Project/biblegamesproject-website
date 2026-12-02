@@ -68,7 +68,7 @@ export default {
       },
       {
         title: "Eden to Heaven",
-        description: "",
+        description: "A top-down 2D RPG through all the stories of the Bible.",
         status: "dev",
         image: "eden-to-heaven-cover",
         imageAlt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross",
@@ -77,7 +77,7 @@ export default {
       },
       {
         title: "Exodus Survivors",
-        description: "",
+        description: "A roguelike in which Moses fights Ramesses and the Egyptian soldiers to free his people, unlocking plagues and champions along the way.",
         status: "dev",
         image: "exodus-survivors-cover",
         imageAlt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea",
@@ -147,15 +147,6 @@ export default {
         image: "bibledoo-cover",
         imageAlt: "Bibledoo cover: a family playing a Bible board game at home",
         href: "/bible-games-for-kids",
-        links: [],
-      },
-      {
-        title: "The Lady of Lourdes",
-        description: "Walk with Bernadette through the eighteen apparitions at the Grotto of Massabielle, Lourdes, 1858.",
-        status: "",
-        image: "/assets/donate/the-lady-of-lourdes.webp",
-        imageAlt: "Pixel-art scene from The Lady of Lourdes: Bernadette kneels before the Grotto, where Our Lady appears in white and blue.",
-        href: "",
         links: [],
       },
       {

@@ -60,3 +60,6 @@ and is not a programmer: reply in Spanish, short and plain.
   `paypalClientId` and the plan IDs in `static/assets/donate/config.js` are filled in.
 - Counter bot (planned): a daily GitHub Action that writes `static/data/stats.json` and commits it;
   read-only keys only as GitHub secrets. Steam lifetime users have no API: entered by hand.
+- The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
+  only used to draft /donate. Everything about the website is managed here. `tools/donate-stats/`
+  mentioned in `docs/donate/` lives in that other repo: build the counter bot in this repo.
