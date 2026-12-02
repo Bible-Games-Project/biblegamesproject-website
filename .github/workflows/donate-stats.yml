@@ -1,0 +1,54 @@
+name: Donate statistics (daily)
+
+# Every morning: reads PayPal, Steam, Google Play and App Store, writes static/data/stats.json,
+# commits it if a figure changed and redeploys the site. Keys are GitHub secrets (Settings →
+# Secrets and variables → Actions); a platform without its secrets is skipped.
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: donate-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Read the platforms
+        env:
+          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+          PAYPAL_SECRET: ${{ secrets.PAYPAL_SECRET }}
+          STEAM_FINANCIAL_API_KEY: ${{ secrets.STEAM_FINANCIAL_API_KEY }}
+          GOOGLE_PLAY_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT }}
+          GOOGLE_PLAY_BUCKET: ${{ secrets.GOOGLE_PLAY_BUCKET }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_VENDOR_NUMBER: ${{ secrets.ASC_VENDOR_NUMBER }}
+        run: bun tools/donate-stats/run.ts
+
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add static/data/stats.json tools/donate-stats/state
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "bgp-stats-bot"
+          git config user.email "bgp-stats-bot@users.noreply.github.com"
+          git commit -m "Update donate statistics"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # A push made with the workflow token does not start other workflows: start the deploy.
+          gh workflow run preview-deploy.yml --ref main || echo "::warning::Could not start the preview deploy"

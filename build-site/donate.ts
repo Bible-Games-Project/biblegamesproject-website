@@ -45,7 +45,7 @@ function hasStats(): boolean {
   try {
     const data = JSON.parse(fs.readFileSync(path.join(import.meta.dir, "../static/data/stats.json"), "utf8"));
     return Object.values<Record<string, unknown>>(data.platforms ?? {}).some((p) =>
-      ["players", "supporters", "purchases", "contributions"].some((k) => typeof p[k] === "number"));
+      ["players", "supporters", "purchases", "monthlySupporters", "monthlyAmount"].some((k) => typeof p[k] === "number"));
   } catch { return false; }
 }
 
@@ -111,6 +111,12 @@ ${c.stats
 <p class="stat__sources" data-sources></p>
 </article>`)
   .join("\n")}
+</div>
+<div class="goal reveal" data-goal${c.goal.amount ? ` data-goal-amount="${c.goal.amount}"` : ""} hidden>
+<p class="goal__title">${c.goal.title}${c.goal.purpose ? ` <span>· ${c.goal.purpose}</span>` : ""}</p>
+<p class="goal__amount"><strong data-goal-value></strong> <span>${c.goal.amount ? c.goal.ofGoal.replace("{goal}", `€${c.goal.amount}`) : c.goal.perMonth}</span></p>
+${c.goal.amount ? `<div class="goal__bar" role="progressbar" aria-label="${c.goal.title}" aria-valuemin="0" aria-valuemax="${c.goal.amount}" aria-valuenow="0" data-goal-bar><span></span></div>` : ""}
+<a class="btn btn--primary goal__cta" href="#support">${c.goal.cta}</a>
 </div>
 <div class="stats__foot reveal">
 <p class="stats__updated" data-stats-updated>${c.pending}</p>

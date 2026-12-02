@@ -28,8 +28,19 @@ export default {
     stats: [
       { key: "playersReached", label: "Players reached", desc: "People who have experienced the Bible and the Christian faith by playing our games." },
       { key: "supporters", label: "Supporters", desc: "People who have contributed to making Bible Games Project possible." },
-      { key: "totalContributions", label: "Community contributions", desc: "The total financial support received from our community." },
+      // The owner wants to encourage monthly support most (2026-12-02), so the third figure is
+      // monthly supporters instead of the money total (still computed, see STATS.md).
+      { key: "monthlySupporters", label: "Monthly supporters", desc: "People who support our work every month." },
     ],
+    /** Monthly support bar. goal: euros per month, null until the owner sets it (then only the amount shows). */
+    goal: {
+      amount: null as number | null,
+      title: "Monthly support",
+      purpose: "",
+      ofGoal: "of {goal} per month",
+      perMonth: "per month from our monthly supporters",
+      cta: "Become a monthly supporter",
+    },
     pending: "Verified figures will be published here soon.",
     methodSummary: "How we count",
     methodHtml: `<h3>Players reached</h3>
@@ -37,18 +48,18 @@ export default {
               <ul>
                 <li><strong>Google Play</strong> — devices that installed the game for the first time. Updates and re-installs on the same device are excluded. Google no longer reports first installs per account, so someone with a phone and a tablet counts twice.</li>
                 <li><strong>App Store</strong> — first-time downloads. Apple counts these once per Apple ID; re-downloads and updates are excluded.</li>
-                <li><strong>Steam</strong> — lifetime unique users from Steamworks: Steam accounts that actually played the game.</li>
+                <li><strong>Steam</strong> — lifetime unique users from Steamworks: Steam accounts that actually played the game. Steam offers no automatic way to read this figure, so we copy it from Steamworks by hand and show its date.</li>
               </ul>
               <p>Google, Apple and Valve never tell us who their players are, so we cannot recognise the same person on two platforms or in two of our games. We add the platforms together and say so here, rather than claim to count unique people. Monthly active users are not added, because they measure who is playing now, not how many people we have reached.</p>
 
               <h3>Supporters</h3>
-              <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted once as a supporter and once as a purchase.</p>
+              <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. We add the people who supported us on Patreon, as reported by Patreon. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted once as a supporter and once as a purchase.</p>
 
-              <h3>Community contributions</h3>
-              <p>The money the project actually receives, in euros. PayPal donations and monthly support are counted after PayPal's fees, refunds and chargebacks. Store sales are counted as the developer's share after Google's, Apple's or Valve's commission, taxes withheld by the store and refunds. Every transaction is counted once, by its transaction or order ID. Amounts in other currencies are converted with the European Central Bank reference rate of the day of the transaction or report.</p>
+              <h3>Monthly supporters</h3>
+              <p>People whose monthly support through PayPal was paid in the last 35 days, each counted once, plus our current paying members on Patreon. The monthly amount is what they give each month, before fees. Amounts in other currencies are converted with the European Central Bank reference rate of the day of the payment.</p>
 
               <h3>Updates</h3>
-              <p>The figures come from the official reports of PayPal, Google Play Console, App Store Connect and Steamworks, refreshed once a day. Store earnings reports are monthly, so the latest month's sales may appear a few weeks later. If a platform cannot be reached, we keep its last verified figure and mark it as possibly out of date. We never estimate or round up.</p>`,
+              <p>The figures come from the official reports of PayPal, Google Play Console, App Store Connect and Steamworks, refreshed once a day. Some store reports are published a few days late, so the latest days may appear later. If a platform cannot be reached, we keep its last verified figure and mark it as possibly out of date. We never estimate or round up.</p>`,
   },
 
   /** What the brothers are making right now (owner, 2026-12-02: True Christ, Eden to Heaven, Exodus Survivors). */

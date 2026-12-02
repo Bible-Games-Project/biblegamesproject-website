@@ -60,8 +60,13 @@ and is not a programmer: reply in Spanish, short and plain.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` and the plan IDs in `static/assets/donate/config.js` are filled in.
-- Counter bot (planned): a daily GitHub Action that writes `static/data/stats.json` and commits it;
-  read-only keys only as GitHub secrets. Steam lifetime users have no API: entered by hand.
+- Counter bot: `tools/donate-stats/` (README lists the GitHub secrets), run daily at 03:30 UTC by
+  `.github/workflows/donate-stats.yml`; it commits `static/data/stats.json` to main, so pull before
+  pushing around that time. Steam lifetime users and Patreon are typed in `manual.json` from the
+  owner's screenshots, then `bun tools/donate-stats/run.ts` (keeps API figures when run without keys).
+  How each figure is counted: `docs/donate/STATS.md`. If a platform shows `status: "error"`, read `lastError`.
+- Community counters (owner, 2026-12-02): players, supporters (donors + buyers), monthly supporters
+  and a monthly support box, to push recurring giving. Money total is computed but not shown.
+  Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null until the owner gives it).
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
-  only used to draft /donate. Everything about the website is managed here. `tools/donate-stats/`
-  mentioned in `docs/donate/` lives in that other repo: build the counter bot in this repo.
+  only used to draft /donate. Everything about the website is managed here.

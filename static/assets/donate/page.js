@@ -70,9 +70,16 @@
   var STATS = {
     playersReached: { fields: ['players'] },
     supporters: { fields: ['supporters', 'purchases'] },
+    monthlySupporters: { fields: ['monthlySupporters'] },
     totalContributions: { fields: ['contributions'], money: true },
   };
-  var STALE_AFTER_MS = 2 * 24 * 60 * 60 * 1000; // a daily refresh that failed twice
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  // Older than this, a figure is flagged: 2 days for daily figures (a refresh that failed twice);
+  // figures typed by hand say their own limit (<field>StaleAfterDays or staleAfterDays).
+  function staleAfterMs(p, field) {
+    var days = p[field + 'StaleAfterDays'] || p.staleAfterDays || 2;
+    return days * DAY_MS;
+  }
   var dateFmt = function (d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
@@ -107,7 +114,7 @@
           total += p[field];
           used = true;
           var asOf = toDate(p[field + 'AsOf']) || toDate(p.verifiedAt);
-          if (!asOf || now - asOf.getTime() > STALE_AFTER_MS) {
+          if (!asOf || now - asOf.getTime() > staleAfterMs(p, field)) {
             var name = p.name || id;
             if (!stale[name] || (asOf && asOf < stale[name])) stale[name] = asOf || true;
           }
@@ -125,6 +132,7 @@
       anyShown = true;
     });
 
+    if (renderGoal(platforms, currency)) anyShown = true;
     if (!anyShown) return;
     var section = document.querySelector("[data-community]");
     if (section) section.hidden = false;
@@ -141,6 +149,31 @@
           : name + ' figures were last verified on ' + dateFmt(stale[name]) + ' and may be out of date.';
       }).join(' ');
     }
+  }
+
+  /* Monthly support: the amount given every month, and a bar when a goal is set. */
+  function renderGoal(platforms, currency) {
+    var box = document.querySelector('[data-goal]');
+    if (!box) return false;
+    var total = 0, any = false;
+    Object.keys(platforms).forEach(function (id) {
+      var v = (platforms[id] || {}).monthlyAmount;
+      if (isNum(v)) { total += v; any = true; }
+    });
+    if (!any) return false;
+    var fmt = function (n) { return new Intl.NumberFormat('en-IE', { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(n); };
+    box.hidden = false;
+    countUp(box.querySelector('[data-goal-value]'), Math.floor(total), fmt);
+    var bar = box.querySelector('[data-goal-bar]');
+    var goal = Number(box.getAttribute('data-goal-amount'));
+    if (bar && goal > 0) {
+      var pct = Math.min(100, (total / goal) * 100);
+      bar.setAttribute('aria-valuenow', String(Math.floor(total)));
+      var fill = bar.querySelector('span');
+      if (reduceMotion) fill.style.width = pct + '%';
+      else requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = pct + '%'; }); });
+    }
+    return true;
   }
 
   function countUp(node, target, format) {

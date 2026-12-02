@@ -1,0 +1,21 @@
+{
+  "_readme": "Figures that no API gives, copied by hand from the official dashboards, with the date they were read. null = not entered. Never estimate. See docs/donate/STATS.md.",
+  "steam": {
+    "_readme": "Steamworks → each game → 'Lifetime unique users'.",
+    "playersAsOf": null,
+    "lifetimeUniqueUsers": {
+      "Didactic Jesus (2138140)": null,
+      "The Lost Sheep (2298350)": null,
+      "Exodus Survivors (4102420)": null,
+      "True Christ (4244150)": null
+    }
+  },
+  "patreon": {
+    "_readme": "Patreon → Audience / Earnings: everyone who has ever paid, the total received (EUR, after Patreon's fees) and today's paying members and their monthly amount.",
+    "asOf": null,
+    "supporters": null,
+    "contributions": null,
+    "monthlySupporters": null,
+    "monthlyAmount": null
+  }
+}
