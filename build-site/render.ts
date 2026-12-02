@@ -250,7 +250,7 @@ export function layout(o: LayoutOpts): string {
 <title>${text(o.title)}</title>
 <meta name="description" content="${attr(o.description)}">
 ${o.robots ? `<meta name="robots" content="${o.robots}">\n` : ""}<link rel="canonical" href="${o.canonical}">
-<meta name="theme-color" content="#1a0b0d">
+<meta name="theme-color" content="#1c110b">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">

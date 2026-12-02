@@ -27,7 +27,9 @@ and is not a programmer: reply in Spanish, short and plain.
 
 ## Decisions already taken
 
-- Palette (approved): crimson #b3142e, amber #f5a524, ink #1a0b0d, paper #faf7f4, sand #f1ebe4
+- Palette (owner, 2026-12-02): monochrome orange taken from the flame logo, no crimson. Main
+  #c2410c (white text 5.2:1), dark #9a3412, deep #6b2410, night #3d1509, amber #f5a524,
+  ink #1c110b, paper #fbf7f2, sand #f5ece2. The variables are still named `--crimson*`.
   (full list at the top of `static/assets/site.css`). Fonts: Cormorant Garamond + Inter, self-hosted.
 - Canonical of `/christian-games-church-games` is `/` (same content).
 - 301s: `/game-2-the-lost-sheep` → `/the-lost-sheep`, `/game-3-true-christ` → `/true-christ`,
