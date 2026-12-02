@@ -1,5 +1,7 @@
 // The donation page (/donate): the supporter page's markup, with its texts from
 // content/<language>/donate.ts. The checkout runs in static/assets/donate/*.js.
+import fs from "node:fs";
+import path from "node:path";
 import { PAYPAL_CAMPAIGN } from "../content/site";
 import { attr, picture, type Ctx } from "./render";
 
@@ -13,28 +15,43 @@ const ICONS: Record<string, string> = {
   book: `<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/>`,
   star: `<path d="M12 3.5 14.4 9l5.6.5-4.3 3.8 1.3 5.6L12 16l-5 2.9 1.3-5.6L4 9.5 9.6 9Z"/>`,
   music: `<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>`,
+  heart: `<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/>`,
+  share: `<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.3 10.8 7-3.6M8.3 13.2l7 3.6"/>`,
+  chat: `<path d="M4 5.5h16v10H9.5L5 19.5v-4H4Z"/><path d="M8 10.5h8"/>`,
   globe: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/>`,
 };
 
-function gameCard(g: DonateTexts["games"]["items"][number], t: DonateTexts, ctx: Ctx): string {
-  const sizes = "(max-width: 600px) calc(100vw - 2.5rem), (max-width: 960px) calc(50vw - 2.5rem), 360px";
+type GameItem = DonateTexts["games"]["items"][number] | DonateTexts["now"]["items"][number];
+
+function gameCard(g: GameItem, t: DonateTexts, ctx: Ctx, sizes: string, compact = false): string {
   const image = g.image.startsWith("/")
     ? `<img src="${g.image}" width="1200" height="675" alt="${attr(g.imageAlt)}" loading="lazy" decoding="async">`
     : picture(g.image, { alt: g.imageAlt, sizes, ctx });
   const status = g.status ? t.games.status[g.status as keyof typeof t.games.status] : null;
-  const links = g.links.length
-    ? `<div class="game__links">${g.links
-        .map((l) => `<a class="game__link" href="${attr(l.url)}" rel="noopener" target="_blank" aria-label="${attr(t.games.linkLabel.replace("{game}", g.title).replace("{store}", l.label))}">${l.label}${EXTERNAL}</a>`)
-        .join("")}</div>`
-    : "";
-  return `<article class="game reveal">
-<div class="game__media"><div class="game-media">${image}</div>${status ? `<span class="game__status status--${status.kind}">${status.text}</span>` : ""}</div>
-<div class="game__body"><h3 class="game__title">${g.title}</h3>${g.description ? `<p class="game__desc">${g.description}</p>` : ""}${links}</div>
+  const media = g.href ? `<a class="game-media" href="${g.href}" tabindex="-1" aria-hidden="true">${image}</a>` : `<div class="game-media">${image}</div>`;
+  const title = g.href ? `<a href="${g.href}">${g.title}</a>` : g.title;
+  const links = [
+    ...(g.href ? [`<a class="game__link game__link--page" href="${g.href}">${t.games.more}${ARROW}</a>`] : []),
+    ...g.links.map((l) => `<a class="game__link" href="${attr(l.url)}" rel="noopener" target="_blank" aria-label="${attr(t.games.linkLabel.replace("{game}", g.title).replace("{store}", l.label))}">${l.label}${EXTERNAL}</a>`),
+  ];
+  return `<article class="game${compact ? " game--compact" : ""} reveal">
+<div class="game__media">${media}${status ? `<span class="game__status status--${status.kind}">${status.text}</span>` : ""}</div>
+<div class="game__body"><h3 class="game__title">${title}</h3>${g.description ? `<p class="game__desc">${g.description}</p>` : ""}${links.length ? `<div class="game__links">${links.join("")}</div>` : ""}</div>
 </article>`;
 }
 
+/** True when stats.json has at least one verified figure (otherwise the section stays hidden). */
+function hasStats(): boolean {
+  try {
+    const data = JSON.parse(fs.readFileSync(path.join(import.meta.dir, "../static/data/stats.json"), "utf8"));
+    return Object.values<Record<string, unknown>>(data.platforms ?? {}).some((p) =>
+      ["players", "supporters", "purchases", "contributions"].some((k) => typeof p[k] === "number"));
+  } catch { return false; }
+}
+
 export function donateBody(t: DonateTexts, ctx: Ctx): string {
-  const h = t.hero, c = t.community, gm = t.games, w = t.why, m = t.mission, s = t.support;
+  const h = t.hero, c = t.community, n = t.now, gm = t.games, w = t.why, m = t.mission, s = t.support, hp = t.help, fq = t.faq;
+  const showStats = hasStats();
   return `<section class="hero" aria-labelledby="donate-hero-title">
 <div class="hero__bg" aria-hidden="true"></div>
 <div class="hero__shade" aria-hidden="true"></div>
@@ -49,10 +66,37 @@ export function donateBody(t: DonateTexts, ctx: Ctx): string {
 </div>
 </div>
 </div>
-<a class="scroll-cue" href="#community" aria-label="${attr(h.readMore)}"><span></span></a>
+<a class="scroll-cue" href="#now" aria-label="${attr(h.readMore)}"><span></span></a>
 </section>
 
-<section class="community" id="community" aria-labelledby="community-title">
+<section class="now" id="now" aria-labelledby="now-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${n.eyebrow}</p>
+<h2 id="now-title">${n.h2}</h2>
+<p class="section-lead">${n.lead}</p>
+</div>
+<div class="game-grid game-grid--now">
+${n.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(100vw - 2.5rem), (max-width: 960px) calc(50vw - 2.5rem), 380px")).join("\n")}
+</div>
+</div>
+</section>
+
+<section class="mission" aria-labelledby="mission-title">
+<div class="container mission__grid">
+<figure class="mission__art mission__art--photo reveal">
+${picture(m.image, { alt: m.imageAlt, sizes: "(max-width: 960px) calc(100vw - 2.5rem), 560px", ctx })}
+</figure>
+<div class="mission__text reveal">
+<p class="eyebrow">${m.eyebrow}</p>
+<h2 id="mission-title">${m.h2}</h2>
+${m.paragraphs.map((p) => `<p>${p}</p>`).join("\n")}
+<p class="signature">${m.signature}</p>
+</div>
+</div>
+</section>
+
+<section class="community" id="community" aria-labelledby="community-title"${showStats ? "" : " hidden"} data-community>
 <div class="container">
 <div class="section-head reveal">
 <p class="eyebrow">${c.eyebrow}</p>
@@ -81,19 +125,6 @@ ${c.methodHtml}
 </div>
 </section>
 
-<section class="games" id="games" aria-labelledby="games-title">
-<div class="container">
-<div class="section-head reveal">
-<p class="eyebrow eyebrow--red">${gm.eyebrow}</p>
-<h2 id="games-title">${gm.h2}</h2>
-<p class="section-lead">${gm.lead}</p>
-</div>
-<div class="game-grid">
-${gm.items.map((g) => gameCard(g, t, ctx)).join("\n")}
-</div>
-</div>
-</section>
-
 <section class="why" id="why" aria-labelledby="why-title">
 <div class="container">
 <div class="section-head reveal">
@@ -117,20 +148,6 @@ ${w.reasons
 <ul class="goes__list">${w.goesList.map((i) => `<li>${i}</li>`).join("")}</ul>
 </div>
 </details>
-</div>
-</section>
-
-<section class="mission" aria-labelledby="mission-title">
-<div class="container mission__grid">
-<figure class="mission__art reveal">
-<img src="/assets/donate/mission-night.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="${attr(m.imageAlt)}">
-</figure>
-<div class="mission__text reveal">
-<p class="eyebrow">${m.eyebrow}</p>
-<h2 id="mission-title">${m.h2}</h2>
-${m.paragraphs.map((p) => `<p>${p}</p>`).join("\n")}
-<p class="signature">${m.signature}</p>
-</div>
 </div>
 </section>
 
@@ -162,7 +179,59 @@ ${m.paragraphs.map((p) => `<p>${p}</p>`).join("\n")}
 <p class="support__secure reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>${s.secure}</p>
 <noscript><p class="support__secure"><a href="${PAYPAL_CAMPAIGN}">${s.noscript}</a></p></noscript>
 </div>
-</section>`;
+</section>
+
+<section class="help" id="help" aria-labelledby="help-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${hp.eyebrow}</p>
+<h2 id="help-title">${hp.h2}</h2>
+<p class="section-lead">${hp.lead}</p>
+</div>
+<ul class="help-list">
+${hp.items
+  .map((i) => `<li class="help-item reveal">
+<svg class="reason__icon" aria-hidden="true" viewBox="0 0 24 24">${ICONS[i.icon]}</svg>
+<h3>${i.h3}</h3>
+<p>${i.p}</p>
+${i.link ? `<a class="game__link" href="${attr(i.link.url)}" rel="noopener" target="_blank">${i.link.label}${EXTERNAL}</a>` : ""}
+</li>`)
+  .join("\n")}
+</ul>
+</div>
+</section>
+
+<section class="games" id="games" aria-labelledby="games-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${gm.eyebrow}</p>
+<h2 id="games-title">${gm.h2}</h2>
+<p class="section-lead">${gm.lead}</p>
+</div>
+<div class="game-grid game-grid--all">
+${gm.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(50vw - 1.7rem), (max-width: 960px) calc(33vw - 2rem), 280px", true)).join("\n")}
+</div>
+</div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+<div class="container container--narrow">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${fq.eyebrow}</p>
+<h2 id="faq-title">${fq.h2}</h2>
+</div>
+<div class="faq__list">
+${fq.items
+  .map((i) => `<details class="faq__item reveal">
+<summary><span>${i.q}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+<p>${i.a}</p>
+</details>`)
+  .join("\n")}
+</div>
+</div>
+</section>
+
+<div class="donate-sticky" data-sticky><a class="btn btn--primary" href="#support" data-donate>${t.sticky}${ARROW}</a></div>`;
 }
 
 export function donateDialog(t: DonateTexts): string {

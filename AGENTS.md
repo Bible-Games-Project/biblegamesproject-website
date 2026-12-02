@@ -50,3 +50,13 @@ and is not a programmer: reply in Spanish, short and plain.
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
 - Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
+- `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
+  (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
+- /donate order: hero, Right now (3 games in development: True Christ, Eden to Heaven, Exodus
+  Survivors), mission (real photo), counters (hidden until `static/data/stats.json` has a number),
+  why, support, other ways to help, all games, FAQ, mobile sticky Donate button.
+- Donations are not tax-deductible (two brothers, no company): the FAQ says so.
+- Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
+  `paypalClientId` and the plan IDs in `static/assets/donate/config.js` are filled in.
+- Counter bot (planned): a daily GitHub Action that writes `static/data/stats.json` and commits it;
+  read-only keys only as GitHub secrets. Steam lifetime users have no API: entered by hand.

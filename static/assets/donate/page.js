@@ -1,6 +1,7 @@
 /*
  * Page content that comes from data files: the community statistics and the donation options
- * in the support section. Donation checkout itself lives in donate.js. The "Our games" cards
+ * in the support section, and the donate button at the bottom of the screen on phones.
+ * Donation checkout itself lives in donate.js. The "Our games" cards
  * are written into the page when the site is built, and the scroll fade-in is in site.js.
  */
 (function () {
@@ -125,6 +126,8 @@
     });
 
     if (!anyShown) return;
+    var section = document.querySelector("[data-community]");
+    if (section) section.hidden = false;
     var updated = document.querySelector('[data-stats-updated]');
     var updatedAt = toDate(data.updatedAt);
     if (updated && updatedAt) updated.textContent = 'Last updated ' + dateFmt(updatedAt);
@@ -161,5 +164,21 @@
   }
 
   loadStats();
+
+  /* ---------- Donate button at the bottom of the screen (phones) ---------- */
+
+  // Shown once the hero has scrolled away, hidden again while the support section or the
+  // footer is on screen (they have their own buttons).
+  var sticky = document.querySelector("[data-sticky]");
+  if (sticky && typeof window.IntersectionObserver === "function") {
+    var watched = [document.querySelector(".hero"), document.getElementById("support"), document.querySelector(".site-footer")].filter(Boolean);
+    var visible = new Map();
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible.set(e.target, e.isIntersecting); });
+      var anyVisible = watched.some(function (n) { return visible.get(n); });
+      sticky.classList.toggle("is-shown", !anyVisible);
+    });
+    watched.forEach(function (n) { io2.observe(n); });
+  }
 
 })();

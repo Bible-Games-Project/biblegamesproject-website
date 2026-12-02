@@ -1,11 +1,14 @@
-// Texts of the donation page (/donate), word for word from the supporter page.
+// Texts of the donation page (/donate). Most come word for word from the supporter page; the
+// "right now", "other ways to help" and FAQ sections were added on 2026-12-02 with the owner.
 // The template is build-site/donate.ts. Translations (phase 4) copy this file.
 // Messages shown by the PayPal dialog itself are still in static/assets/donate/donate.js and page.js.
 
+import { SOCIAL, STEAM } from "../site";
+
 export default {
   slug: "donate",
-  title: "Bible Games Project — Bringing Faith to Life Through Games",
-  description: "Bible Games Project creates meaningful Christian video games that inspire, educate and bring people closer to the Bible. Discover our games and support our mission.",
+  title: "Donate – Support Christian Game Development | Bible Games Project",
+  description: "Support Bible Games Project with a one-time or monthly donation through PayPal and help two brothers create Christian video games inspired by the Bible.",
   ogTitle: "Bringing Faith to Life Through Games — Bible Games Project",
   ogDescription: "Christian video games inspired by the Bible. Discover our games and support our mission.",
   breadcrumb: "Donate",
@@ -48,74 +51,120 @@ export default {
               <p>The figures come from the official reports of PayPal, Google Play Console, App Store Connect and Steamworks, refreshed once a day. Store earnings reports are monthly, so the latest month's sales may appear a few weeks later. If a platform cannot be reached, we keep its last verified figure and mark it as possibly out of date. We never estimate or round up.</p>`,
   },
 
+  /** What the brothers are making right now (owner, 2026-12-02: True Christ, Eden to Heaven, Exodus Survivors). */
+  now: {
+    eyebrow: "Right now",
+    h2: "What We're Working On",
+    lead: "We are currently making three new games. Your support helps us finish them.",
+    items: [
+      {
+        title: "TRUE CHRIST",
+        description: "A 3D adventure through the life of Jesus that explores both His humanity and His divinity, including His miracles, healings and exorcisms.",
+        status: "dev",
+        image: "true-christ-poster",
+        imageAlt: "True Christ title in stone letters above Jesus standing on a rock and looking over a green valley",
+        href: "/true-christ",
+        links: [{ label: "Wishlist on Steam", url: STEAM.trueChrist }],
+      },
+      {
+        title: "Eden to Heaven",
+        description: "",
+        status: "dev",
+        image: "eden-to-heaven-cover",
+        imageAlt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross",
+        href: "",
+        links: [],
+      },
+      {
+        title: "Exodus Survivors",
+        description: "",
+        status: "dev",
+        image: "exodus-survivors-cover",
+        imageAlt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea",
+        href: "",
+        links: [{ label: "Steam", url: STEAM.exodusSurvivors }],
+      },
+    ],
+  },
+
   games: {
     eyebrow: "Our games",
     h2: "The Games Behind the Mission",
     lead: "Each of our games brings a part of the Bible and the Christian faith to life, for children, families and players of all ages.",
     /** "{game} on {store}" for screen readers. */
     linkLabel: "{game} on {store} (opens in a new tab)",
+    /** Link to the game's own page on this site. */
+    more: "Discover the game",
     /** Statuses as shown on the badge; `kind` picks the colour of its dot. */
     status: {
       released: { text: "Released", kind: "released" },
       dev: { text: "In development", kind: "dev" },
       upcoming: { text: "Upcoming", kind: "soon" },
     },
-    // Same games, order, descriptions and links as the supporter page. Images are real
-    // artwork from this website (never generated images).
+    // Descriptions are texts from this website or the supporter page (never invented).
+    // Images are real artwork from this website (never generated images).
     items: [
-      {
-        title: "TRUE CHRIST",
-        description: "A 3D adventure through the life of Jesus that explores both His humanity and His divinity, including His miracles, healings and exorcisms.",
-        status: "upcoming",
-        image: "home-true-christ-landscape",
-        imageAlt: "Jesus walking along a sunny path among trees in the video game True Christ",
-        links: [{ label: "Steam", url: "https://store.steampowered.com/app/4244150/True_Christ/" }],
-      },
-      {
-        title: "Eden to Heaven",
-        description: "",
-        status: "",
-        image: "eden-to-heaven-cover",
-        imageAlt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross",
-        links: [],
-      },
-      {
-        title: "Bibledoo",
-        description: "",
-        status: "",
-        image: "kids-hero-bibledoo-family",
-        imageAlt: "A family playing the Bibledoo Bible board game together at home",
-        links: [],
-      },
-      {
-        title: "The Lost Sheep",
-        description: "Based on the parable of the lost sheep: two parallel stories, a lost sheep searching for its way home and a man finding forgiveness and a new life in Jesus.",
-        status: "released",
-        image: "the-lost-sheep-landscape",
-        imageAlt: "The lost sheep crossing a snowy landscape under the northern lights in The Lost Sheep game",
-        links: [
-          { label: "Steam", url: "https://store.steampowered.com/app/2298350/The_Lost_Sheep/" },
-          { label: "App Store", url: "https://apps.apple.com/app/the-lost-sheep-bible-game/id6740145333" },
-          { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.JoanSabe.TheLostSheep" },
-        ],
-      },
       {
         title: "Didactic Jesus",
         description: "A free role-playing game about the life of Jesus. Play as Jesus, Mary, Joseph, the Wise Men and the Apostles while a teacher explains each moment of the Gospel.",
         status: "released",
         image: "didactic-jesus-cover",
         imageAlt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village",
-        links: [
-          { label: "Steam", url: "https://store.steampowered.com/app/2138140/Didactic_Jesus_Game/" },
-          { label: "Google Play (demo)", url: "https://play.google.com/store/apps/details?id=com.biblegamesproject.didacticjesusgame" },
-        ],
+        href: "/didactic-jesus",
+        links: [],
+      },
+      {
+        title: "The Lost Sheep",
+        description: "Based on the parable of the lost sheep: two parallel stories, a lost sheep searching for its way home and a man finding forgiveness and a new life in Jesus.",
+        status: "released",
+        image: "the-lost-sheep-cover",
+        imageAlt: "The Lost Sheep cover: Jesus embracing a lamb among red trees",
+        href: "/the-lost-sheep",
+        links: [],
+      },
+      {
+        title: "Bible Unlocked",
+        description: "An interactive Christian Bible game that lets you explore Scripture through gameplay, discovery, and story-driven experiences.",
+        status: "released",
+        image: "bible-unlocked-cover",
+        imageAlt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace",
+        href: "/bible-unlocked",
+        links: [],
+      },
+      {
+        title: "Bible Trivia Run",
+        description: "A Bible trivia game featuring questions about Jesus, the Bible, faith, and Christian history through engaging gameplay.",
+        status: "released",
+        image: "bible-trivia-run-cover",
+        imageAlt: "Bible Trivia Run cover: a white-bearded elder running past the game title",
+        href: "/bible-trivia-run",
+        links: [],
+      },
+      {
+        title: "Bibledoo",
+        description: "Interactive Christian Bible games designed for kids, families, and Sunday School learning.",
+        status: "",
+        image: "bibledoo-cover",
+        imageAlt: "Bibledoo cover: a family playing a Bible board game at home",
+        href: "/bible-games-for-kids",
+        links: [],
       },
       {
         title: "The Lady of Lourdes",
         description: "Walk with Bernadette through the eighteen apparitions at the Grotto of Massabielle, Lourdes, 1858.",
-        status: "dev",
+        status: "",
         image: "/assets/donate/the-lady-of-lourdes.webp",
         imageAlt: "Pixel-art scene from The Lady of Lourdes: Bernadette kneels before the Grotto, where Our Lady appears in white and blue.",
+        href: "",
+        links: [],
+      },
+      {
+        title: "Testalume",
+        description: "",
+        status: "upcoming",
+        image: "testalume-cover",
+        imageAlt: "Testalume cover: a smiling flame character with three crosses on a hill",
+        href: "",
         links: [],
       },
     ],
@@ -138,7 +187,8 @@ export default {
   },
 
   mission: {
-    imageAlt: "A stone house with a warm lamp in the window under a starry sky, with sheep resting nearby.",
+    image: "pau-and-joan-sabe",
+    imageAlt: "Pau Sabé and Joan Sabé working on True Christ at their computers",
     eyebrow: "Who we are",
     h2: "Two Brothers, One Mission",
     paragraphs: [
@@ -169,6 +219,34 @@ export default {
     secure: "Payments are handled securely by PayPal. We never see your card or bank details.",
     noscript: "Donate with PayPal",
   },
+
+  help: {
+    eyebrow: "Free ways to help",
+    h2: "Other Ways to Help",
+    lead: "Not able to give right now? You can still make a big difference.",
+    items: [
+      { icon: "heart", h3: "Wishlist True Christ", p: "Adding True Christ to your Steam wishlist helps more people discover it.", link: { label: "Add to your Steam wishlist", url: STEAM.trueChrist } },
+      { icon: "star", h3: "Leave a review", p: "A short review on Steam, Google Play or the App Store helps other families find our games.", link: null },
+      { icon: "share", h3: "Share our games", p: "Tell your church, your family and your friends about Bible Games Project.", link: null },
+      { icon: "chat", h3: "Join our community", p: "Talk with us and with other players on Discord.", link: { label: "Join our Discord", url: SOCIAL.discord.url } },
+    ],
+  },
+
+  faq: {
+    eyebrow: "Questions",
+    h2: "Frequently Asked Questions",
+    items: [
+      { q: "Is my donation secure?", a: "Yes. Payments are handled securely by PayPal. We never see your card or bank details." },
+      { q: "Do I need a PayPal account?", a: "No. You can pay with PayPal or with a card, and you don't need an account on our site." },
+      { q: "Can I cancel my monthly support?", a: "Yes, anytime, from your PayPal account." },
+      { q: "Will I get a receipt?", a: "Yes. PayPal will send a receipt to your email." },
+      { q: "Is my donation tax-deductible?", a: "No. Bible Games Project is not a registered charity or a company: we are two brothers, Pau and Joan Sabé, who make these games in our free time. Your donation is a personal gift that supports our work." },
+      { q: "What is my donation used for?", a: "Making and sharing our games: game development, art and animation, music and sound, translations, testing and publishing." },
+    ],
+  },
+
+  /** Button that stays at the bottom of the screen on phones. */
+  sticky: "Donate",
 
   footerNote: "Donations are processed securely by PayPal.",
 

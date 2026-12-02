@@ -114,7 +114,7 @@ for (const lang of LANGUAGES) {
     }));
     sitemap.push({
       loc: canonical,
-      images: [...[...ctx.used].map((n) => absolute(largest(n))), ...["hero-galilee-dusk", "mission-night", "the-lady-of-lourdes"].map((f) => `${SITE_URL}/assets/donate/${f}.webp`)],
+      images: [...[...ctx.used].map((n) => absolute(largest(n))), ...["hero-galilee-dusk", "the-lady-of-lourdes"].map((f) => `${SITE_URL}/assets/donate/${f}.webp`)],
     });
   }
 
