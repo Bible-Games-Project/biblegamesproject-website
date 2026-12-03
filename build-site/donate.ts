@@ -40,6 +40,46 @@ function gameCard(g: GameItem, t: DonateTexts, ctx: Ctx, sizes: string, compact 
 </article>`;
 }
 
+/** The monthly tiers PayPal charges (config.js): the page must show the same names and amounts. */
+function configTiers(): { amount: number; shortName: string }[] {
+  const src = fs.readFileSync(path.join(import.meta.dir, "../static/assets/donate/config.js"), "utf8");
+  const win: { BGP_DONATE_CONFIG?: { monthlyTiers?: { amount: number; shortName: string }[] } } = {};
+  new Function("window", src)(win);
+  return win.BGP_DONATE_CONFIG?.monthlyTiers ?? [];
+}
+
+function tierBlock(t: DonateTexts): string {
+  const s = t.support, tt = s.tiers;
+  const paid = configTiers();
+  const mismatch = tt.items.length !== paid.length || tt.items.some((it, i) => it.amount !== paid[i].amount || it.name !== paid[i].shortName);
+  if (mismatch) throw new Error("donate: support.tiers in content/en/donate.ts and monthlyTiers in static/assets/donate/config.js differ (names or amounts)");
+  const euro = (n: number) => `€${n}`;
+  const cards = tt.items.map((it, i) => {
+    const prev = i > 0 ? tt.items[i - 1].name : null;
+    const rec = "recommended" in it && it.recommended;
+    return `<li class="tier-card${rec ? " is-recommended" : ""}${it.places ? " tier-card--limited" : ""}">
+<p class="tier-card__name">${it.name}${rec ? ` <span class="tier-card__badge">${tt.recommended}</span>` : ""}</p>
+<p class="tier-card__price"><strong>${euro(it.amount)}</strong><span>${tt.perMonth}</span></p>
+${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
+${prev ? `<p class="tier-card__includes">${tt.includes.replace("{tier}", prev)}</p>` : ""}
+<ul class="tier-card__perks">${it.perks.map((p) => `<li>${p}</li>`).join("")}</ul>
+<button type="button" class="btn ${rec ? "btn--light" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
+</li>`;
+  }).join("\n");
+  return `<div class="membership reveal">
+<div class="membership__head">
+<p class="plan__kicker">${s.monthly.kicker}</p>
+<h3>${s.monthly.h3}</h3>
+<p class="plan__text">${s.monthly.text}</p>
+</div>
+<div class="membership__all"><p>${tt.allTitle}</p><ul>${tt.all.map((a) => `<li>${a}</li>`).join("")}</ul></div>
+<ol class="tier-cards">
+${cards}
+</ol>
+<p class="membership__fine">${tt.fine}</p>
+</div>`;
+}
+
 /** True when stats.json has at least one verified figure (otherwise the section stays hidden). */
 function hasStats(): boolean {
   try {
@@ -164,15 +204,8 @@ ${w.reasons
 <h2 id="support-title">${s.h2}</h2>
 <p class="section-lead">${s.lead}</p>
 </div>
-<div class="plans">
-<article class="plan plan--featured reveal">
-<p class="plan__kicker">${s.monthly.kicker}</p>
-<h3>${s.monthly.h3}</h3>
-<p class="plan__text">${s.monthly.text}</p>
-<ul class="tiers" data-plan-tiers></ul>
-<a class="btn btn--light" href="#support" data-donate data-mode="monthly">${s.monthly.button}${ARROW}</a>
-<p class="plan__fine">${s.monthly.fine}</p>
-</article>
+${tierBlock(t)}
+<div class="plans plans--single">
 <article class="plan reveal">
 <p class="plan__kicker">${s.once.kicker}</p>
 <h3>${s.once.h3}</h3>

@@ -211,6 +211,28 @@ export default {
       button: "Become a Monthly Supporter",
       fine: "Cancel anytime from your PayPal account.",
     },
+    /**
+     * Monthly levels and their rewards (owner, 2026-12-03). Amounts must match monthlyTiers in
+     * static/assets/donate/config.js (the build checks it). Each level includes the ones before.
+     */
+    tiers: {
+      allTitle: "Every monthly supporter gets",
+      all: ["Early access: play test versions of our games before anyone else", "A coloured role on our Discord server"],
+      perMonth: "/month",
+      recommended: "Recommended",
+      places: "{n} places",
+      includes: "Everything in {tier}, plus:",
+      join: "Join as {tier}",
+      items: [
+        { name: "Friend", amount: 3, places: null as number | null, perks: ["Your name in the credits of the games we release while you support us"] },
+        { name: "Supporter", amount: 5, places: null, recommended: true, perks: ["Your name on an item in one of our games", "Secret codes that unlock exclusive content in our games"] },
+        { name: "Patron", amount: 10, places: null, perks: ["Your name on a loading screen in one of our games", "Vote for our next game"] },
+        { name: "Benefactor", amount: 25, places: 72, perks: ["Your name on a character (NPC) in one of our games", "A Steam key for the game of your choice, from your second month", "Your name on our Wall of Honour"] },
+        { name: "Pillar", amount: 50, places: 12, perks: ["Your name featured on our Wall of Honour", "Steam keys for all our games on Steam, from your second month"] },
+        { name: "Visionary", amount: 100, places: 4, perks: ["Suggest the theme of new content: a Bible story, a saint or your own idea. We talk it through with you and decide how to bring it to life, as a level, a mission or a game", "Your name at the start of a game: “With the support of…”", "The top place on our Wall of Honour"] },
+      ],
+      fine: "Limited places are kept while your monthly support continues. We review names and suggestions before they appear in a game or on our site. Cancel anytime from your PayPal account.",
+    },
     once: {
       kicker: "One-time donation",
       h3: "Give once, any amount",

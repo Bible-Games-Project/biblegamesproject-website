@@ -28,6 +28,8 @@ window.BGP_DONATE_CONFIG = {
     { amount: 5, shortName: 'Supporter', name: 'Supporter of Bible Games Project', planId: '', recommended: true },
     { amount: 10, shortName: 'Patron', name: 'Patron of Bible Games Project', planId: '' },
     { amount: 25, shortName: 'Benefactor', name: 'Benefactor of Bible Games Project', planId: '' },
+    { amount: 50, shortName: 'Pillar', name: 'Pillar of Bible Games Project', planId: '' },
+    { amount: 100, shortName: 'Visionary', name: 'Visionary of Bible Games Project', planId: '' },
   ],
   defaultMonthlyTier: 1,
 

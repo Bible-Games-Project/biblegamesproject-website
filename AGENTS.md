@@ -70,3 +70,10 @@ and is not a programmer: reply in Spanish, short and plain.
   Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null until the owner gives it).
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
   only used to draft /donate. Everything about the website is managed here.
+- Monthly levels (owner, 2026-12-03), shown as cards in the /donate support section; texts in
+  `support.tiers` of `content/en/donate.ts`, amounts must match `monthlyTiers` in config.js (build
+  checks). All: Tester (early test builds, never Steam Playtest keys: Steam forbids them in paid
+  subscriptions) + coloured Discord role. Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
+  places), Pillar €50 (12), Visionary €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
+  webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
+  on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks.

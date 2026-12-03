@@ -23,25 +23,7 @@
     return new Intl.NumberFormat('en-IE', { style: 'currency', currency: cfg.currency || 'EUR', maximumFractionDigits: 0 }).format(n);
   };
 
-  var tierList = document.querySelector('[data-plan-tiers]');
-  if (tierList) {
-    (cfg.monthlyTiers || []).forEach(function (t, i) {
-      var li = el('li', t.recommended ? 'is-recommended' : '');
-      var btn = el('button', 'tiers__row');
-      btn.type = 'button';
-      btn.setAttribute('data-donate', '');
-      btn.dataset.mode = 'monthly';
-      btn.dataset.tier = String(i);
-      var amount = el('span', 'tiers__amount', money(t.amount));
-      amount.appendChild(el('small', null, '/month'));
-      btn.appendChild(amount);
-      var name = el('span', 'tiers__name', t.shortName || t.name);
-      if (t.recommended) name.appendChild(el('span', 'tiers__badge', 'Recommended'));
-      btn.appendChild(name);
-      li.appendChild(btn);
-      tierList.appendChild(li);
-    });
-  }
+  // The monthly levels are written into the page when the site is built (build-site/donate.ts).
 
   var amountBox = document.querySelector('[data-plan-amounts]');
   if (amountBox) {
