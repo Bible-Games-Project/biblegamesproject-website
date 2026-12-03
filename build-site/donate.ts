@@ -80,6 +80,26 @@ ${cards}
 </div>`;
 }
 
+/** Wall of Honour: names from content/wall.json, all together, higher levels first. Hidden while empty. */
+function wallSection(t: DonateTexts): string {
+  const RANK: Record<string, number> = { visionary: 0, pillar: 1, benefactor: 2 };
+  let people: { name: string; tier: string | null }[] = [];
+  try { people = JSON.parse(fs.readFileSync(path.join(import.meta.dir, "../content/wall.json"), "utf8")).people ?? []; } catch { /* no wall yet */ }
+  if (!people.length) return "";
+  const sorted = people.map((p, i) => ({ ...p, i })).sort((a, b) => (RANK[a.tier ?? ""] ?? 3) - (RANK[b.tier ?? ""] ?? 3) || a.i - b.i);
+  const w = t.wall;
+  return `<section class="wall" id="wall" aria-labelledby="wall-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow">${w.eyebrow}</p>
+<h2 id="wall-title">${w.h2}</h2>
+<p class="section-lead">${w.lead}</p>
+</div>
+<ul class="wall__names reveal">${sorted.map((p) => `<li${p.tier && p.tier in RANK ? ` class="wall__name--${p.tier}"` : ""}>${attr(p.name)}</li>`).join("")}</ul>
+</div>
+</section>`;
+}
+
 /** True when stats.json has at least one verified figure (otherwise the section stays hidden). */
 function hasStats(): boolean {
   try {
@@ -174,7 +194,7 @@ ${c.methodHtml}
 <section class="why" id="why" aria-labelledby="why-title">
 <div class="container">
 <div class="section-head reveal">
-<p class="eyebrow eyebrow--red">${w.eyebrow}</p>
+<p class="eyebrow">${w.eyebrow}</p>
 <h2 id="why-title">${w.h2}</h2>
 <p class="section-lead">${w.lead}</p>
 </div>
@@ -220,6 +240,7 @@ ${tierBlock(t)}
 </div>
 </section>
 
+${wallSection(t)}
 <section class="help" id="help" aria-labelledby="help-title">
 <div class="container">
 <div class="section-head reveal">

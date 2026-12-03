@@ -244,6 +244,12 @@ export default {
     noscript: "Donate with PayPal",
   },
 
+  wall: {
+    eyebrow: "Thank you",
+    h2: "Wall of Honour",
+    lead: "The people whose generosity helps us bring the Bible to life through video games.",
+  },
+
   help: {
     eyebrow: "Free ways to help",
     h2: "Other Ways to Help",

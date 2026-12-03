@@ -1179,3 +1179,40 @@ a.game__link--page:hover svg { transform: translateX(3px); }
   .membership__all { justify-content: flex-start; }
   .membership__all ul { flex-direction: column; justify-content: flex-start; }
 }
+
+/* Wall of Honour: everyone together, higher monthly levels first and larger */
+.wall {
+  padding: clamp(5rem, 11vw, 8.5rem) 0;
+  background: radial-gradient(ellipse at 50% 0%, var(--crimson-deep) 0%, var(--crimson-night) 70%);
+  color: var(--text-light);
+}
+.wall .section-head h2 { color: var(--white); }
+.wall .section-lead { color: var(--amber-soft); }
+.wall__names {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 56rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--white);
+}
+.wall__names li { padding: 0 1.1rem; }
+.wall__names li::before {
+  content: "✦";
+  display: inline-block;
+  margin-right: .55em;
+  font-size: .45em;
+  vertical-align: .45em;
+  color: var(--amber);
+}
+.wall__names .wall__name--benefactor { color: var(--amber-soft); }
+.wall__names .wall__name--pillar { color: var(--amber); font-size: 1.15em; }
+.wall__names .wall__name--visionary { color: var(--amber); font-size: 1.35em; font-weight: 600; flex-basis: 100%; text-align: center; }
+.wall__names .wall__name--visionary::before { display: none; }

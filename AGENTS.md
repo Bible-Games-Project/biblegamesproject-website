@@ -77,3 +77,7 @@ and is not a programmer: reply in Spanish, short and plain.
   places), Pillar €50 (12), Visionary €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
   webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
   on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks.
+- Wall of Honour (owner, 2026-12-03): section on /donate between support and help, built from
+  `content/wall.json` (names only with the person's permission, written exactly as the owner gives
+  them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
+  `benefactor`/`pillar`/`visionary` sort first and larger. Hidden when the list is empty.
