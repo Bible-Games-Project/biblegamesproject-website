@@ -223,7 +223,7 @@ export default {
       popular: "Most popular",
       places: "{n} places",
       join: "Join as {tier}",
-      includes: "Everything in {tier}, plus:",
+      includes: "All the benefits of the previous levels, plus:",
       items: [
         { name: "Friend", amount: 3, places: null as number | null, perks: ["Your name in the credits of the games we are developing"] },
         { name: "Supporter", amount: 5, places: null, perks: ["Your name on an item in one of the games we are developing", "Secret codes that unlock exclusive content in our games"] },

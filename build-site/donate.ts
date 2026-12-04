@@ -61,7 +61,7 @@ function tierBlock(t: DonateTexts): string {
 <p class="tier-card__name">${it.name}${pop ? ` <span class="tier-card__badge">${tt.popular}</span>` : ""}</p>
 <p class="tier-card__price"><strong>${euro(it.amount)}</strong><span>${tt.perMonth}</span></p>
 ${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
-${i > 0 ? `<p class="tier-card__includes">${tt.includes.replace("{tier}", tt.items[i - 1].name)}</p>` : ""}
+${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
 <ul class="tier-card__perks">${perks.map((p) => `<li>${p}</li>`).join("")}</ul>
 <button type="button" class="btn ${pop ? "btn--light" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
 </li>`;
