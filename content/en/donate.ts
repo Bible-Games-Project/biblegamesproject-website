@@ -230,7 +230,7 @@ export default {
         { name: "Supporter", amount: 5, places: null, perks: ["Your name on an item in one of our games", "Secret codes that unlock exclusive content in our games"] as Perk[] },
         { name: "Patron", amount: 10, places: null, popular: true, perks: ["Your name on a loading screen in one of our games", "Vote for our next game"] as Perk[] },
         { name: "Benefactor", amount: 25, places: 72, perks: ["Your name on a character (NPC) in one of our games", { id: "steam", text: "A Steam key for the game of your choice" }, { id: "wall", text: "Your name on our Wall of Honour" }] as Perk[] },
-        { name: "Pillar", amount: 50, places: 12, perks: ["Your name on the clothing of one of the apostles in True Christ, while you keep this level", { id: "steam", text: "Steam keys for all our games released on Steam so far" }, { id: "wall", text: "Your name featured on our Wall of Honour" }] as Perk[] },
+        { name: "Pillar", amount: 50, places: 12, perks: [{ id: "steam", text: "Steam keys for all our games released on Steam so far" }, { id: "wall", text: "Your name featured on our Wall of Honour" }] as Perk[] },
         { name: "Co-Creator", amount: 100, places: 4, perks: ["Propose a Christian theme for a game: a Bible story, a saint or your own idea. We will make a game about it, as long as it fits what our team can build and wants to create, and we will keep you involved", "Your name at the start of a game: “With the support of…”", { id: "wall", text: "The top place on our Wall of Honour" }] as Perk[] },
       ],
       fine: "Limited places are kept while your monthly support continues. We review names and suggestions before they appear in a game or on our site. Cancel anytime from your PayPal account.",
