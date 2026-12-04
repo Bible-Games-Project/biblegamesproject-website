@@ -54,7 +54,7 @@ and is not a programmer: reply in Spanish, short and plain.
 - Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
 - `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
-- /donate order: hero, Right now (3 games in development: True Christ, Eden to Heaven, Exodus
+- /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
   Survivors), mission (real photo), counters (hidden until `static/data/stats.json` has a number),
   why, support, other ways to help, all games, FAQ, mobile sticky Donate button.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.

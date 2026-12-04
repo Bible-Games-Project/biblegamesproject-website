@@ -18,10 +18,11 @@
 
 .hero__bg {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 30%;
   z-index: -2;
-  background: url("/assets/donate/hero-galilee-dusk.webp") center 62% / cover no-repeat;
-  transform-origin: 50% 60%;
+  /* Real photo of Pau and Joan (owner, 2026-12-04): on the right, the text sits on the dark left side. */
+  background: url("/assets/img/pau-and-joan-sabe-1280.webp") 40% 30% / cover no-repeat;
+  transform-origin: 60% 40%;
   animation: slow-zoom 28s var(--ease) both;
 }
 
@@ -30,7 +31,7 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(28,17,11,.78) 0%, rgba(28,17,11,.35) 55%, rgba(28,17,11,.2) 100%),
+    linear-gradient(90deg, var(--ink) 0%, var(--ink) 30%, rgba(28,17,11,.7) 42%, rgba(28,17,11,.25) 62%, rgba(28,17,11,.1) 100%),
     linear-gradient(180deg, rgba(28,17,11,.5) 0%, rgba(28,17,11,0) 30%, rgba(28,17,11,.25) 70%, var(--ink) 100%);
 }
 
@@ -951,9 +952,12 @@ html.dialog-open { overflow: hidden; }
   .hero__content { max-width: 38rem; margin: 0 auto; text-align: center; }
   .hero__lead { margin-left: auto; margin-right: auto; }
   .hero__actions { justify-content: center; }
+  /* Tablets and phones: the photo is a band at the top (both faces visible), the text sits below it.
+     --band is the height of the photo band. */
+  .hero { --band: 67vw; justify-content: flex-end; }
+  .hero__bg { inset: 0; background-size: 120% auto; background-position: 50% 0; transform-origin: 50% 0; }
   .hero__shade {
-    background:
-      linear-gradient(180deg, rgba(28,17,11,.6) 0%, rgba(28,17,11,.3) 30%, rgba(28,17,11,.55) 65%, var(--ink) 100%);
+    background: linear-gradient(180deg, rgba(28,17,11,.15) 0, rgba(28,17,11,.2) calc(var(--band) * .55), rgba(28,17,11,.85) calc(var(--band) * .85), var(--ink) var(--band));
   }
   .scroll-cue { display: none; }
   .game-grid { grid-template-columns: repeat(2, 1fr); }
@@ -972,8 +976,9 @@ html.dialog-open { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  .hero__bg { background-position: 62% 60%; }
-  .hero__grid { padding: 3.5rem 0 3.5rem; }
+  .hero { --band: 97vw; }
+  .hero__bg { background-image: url("/assets/img/pau-and-joan-sabe-640.webp"); background-size: 175% auto; }
+  .hero__grid { padding: 3.5rem 0 3rem; }
   .page-donate main .btn { width: 100%; justify-content: center; padding: 1.1rem 1.5rem; }
   .game-grid { grid-template-columns: 1fr; gap: 1.1rem; }
   .game.reveal:nth-child(n), .reason.reveal:nth-child(n) { animation-delay: 0s; }

@@ -107,14 +107,14 @@ for (const lang of LANGUAGES) {
       jsonLd: [org, breadcrumbLd([home, { name: donate.breadcrumb, url: canonical }])],
       body: donateBody(donate, ctx),
       bodyClass: "page-donate",
-      head: `<link rel="preload" href="/assets/donate/hero-galilee-dusk.webp" as="image" fetchpriority="high">\n<link rel="stylesheet" href="/assets/donate/donate.css?v=${v["donate.css"]}">\n`,
+      head: `<link rel="preload" href="/assets/img/pau-and-joan-sabe-1280.webp" as="image" fetchpriority="high" media="(min-width: 601px)">\n<link rel="preload" href="/assets/img/pau-and-joan-sabe-640.webp" as="image" fetchpriority="high" media="(max-width: 600px)">\n<link rel="stylesheet" href="/assets/donate/donate.css?v=${v["donate.css"]}">\n`,
       scripts: ["config.js", "page.js", "donate.js"].map((f) => `<script src="/assets/donate/${f}?v=${v[f]}" defer></script>\n`).join(""),
       footerNote: donate.footerNote,
       afterFooter: donateDialog(donate),
     }));
     sitemap.push({
       loc: canonical,
-      images: [...[...ctx.used].map((n) => absolute(largest(n))), ...["hero-galilee-dusk"].map((f) => `${SITE_URL}/assets/donate/${f}.webp`)],
+      images: [...ctx.used].map((n) => absolute(largest(n))),
     });
   }
 
