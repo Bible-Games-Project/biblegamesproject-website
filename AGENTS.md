@@ -78,8 +78,8 @@ and is not a programmer: reply in Spanish, short and plain.
   webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
   on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
-  Each card lists every perk of the lower levels too (owner, 2026-12-04); a perk with an `id`
-  replaces the lower one. "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
+  Cards say "Everything in <previous>, plus:" and list only their own perks (owner, 2026-12-04;
+  listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
   perk was dropped (too small to read, owner 2026-12-04). Names go into the games developed while the
   person pays and stay there for good; Pillar and up: credits of all games, also old ones. Co-Creator:
   we make the game they ask for, within our abilities and approach. Patron votes on decisions in games
