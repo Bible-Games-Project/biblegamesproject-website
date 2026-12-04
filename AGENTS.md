@@ -80,7 +80,9 @@ and is not a programmer: reply in Spanish, short and plain.
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
   Each card lists every perk of the lower levels too (owner, 2026-12-04); a perk with an `id`
   replaces the lower one. "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
-  perk was dropped (too small to read, owner 2026-12-04). Planned: games read supporter names
+  perk was dropped (too small to read, owner 2026-12-04). Names go into the games developed while the
+  person pays and stay there for good; Pillar and up: credits of all games, also old ones. Co-Creator:
+  we make the game they ask for, within our abilities and approach. Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
 - Wall of Honour (owner, 2026-12-03): section on /donate between support and help, built from
