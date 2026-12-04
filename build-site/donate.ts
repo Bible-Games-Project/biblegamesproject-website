@@ -6,6 +6,7 @@ import { PAYPAL_CAMPAIGN } from "../content/site";
 import { attr, picture, type Ctx } from "./render";
 
 export type DonateTexts = typeof import("../content/en/donate").default;
+type Perk = import("../content/en/donate").Perk;
 
 const ARROW = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 const EXTERNAL = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
@@ -54,16 +55,20 @@ function tierBlock(t: DonateTexts): string {
   const mismatch = tt.items.length !== paid.length || tt.items.some((it, i) => it.amount !== paid[i].amount || it.name !== paid[i].shortName);
   if (mismatch) throw new Error("donate: support.tiers in content/en/donate.ts and monthlyTiers in static/assets/donate/config.js differ (names or amounts)");
   const euro = (n: number) => `€${n}`;
+  // Every card lists all the perks of the levels below; the ones this level adds are highlighted.
+  let acc: { id?: string; text: string; tier: number }[] = tt.all.map((p) => ({ ...norm(p), tier: -1 }));
   const cards = tt.items.map((it, i) => {
-    const prev = i > 0 ? tt.items[i - 1].name : null;
-    const rec = "recommended" in it && it.recommended;
-    return `<li class="tier-card${rec ? " is-recommended" : ""}${it.places ? " tier-card--limited" : ""}">
-<p class="tier-card__name">${it.name}${rec ? ` <span class="tier-card__badge">${tt.recommended}</span>` : ""}</p>
+    for (const p of it.perks.map(norm)) {
+      // An improved perk (same id) leaves its old place and joins this level's new perks at the end.
+      acc = [...acc.filter((q) => !p.id || q.id !== p.id), { ...p, tier: i }];
+    }
+    const pop = "popular" in it && it.popular;
+    return `<li class="tier-card${pop ? " is-popular" : ""}${it.places ? " tier-card--limited" : ""}">
+<p class="tier-card__name">${it.name}${pop ? ` <span class="tier-card__badge">${tt.popular}</span>` : ""}</p>
 <p class="tier-card__price"><strong>${euro(it.amount)}</strong><span>${tt.perMonth}</span></p>
 ${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
-${prev ? `<p class="tier-card__includes">${tt.includes.replace("{tier}", prev)}</p>` : ""}
-<ul class="tier-card__perks">${it.perks.map((p) => `<li>${p}</li>`).join("")}</ul>
-<button type="button" class="btn ${rec ? "btn--light" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
+<ul class="tier-card__perks">${acc.map((p) => `<li${p.tier === i ? ' class="is-new"' : ""}>${p.text}</li>`).join("")}</ul>
+<button type="button" class="btn ${pop ? "btn--light" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
 </li>`;
   }).join("\n");
   return `<div class="membership reveal">
@@ -72,13 +77,14 @@ ${prev ? `<p class="tier-card__includes">${tt.includes.replace("{tier}", prev)}<
 <h3>${s.monthly.h3}</h3>
 <p class="plan__text">${s.monthly.text}</p>
 </div>
-<div class="membership__all"><p>${tt.allTitle}</p><ul>${tt.all.map((a) => `<li>${a}</li>`).join("")}</ul></div>
 <ol class="tier-cards">
 ${cards}
 </ol>
 <p class="membership__fine">${tt.fine}</p>
 </div>`;
 }
+
+const norm = (p: Perk): { id?: string; text: string } => (typeof p === "string" ? { text: p } : p);
 
 /** Wall of Honour: names from content/wall.json, all together, higher levels first. Hidden while empty. */
 function wallSection(t: DonateTexts): string {

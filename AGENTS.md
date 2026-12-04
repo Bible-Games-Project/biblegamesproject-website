@@ -76,7 +76,10 @@ and is not a programmer: reply in Spanish, short and plain.
   subscriptions) + coloured Discord role. Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
   places), Pillar €50 (12), Visionary €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
   webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
-  on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks.
+  on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
+  a "Recommended" badge (it says "Most popular"), "from your second month" on Steam keys.
+  Each card lists every perk of the lower levels too (owner, 2026-12-04); a perk with an `id`
+  replaces the lower one. The name "Visionary" is not final yet (owner wants other options).
 - Wall of Honour (owner, 2026-12-03): section on /donate between support and help, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,

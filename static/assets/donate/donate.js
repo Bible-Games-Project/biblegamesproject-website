@@ -43,7 +43,7 @@
     var btn = choiceButton('tier', '', { tier: i });
     btn.innerHTML = '<span class="tier-options__amount">' + fmt(t.amount) + '<small>/month</small></span>' +
       '<span class="tier-options__name">' + escapeHtml(t.shortName || t.name) +
-      (t.recommended ? ' <span class="tier-options__badge">Recommended</span>' : '') + '</span>' +
+      (t.popular ? ' <span class="tier-options__badge">Most popular</span>' : '') + '</span>' +
       (connected && t.planId ? '' : '<span class="tier-options__soon">Coming soon</span>');
     tiersBox.appendChild(btn);
   });
