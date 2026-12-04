@@ -82,7 +82,8 @@ and is not a programmer: reply in Spanish, short and plain.
   listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
   perk was dropped (too small to read, owner 2026-12-04). Names go into the games developed while the
   person pays and stay there for good; Pillar and up: credits of all games, also old ones. Co-Creator:
-  we make the game they ask for, within our abilities and approach. Patron votes on decisions in games
+  we make the game they ask for, within our abilities and approach. Patron: secret codes (fixed password per extra content,
+  owner makes the content) + votes on decisions in games
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).

@@ -226,10 +226,10 @@ export default {
       includes: "All the benefits of the previous levels, plus:",
       items: [
         { name: "Friend", amount: 3, places: null as number | null, perks: ["Your name in the credits of the games we are developing"] },
-        { name: "Supporter", amount: 5, places: null, perks: ["Your name on an item in one of the games we are developing", "Secret codes that unlock exclusive content in our games"] },
-        { name: "Patron", amount: 10, places: null, popular: true, perks: ["Your name on a loading screen in one of the games we are developing", "Vote on decisions in the games we are developing, like which level comes first or a character’s name"] },
+        { name: "Supporter", amount: 5, places: null, perks: ["Your name on an item in one of the games we are developing"] },
+        { name: "Patron", amount: 10, places: null, popular: true, perks: ["Secret codes that unlock exclusive outfits, companions and levels in our games", "Your name on a loading screen in one of the games we are developing", "Vote on decisions in the games we are developing, like which level comes first or a character’s name"] },
         { name: "Benefactor", amount: 25, places: 72, perks: ["Your name on a character (NPC) in one of the games we are developing", "A Steam key for the game of your choice", "Your name on our Wall of Honour"] },
-        { name: "Pillar", amount: 50, places: 12, perks: ["Your name in the credits of all our games, including the ones already released", "Steam keys for all our games released on Steam so far", "Your name featured on our Wall of Honour"] },
+        { name: "Pillar", amount: 50, places: 12, perks: ["Your name in the credits of all our games, including the ones already released", "Steam keys for all our games released on Steam so far", "A Steam key for every new game on its release day", "Your name featured on our Wall of Honour"] },
         { name: "Co-Creator", amount: 100, places: 4, perks: ["Ask us for a game and we will make it: a Bible story, a saint or any Christian theme, always within our abilities and our own approach", "Your name at the start of one of the games we are developing: “With the support of…”", "The top place on our Wall of Honour"] },
       ],
       fine: "Limited places are kept while your monthly support continues. We review names and suggestions before they appear in a game or on our site. Cancel anytime from your PayPal account.",
