@@ -74,13 +74,16 @@ and is not a programmer: reply in Spanish, short and plain.
   `support.tiers` of `content/en/donate.ts`, amounts must match `monthlyTiers` in config.js (build
   checks). All: Tester (early test builds, never Steam Playtest keys: Steam forbids them in paid
   subscriptions) + coloured Discord role. Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
-  places), Pillar €50 (12), Visionary €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
+  places), Pillar €50 (12), Co-Creator €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
   webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
   on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
-  a "Recommended" badge (it says "Most popular"), "from your second month" on Steam keys.
+  a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
   Each card lists every perk of the lower levels too (owner, 2026-12-04); a perk with an `id`
-  replaces the lower one. The name "Visionary" is not final yet (owner wants other options).
+  replaces the lower one. "Most popular" sits on Patron €10 for now (owner, 2026-12-04). Two names may
+  share an apostle in True Christ (12 apostles, 16 Pillar + Co-Creator places). Planned: the game reads
+  the apostle names from a file the bot publishes on the site (Steam docs: the default branch can not
+  be set live automatically, so a daily rebuild+upload would still need a manual click).
 - Wall of Honour (owner, 2026-12-03): section on /donate between support and help, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
-  `benefactor`/`pillar`/`visionary` sort first and larger. Hidden when the list is empty.
+  `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.

@@ -88,7 +88,7 @@ const norm = (p: Perk): { id?: string; text: string } => (typeof p === "string" 
 
 /** Wall of Honour: names from content/wall.json, all together, higher levels first. Hidden while empty. */
 function wallSection(t: DonateTexts): string {
-  const RANK: Record<string, number> = { visionary: 0, pillar: 1, benefactor: 2 };
+  const RANK: Record<string, number> = { "co-creator": 0, pillar: 1, benefactor: 2 };
   let people: { name: string; tier: string | null }[] = [];
   try { people = JSON.parse(fs.readFileSync(path.join(import.meta.dir, "../content/wall.json"), "utf8")).people ?? []; } catch { /* no wall yet */ }
   if (!people.length) return "";

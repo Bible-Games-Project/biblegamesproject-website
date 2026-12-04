@@ -25,13 +25,13 @@ window.BGP_DONATE_CONFIG = {
 
   monthlyTiers: [
     { amount: 3, shortName: 'Friend', name: 'Friend of Bible Games Project', planId: '' },
-    { amount: 5, shortName: 'Supporter', name: 'Supporter of Bible Games Project', planId: '', popular: true },
-    { amount: 10, shortName: 'Patron', name: 'Patron of Bible Games Project', planId: '' },
+    { amount: 5, shortName: 'Supporter', name: 'Supporter of Bible Games Project', planId: '' },
+    { amount: 10, shortName: 'Patron', name: 'Patron of Bible Games Project', planId: '', popular: true },
     { amount: 25, shortName: 'Benefactor', name: 'Benefactor of Bible Games Project', planId: '' },
     { amount: 50, shortName: 'Pillar', name: 'Pillar of Bible Games Project', planId: '' },
-    { amount: 100, shortName: 'Visionary', name: 'Visionary of Bible Games Project', planId: '' },
+    { amount: 100, shortName: 'Co-Creator', name: 'Co-Creator of Bible Games Project', planId: '' },
   ],
-  defaultMonthlyTier: 1,
+  defaultMonthlyTier: 2,
 
   // Existing PayPal donation campaign, used only while paypalClientId is empty.
   fallbackDonateUrl: 'https://www.paypal.com/donate?campaign_id=5MYZAE9BRQXQ2',

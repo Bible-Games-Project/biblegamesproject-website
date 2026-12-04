@@ -1207,5 +1207,5 @@ a.game__link--page:hover svg { transform: translateX(3px); }
 }
 .wall__names .wall__name--benefactor { color: var(--amber-soft); }
 .wall__names .wall__name--pillar { color: var(--amber); font-size: 1.15em; }
-.wall__names .wall__name--visionary { color: var(--amber); font-size: 1.35em; font-weight: 600; flex-basis: 100%; text-align: center; }
-.wall__names .wall__name--visionary::before { display: none; }
+.wall__names .wall__name--co-creator { color: var(--amber); font-size: 1.35em; font-weight: 600; flex-basis: 100%; text-align: center; }
+.wall__names .wall__name--co-creator::before { display: none; }
