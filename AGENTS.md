@@ -72,8 +72,11 @@ and is not a programmer: reply in Spanish, short and plain.
   only used to draft /donate. Everything about the website is managed here.
 - Monthly levels (owner, 2026-12-03), shown as cards in the /donate support section; texts in
   `support.tiers` of `content/en/donate.ts`, amounts must match `monthlyTiers` in config.js (build
-  checks). All: Tester (early test builds, never Steam Playtest keys: Steam forbids them in paid
-  subscriptions) + coloured Discord role. Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
+  checks). Exactly two new perks per level (owner, 2026-12-06): Friend = coloured Discord role + credits of the
+  games in development; Supporter adds item name + votes; Patron codes + loading screen; Benefactor NPC +
+  1 Steam key; Pillar all-games credits + all Steam keys; Co-Creator their game + "With the support of…".
+  Wall of Honour (Benefactor up) is one line in the fine print. Early access/Tester was dropped (the free
+  Tester role on Discord stays for everyone). Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
   places), Pillar €50 (12), Co-Creator €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
   webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
   on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
@@ -83,7 +86,7 @@ and is not a programmer: reply in Spanish, short and plain.
   perk was dropped (too small to read, owner 2026-12-04). Names go into the games developed while the
   person pays and stay there for good; Pillar and up: credits of all games, also old ones. Co-Creator:
   we make the game they ask for, within our abilities and approach. Patron: secret codes (fixed password per extra content,
-  owner makes the content) + votes on decisions in games
+  owner makes the content). Votes on decisions are in games
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
