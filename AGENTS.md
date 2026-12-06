@@ -83,7 +83,7 @@ and is not a programmer: reply in Spanish, short and plain.
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
   Cards say "All the benefits of the previous levels, plus:" (no tier name: owner, it looked like only the one below) and list only their own perks (owner, 2026-12-04;
   listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
-  perk was dropped (too small to read, owner 2026-12-04). Names go into the games developed while the
+  perk was dropped (too small to read, owner 2026-12-04). Names go into all the games in development while the
   person pays and stay there for good; Pillar and up: credits of all games, also old ones. Co-Creator:
   we make the game they ask for, within our abilities and approach. Patron: secret codes (fixed password per extra content,
   owner makes the content). Votes on decisions are in games
