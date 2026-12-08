@@ -55,8 +55,9 @@ and is not a programmer: reply in Spanish, short and plain.
   Wall of Honour (`/api/wall`, merged into the wall by page.js), team messages in the private #team channel.
   Supporters use `/supporter` (noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
   doubtful ones go to #team with Accept/Reject buttons. Cloudflare (2026-12-08, production env of the
-  Pages project): KV `bgp-supporters` bound as `SUPPORTERS`, secrets DISCORD_BOT_TOKEN + OPENAI_API_KEY set;
-  still missing PAYPAL_WEBHOOK_ID and DISCORD_CLIENT_SECRET. The console key CLOUDFLARE_API_TOKEN (account
+  Pages project): KV `bgp-supporters` bound as `SUPPORTERS`, secrets DISCORD_BOT_TOKEN + OPENAI_API_KEY + PAYPAL_WEBHOOK_ID set
+  (Live webhook 13D2998236204953V, only the 7 events in the README: owner chose not to add more);
+  still missing DISCORD_CLIENT_SECRET. The console key CLOUDFLARE_API_TOKEN (account
   bf129c5e79b2496cd5f888ebed71f88f) only has Workers KV Storage + Cloudflare Pages Edit: set Pages secrets
   with PATCH /accounts/<id>/pages/projects/bgp-biblegamesproject-website (env_vars type secret_text; no curl
   in the sandbox, use bun fetch); they apply from the next deploy. Discord Interactions Endpoint URL
