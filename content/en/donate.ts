@@ -229,7 +229,7 @@ export default {
         { name: "Friend", amount: 3, places: null as number | null, perks: ["Your name in the credits of the games we are developing"] },
         { name: "Supporter", amount: 5, places: null, perks: ["Your name on an item in the games we are developing", "Vote on decisions in the games we are developing"] },
         { name: "Patron", amount: 10, places: null, popular: true, perks: ["Secret codes that unlock exclusive outfits, companions and levels in our games", "Your name on a loading screen in the games we are developing"] },
-        { name: "Benefactor", amount: 25, places: 72, perks: ["Your name on a character (NPC) in the games we are developing", "A free Steam key for each game we are developing, on its release day"] },
+        { name: "Benefactor", amount: 25, places: 72, perks: ["Your name on a character (NPC) in one of our games", "A free Steam key for each game we are developing, on its release day"] },
         { name: "Pillar", amount: 50, places: 12, perks: ["Your name in the credits of all our games, including the ones already released", "Steam keys for all our games"] },
         { name: "Co-Creator", amount: 100, places: 4, perks: ["We will make the Christian game you ask us for, within our abilities and our own approach", "Your name at the start of the games we are developing: “With the support of…”"] },
       ],

@@ -73,7 +73,7 @@ and is not a programmer: reply in Spanish, short and plain.
 - Monthly levels (owner, 2026-12-03), shown as cards in the /donate support section; texts in
   `support.tiers` of `content/en/donate.ts`, amounts must match `monthlyTiers` in config.js (build
   checks). Exactly two new perks per level (owner, 2026-12-06): Friend = coloured Discord role + credits of the
-  games in development; Supporter adds item name + votes; Patron codes + loading screen; Benefactor NPC +
+  games in development; Supporter adds item name + votes; Patron codes + loading screen; Benefactor NPC (in one of our games) +
   free Steam key of each game in development on release day; Pillar all-games credits + Steam keys of all games; Co-Creator their game + "With the support of…".
   Wall of Honour (Benefactor up) is one line in the fine print. Early access/Tester was dropped (the free
   Tester role on Discord stays for everyone). Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
