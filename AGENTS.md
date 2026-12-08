@@ -55,7 +55,9 @@ and is not a programmer: reply in Spanish, short and plain.
   Wall of Honour (`/api/wall`, merged into the wall by page.js), team messages in the private #team channel.
   Supporters use `/supporter` (noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
   doubtful ones go to #team with Accept/Reject buttons. Needs in Cloudflare: KV binding `SUPPORTERS` and the
-  secrets listed in the README; until then every /api/ address answers 503.
+  secrets listed in the README; until then every /api/ address answers 503. Discord Interactions Endpoint URL
+  set to the preview's /api/discord/interactions (2026-12-08); another chat also uses this bot: never change
+  that URL, the level roles or the bot token/Client Secret without telling the owner.
 
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
