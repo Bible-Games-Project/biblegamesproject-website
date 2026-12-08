@@ -49,6 +49,14 @@ and is not a programmer: reply in Spanish, short and plain.
 
 ## Notes
 
+- Rewards bot (built 2026-12-08, `functions/`, README there): Cloudflare Pages Functions on the same project.
+  PayPal webhook (verified by certificate, no PayPal Secret: owner wants no access to money) → Discord level
+  roles (created 2026-12-08, IDs in `functions/_lib/config.ts`), names for the games (`/api/supporters`),
+  Wall of Honour (`/api/wall`, merged into the wall by page.js), team messages in the private #team channel.
+  Supporters use `/supporter` (noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
+  doubtful ones go to #team with Accept/Reject buttons. Needs in Cloudflare: KV binding `SUPPORTERS` and the
+  secrets listed in the README; until then every /api/ address answers 503.
+
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
 - Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
@@ -75,14 +83,12 @@ and is not a programmer: reply in Spanish, short and plain.
   only used to draft /donate. Everything about the website is managed here.
 - Monthly levels (owner, 2026-12-03), shown as cards in the /donate support section; texts in
   `support.tiers` of `content/en/donate.ts`, amounts must match `monthlyTiers` in config.js (build
-  checks). Exactly two new perks per level (owner, 2026-12-06): Friend = coloured Discord role + credits of the
+  checks, also against `functions/_lib/config.ts`). Exactly two new perks per level (owner, 2026-12-06): Friend = coloured Discord role + credits of the
   games in development; Supporter adds item name + votes; Patron codes + loading screen; Benefactor NPC (in one of our games) +
   free Steam key of each game in development on release day; Pillar all-games credits + Steam keys of all games; Co-Creator their game + "With the support of…".
   Wall of Honour (Benefactor up) is one line in the fine print. Early access/Tester was dropped (the free
   Tester role on Discord stays for everyone). Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
-  places), Pillar €50 (12), Co-Creator €100 (4). Planned, not built yet: a bot on Cloudflare (PayPal
-  webhooks → Discord roles via the existing "Bible Games Project" bot, Steam key pool, Wall of Honour
-  on the site). Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
+  places), Pillar €50 (12), Co-Creator €100 (4). Rewards bot: see its note above; Steam key pool not built yet. Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
   Cards say "All the benefits of the previous levels, plus:" (no tier name: owner, it looked like only the one below) and list only their own perks (owner, 2026-12-04;
   listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing

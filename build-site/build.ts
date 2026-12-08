@@ -11,6 +11,7 @@ import {
   IMAGES, absolute, breadcrumbLd, largest, layout, organizationLd, pageBody, videoGameLd, type Ctx,
 } from "./render";
 import { donateBody, donateDialog } from "./donate";
+import { supporterBody } from "./supporter";
 
 const ROOT = path.join(import.meta.dir, "..");
 const DIST = path.join(ROOT, "dist");
@@ -38,6 +39,7 @@ const v: Record<string, string> = {
   "config.js": hash("assets/donate/config.js"),
   "page.js": hash("assets/donate/page.js"),
   "donate.js": hash("assets/donate/donate.js"),
+  "supporter.js": hash("assets/donate/supporter.js"),
 };
 
 interface SitemapEntry { loc: string; images: string[] }
@@ -118,6 +120,21 @@ for (const lang of LANGUAGES) {
     });
   }
 
+  /* ---------- /supporter (English only for now; not indexed, not in the sitemap) ---------- */
+  if (lang.code === "en") {
+    const ctx: Ctx = { ui, v, used: new Set() };
+    const s = donate.supporter;
+    write(fileFor(lang.prefix, s.slug), layout({
+      ctx, lang: lang.hreflang, dir: lang.dir, ogLocale: ui.ogLocale,
+      title: s.title, description: s.description,
+      canonical: urlOf(s.slug), path: lang.prefix + "/" + s.slug, robots: "noindex", jsonLd: [org],
+      body: supporterBody(donate),
+      bodyClass: "page-supporter",
+      head: `<link rel="stylesheet" href="/assets/donate/donate.css?v=${v["donate.css"]}">\n`,
+      scripts: `<script src="/assets/donate/supporter.js?v=${v["supporter.js"]}" defer></script>\n`,
+    }));
+  }
+
   /* ---------- 404 (English only: Cloudflare serves /404.html for every unknown address) ---------- */
   if (lang.code === "en") {
     const ctx: Ctx = { ui, v, used: new Set() };
@@ -192,7 +209,7 @@ for (const f of htmlFiles) {
   }
   for (const m of html.matchAll(/\s(?:src|href)="(\/[^"?#]*)/g)) {
     const p = m[1];
-    if (p === "/" || p.startsWith("//")) continue;
+    if (p === "/" || p.startsWith("//") || p.startsWith("/api/")) continue; // /api/ = rewards bot (functions/)
     const exists = fs.existsSync(path.join(DIST, p)) || fs.existsSync(path.join(DIST, p + ".html")) || REDIRECTS.some(([from]) => from === p);
     if (!exists) throw new Error(`${f}: broken internal link ${p}`);
   }

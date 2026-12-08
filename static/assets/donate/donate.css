@@ -1213,3 +1213,39 @@ a.game__link--page:hover svg { transform: translateX(3px); }
 .wall__names .wall__name--pillar { color: var(--amber); font-size: 1.15em; }
 .wall__names .wall__name--co-creator { color: var(--amber); font-size: 1.35em; font-weight: 600; flex-basis: 100%; text-align: center; }
 .wall__names .wall__name--co-creator::before { display: none; }
+
+/* Elements switched on and off by the scripts (buttons have their own display) */
+.page-donate [hidden], .page-supporter [hidden] { display: none !important; }
+
+/* /supporter: monthly supporters choose their name and connect Discord */
+.supporter h1 { margin-bottom: .8rem; }
+.supporter .lead { margin-bottom: 2rem; }
+.supporter__card {
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.6rem;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 1px 0 rgba(28,17,11,.04), 0 12px 32px -18px rgba(28,17,11,.25);
+}
+.supporter__card .btn { margin-top: 1.1rem; }
+.supporter__label { display: block; margin-bottom: .5rem; font-weight: 600; }
+.supporter__row { display: flex; gap: .7rem; flex-wrap: wrap; }
+.supporter__row .supporter__input { flex: 1 1 14rem; }
+.supporter__row .btn { margin-top: 0; }
+.supporter__input {
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--red-600);
+  border-radius: 12px;
+  background: var(--white);
+  font: 500 1.05rem var(--sans);
+  color: var(--ink);
+}
+.supporter__input:focus { outline: 2px solid var(--amber); outline-offset: 2px; }
+.supporter__check { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1rem; font-size: .95rem; cursor: pointer; }
+.supporter__check input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--crimson); }
+.supporter__level span { color: var(--text-muted); }
+.supporter__level strong { font-size: 1.25rem; }
+.supporter__h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+.supporter__status, .supporter__note { margin-top: 1rem; font-weight: 500; color: var(--red-700); }
+.supporter > .container > .donate__fine { margin-top: 1.5rem; }

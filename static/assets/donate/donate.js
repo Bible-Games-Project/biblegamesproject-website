@@ -246,6 +246,7 @@
           'Thank you for walking with us!',
           'Your monthly support as ' + payment.tier.name + ' (' + fmt(payment.amount) + ' per month) is set up. ' +
           'You can manage or cancel it anytime from your PayPal account.',
+          data && data.subscriptionID,
           data && data.subscriptionID
         );
       };
@@ -326,8 +327,12 @@
 
   /* ---------- Step 3: thank you ---------- */
 
-  function showThanks(title, text, reference) {
+  function showThanks(title, text, reference, subscriptionId) {
     closeButtons();
+    var rewards = $('[data-thanks-rewards]');
+    rewards.hidden = !subscriptionId;
+    if (subscriptionId) rewards.href = '/supporter?sub=' + encodeURIComponent(subscriptionId);
+    $('[data-close]', $('[data-step="thanks"]')).className = 'btn ' + (subscriptionId ? 'btn--ghost' : 'btn--primary');
     $('[data-thanks-title]').textContent = title;
     $('[data-thanks-text]').textContent = text + (reference ? ' Reference: ' + reference + '.' : '');
     showStep('thanks');

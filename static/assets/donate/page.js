@@ -196,4 +196,36 @@
     watched.forEach(function (n) { io2.observe(n); });
   }
 
+  /* ---------- Wall of Honour: names added by the rewards bot ---------- */
+
+  // The names written in content/wall.json are already on the page; the bot's list (monthly
+  // supporters who agreed) is added here, everyone together, higher levels first.
+  var wall = document.getElementById("wall");
+  var wallList = wall && wall.querySelector(".wall__names");
+  if (wallList && window.fetch) {
+    fetch("/api/wall").then(function (r) { return r.ok ? r.json() : { people: [] }; }).then(function (d) {
+      var people = (d && d.people) || [];
+      if (!people.length) return;
+      var RANK = { "co-creator": 0, pillar: 1, benefactor: 2 };
+      var items = Array.prototype.map.call(wallList.children, function (li, i) {
+        var m = /wall__name--([a-z-]+)/.exec(li.className);
+        return { name: li.textContent, tier: m ? m[1] : null, i: i };
+      });
+      people.forEach(function (p) {
+        var same = items.filter(function (it) { return it.name.toLowerCase() === String(p.name).toLowerCase(); })[0];
+        if (same) { if (p.tier && (RANK[p.tier] < (RANK[same.tier] == null ? 3 : RANK[same.tier]))) same.tier = p.tier; }
+        else items.push({ name: String(p.name), tier: p.tier in RANK ? p.tier : null, i: items.length });
+      });
+      items.sort(function (a, b) { return ((RANK[a.tier] == null ? 3 : RANK[a.tier]) - (RANK[b.tier] == null ? 3 : RANK[b.tier])) || a.i - b.i; });
+      wallList.textContent = "";
+      items.forEach(function (it) {
+        var li = document.createElement("li");
+        if (it.tier) li.className = "wall__name--" + it.tier;
+        li.textContent = it.name;
+        wallList.appendChild(li);
+      });
+      wall.hidden = false;
+    }).catch(function () { /* the names already on the page stay */ });
+  }
+
 })();

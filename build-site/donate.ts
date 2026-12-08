@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { PAYPAL_CAMPAIGN } from "../content/site";
 import { attr, picture, type Ctx } from "./render";
+import { TIERS } from "../functions/_lib/config";
 
 export type DonateTexts = typeof import("../content/en/donate").default;
 
@@ -41,9 +42,9 @@ function gameCard(g: GameItem, t: DonateTexts, ctx: Ctx, sizes: string, compact 
 }
 
 /** The monthly tiers PayPal charges (config.js): the page must show the same names and amounts. */
-function configTiers(): { amount: number; shortName: string }[] {
+function configTiers(): { amount: number; shortName: string; planId?: string }[] {
   const src = fs.readFileSync(path.join(import.meta.dir, "../static/assets/donate/config.js"), "utf8");
-  const win: { BGP_DONATE_CONFIG?: { monthlyTiers?: { amount: number; shortName: string }[] } } = {};
+  const win: { BGP_DONATE_CONFIG?: { monthlyTiers?: { amount: number; shortName: string; planId?: string }[] } } = {};
   new Function("window", src)(win);
   return win.BGP_DONATE_CONFIG?.monthlyTiers ?? [];
 }
@@ -53,6 +54,9 @@ function tierBlock(t: DonateTexts): string {
   const paid = configTiers();
   const mismatch = tt.items.length !== paid.length || tt.items.some((it, i) => it.amount !== paid[i].amount || it.name !== paid[i].shortName);
   if (mismatch) throw new Error("donate: support.tiers in content/en/donate.ts and monthlyTiers in static/assets/donate/config.js differ (names or amounts)");
+  // The rewards bot (functions/_lib/config.ts) must know the same levels, PayPal plans and limited places.
+  const botMismatch = TIERS.length !== paid.length || TIERS.some((b, i) => b.name !== paid[i].shortName || b.amount !== paid[i].amount || b.planId !== paid[i].planId || b.places !== tt.items[i].places);
+  if (botMismatch) throw new Error("donate: TIERS in functions/_lib/config.ts differ from monthlyTiers in config.js or the places in content/en/donate.ts");
   const euro = (n: number) => `€${n}`;
   const cards = tt.items.map((it, i) => {
     const perks = i === 0 ? [...tt.all, ...it.perks] : it.perks;
@@ -80,15 +84,14 @@ ${cards}
 }
 
 
-/** Wall of Honour: names from content/wall.json, all together, higher levels first. Hidden while empty. */
+/** Wall of Honour: names from content/wall.json (page.js adds the rewards bot's), all together, higher levels first. Hidden while empty. */
 function wallSection(t: DonateTexts): string {
   const RANK: Record<string, number> = { "co-creator": 0, pillar: 1, benefactor: 2 };
   let people: { name: string; tier: string | null }[] = [];
   try { people = JSON.parse(fs.readFileSync(path.join(import.meta.dir, "../content/wall.json"), "utf8")).people ?? []; } catch { /* no wall yet */ }
-  if (!people.length) return "";
   const sorted = people.map((p, i) => ({ ...p, i })).sort((a, b) => (RANK[a.tier ?? ""] ?? 3) - (RANK[b.tier ?? ""] ?? 3) || a.i - b.i);
   const w = t.wall;
-  return `<section class="wall" id="wall" aria-labelledby="wall-title">
+  return `<section class="wall" id="wall" aria-labelledby="wall-title"${people.length ? "" : " hidden"}>
 <div class="container">
 <div class="section-head reveal">
 <p class="eyebrow">${w.eyebrow}</p>
@@ -331,6 +334,7 @@ export function donateDialog(t: DonateTexts): string {
 <h2 data-thanks-title>${d.thanks}</h2>
 <p data-thanks-text></p>
 <p class="donate__fine donate__fine--center">${d.receipt}</p>
+<a class="btn btn--primary" href="/supporter" data-thanks-rewards hidden>${d.rewards}</a>
 <button class="btn btn--primary" type="button" data-close>${d.backHome}</button>
 </div>
 </dialog>
