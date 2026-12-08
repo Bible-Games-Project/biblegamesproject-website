@@ -219,7 +219,8 @@ export default {
     tiers: {
       // The first card lists `all` plus its own perks; the others say "All the benefits of the previous levels, plus:".
       // Owner (2026-12-06): exactly two new perks per level, no early access.
-      all: ["A coloured role on our Discord server"],
+      // Owner (2026-12-08): the private donors' channel is a Friend perk (so every level has it).
+      all: ["A coloured role and a private donors' channel on our Discord server"],
       perMonth: "/month",
       popular: "Most popular",
       places: "{n} places",

@@ -63,6 +63,9 @@ and is not a programmer: reply in Spanish, short and plain.
   in the sandbox, use bun fetch); they apply from the next deploy. Discord Interactions Endpoint URL
   set to the preview's /api/discord/interactions (2026-12-08); another chat also uses this bot: never change
   that URL, the level roles or the bot token/Client Secret without telling the owner.
+  Donors' channel (owner, 2026-12-08, a Friend perk): category "🔒 DONORS" 1579954584535695462 with #donors
+  1579954589023867111 (only the 6 level roles + Founder + Team) and #donors-only 1579954587383635998 (read-only teaser
+  for everyone else, hidden from donors; bot message 1579954590672097404: add the /donate link once the domain is live).
 
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
