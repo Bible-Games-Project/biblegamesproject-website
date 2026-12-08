@@ -29,7 +29,7 @@ window.BGP_DONATE_CONFIG = {
     { amount: 10, shortName: 'Patron', name: 'Patron of Bible Games Project', planId: 'P-9H216172RH6796105NML3SAI', popular: true },
     { amount: 25, shortName: 'Benefactor', name: 'Benefactor of Bible Games Project', planId: 'P-35647527WL2229432NML3SWQ' },
     { amount: 50, shortName: 'Pillar', name: 'Pillar of Bible Games Project', planId: 'P-45S46616TK384202WNML3TGQ' },
-    { amount: 100, shortName: 'Co-Creator', name: 'Co-Creator of Bible Games Project', planId: '' },
+    { amount: 100, shortName: 'Co-Creator', name: 'Co-Creator of Bible Games Project', planId: 'P-96D63787P8581445RNML3TWA' },
   ],
   defaultMonthlyTier: 2,
 

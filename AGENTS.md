@@ -60,7 +60,9 @@ and is not a programmer: reply in Spanish, short and plain.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` (Live, set 2026-12-08, account biblegamesproject@gmail.com) and the plan IDs in
-  `static/assets/donate/config.js` are filled in (plans still missing).
+  `static/assets/donate/config.js` are filled in (all 6 plans set 2026-12-08, product "Bible Games Project monthly support",
+  EUR, unlimited cycles, auto-bill off). Patreon links (footer icon + old-site links on home/shop) are
+  still there: ask the owner before removing them, after a real test payment.
 - Counter bot: `tools/donate-stats/` (README lists the GitHub secrets), run daily at 03:30 UTC by
   `.github/workflows/donate-stats.yml`; it commits `static/data/stats.json` to main, so pull before
   pushing around that time. Steam lifetime users and Patreon are typed in `manual.json` from the
