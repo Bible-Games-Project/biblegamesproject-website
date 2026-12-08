@@ -56,7 +56,7 @@ const home: Page = {
       blocks: [
         { type: "p", html: "Our games can be used for: Sunday School lessons, Youth group activities, Family Bible study, Christian education.", strong: true, center: true, lead: true },
         { type: "p", html: "Follow us for new Christian games, updates, and releases.", strong: true, center: true },
-        { type: "social", networks: ["tiktok", "instagram", "youtube", "patreon", "discord"] },
+        { type: "social", networks: ["tiktok", "instagram", "youtube", "discord"] },
       ],
     },
   ],

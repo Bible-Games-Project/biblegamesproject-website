@@ -10,7 +10,6 @@ export const SOCIAL: Record<string, { name: string; url: string }> = {
   tiktok: { name: "TikTok", url: "https://www.tiktok.com/@biblegamesproject" },
   instagram: { name: "Instagram", url: "https://www.instagram.com/biblegamesproject/" },
   youtube: { name: "YouTube", url: "https://www.youtube.com/channel/UC94lXC7vzvH2PCBMNqEPITg" },
-  patreon: { name: "Patreon", url: "https://www.patreon.com/c/biblegamesproject/membership" },
   discord: { name: "Discord", url: "https://discord.gg/fY465r2kDx" },
 };
 

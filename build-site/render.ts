@@ -2,7 +2,7 @@
 import type { Action, Block, Card, Hero, Page, Section } from "./types";
 import { EMAIL, GAMES, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
 import imagesJson from "../content/images.json";
-import { siDiscord, siInstagram, siPatreon, siTiktok, siYoutube } from "simple-icons";
+import { siDiscord, siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 export interface ImageInfo { w: number; h: number; widths: number[]; og?: string; video?: string }
 export const IMAGES = imagesJson as Record<string, ImageInfo>;
@@ -60,7 +60,7 @@ function media(name: string, o: ImgOpts): string {
 }
 
 const ICONS: Record<string, { path: string }> = {
-  tiktok: siTiktok, instagram: siInstagram, youtube: siYoutube, patreon: siPatreon, discord: siDiscord,
+  tiktok: siTiktok, instagram: siInstagram, youtube: siYoutube, discord: siDiscord,
 };
 
 function button(a: Action, extraCls = ""): string {
