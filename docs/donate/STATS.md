@@ -1,7 +1,9 @@
 # Community statistics on /donate — how they are calculated
 
-The "Our community" section shows **Players reached**, **Supporters**, **Monthly supporters** and
-the **Monthly support** box (amount given every month, with a bar when a goal is set). They come
+The "Our community" section shows **Players reached**, **Supporters** and **Games released** (owner,
+2026-12-08: monthly supporters are still too few to show; the card can come back in
+`community.stats`). Games released is counted at build time from `games.items` with status
+`released`. Monthly supporters and the **Monthly support** box (amount given every month, with a bar when a goal is set). They come
 from `static/data/stats.json` (served at `/data/stats.json`), written by
 `tools/donate-stats/run.ts`. The daily GitHub Action `.github/workflows/donate-stats.yml` runs
 it at 03:30 UTC, commits the file if a figure changed and starts the preview deploy. Setup of
@@ -27,7 +29,8 @@ Someone who plays two games, or on two platforms, counts more than once (the pag
   (event codes T0002, T0006, T0011, T0013, status S), not fully refunded.
 - **Patreon** — everyone who has ever paid, **typed by hand** in `manual.json`.
 - **Purchases** — Google Play orders "Charged" without refund/chargeback; App Store units with a
-  non-zero price; Steam `net_units_sold` on rows with sales (IPartnerFinancialsService).
+  non-zero price; Steam `net_units_sold` on rows with sales (IPartnerFinancialsService); while that key is not set,
+  Steam units minus returns per game are typed in `manual.json` (`steam.purchases`).
 
 ## Monthly supporters and monthly support (`monthlySupporters`, `monthlyAmount`)
 

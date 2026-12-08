@@ -192,7 +192,7 @@ ${m.paragraphs.map((p) => `<p>${p}</p>`).join("\n")}
 </div>
 <div class="stats">
 ${c.stats
-  .map((st) => `<article class="stat reveal" data-stat="${st.key}">
+  .map((st) => `<article class="stat reveal" data-stat="${st.key}"${st.key === "gamesReleased" ? ` data-count="${gm.items.filter((g) => g.status === "released").length}"` : ""}>
 <p class="stat__value" data-value aria-live="polite">—</p>
 <h3 class="stat__label">${st.label}</h3>
 <p class="stat__desc">${st.desc}</p>

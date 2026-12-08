@@ -65,6 +65,14 @@ await platform("steam", "Steam", ["purchases"], !!env.STEAM_FINANCIAL_API_KEY, (
   s.players = users.length ? users.reduce((a, b) => a + b, 0) : null;
   s.playersAsOf = users.length ? manual.steam.playersAsOf : null;
   s.playersStaleAfterDays = 45;
+  // Steam purchases typed by hand while the Financial API key is not set.
+  const units = Object.values<number | null>(manual.steam.purchases?.units ?? {}).filter((n): n is number => typeof n === "number");
+  if (!env.STEAM_FINANCIAL_API_KEY && units.length) {
+    s.purchases = units.reduce((a, b) => a + b, 0);
+    s.purchasesAsOf = manual.steam.purchases.asOf;
+    s.purchasesStaleAfterDays = 45;
+  }
+  if (s.status === "not-configured" && (s.players != null || s.purchases != null)) s.status = "manual";
 }
 
 // Patreon: typed in manual.json.
@@ -80,7 +88,8 @@ await platform("steam", "Steam", ["purchases"], !!env.STEAM_FINANCIAL_API_KEY, (
 
 const out = {
   _readme: "Written once a day by tools/donate-stats/run.ts (see docs/donate/STATS.md). Per platform: its figures and when they were last verified. null = not verified, so the page leaves it out. Never put estimated numbers here.",
-  updatedAt: anyOk ? now : (prev.updatedAt ?? null),
+  // Without any API run, the newest date of the figures typed by hand.
+  updatedAt: anyOk ? now : ([prev.updatedAt, manual.steam.playersAsOf, manual.steam.purchases?.asOf, manual.patreon.asOf].filter(Boolean).sort().pop() ?? null),
   currency: "EUR",
   platforms,
 };

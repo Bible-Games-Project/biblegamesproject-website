@@ -89,6 +89,9 @@ and is not a programmer: reply in Spanish, short and plain.
 - Community counters (owner, 2026-12-02): players, supporters (donors + buyers), monthly supporters
   and a monthly support box, to push recurring giving. Money total is computed but not shown.
   Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null: owner has no monthly goal for now, 2026-12-08).
+  Counters shown (owner 2026-12-08): Players reached, Supporters, Games released (no money total, monthly
+  supporters hidden until they grow). First figures typed by hand 2026-12-08 (Steam 1,994 + 60 unique users,
+  173 net units; Patreon 4 ever = 4 now). Owner wants Google Play and App Store automated (keys → GitHub secrets).
   Owner 2026-12-08: Co-Creator stays at 4 places; no "cover the fees" option; tax question parked for now.
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
   only used to draft /donate. Everything about the website is managed here.

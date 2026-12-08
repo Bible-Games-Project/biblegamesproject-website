@@ -1,6 +1,6 @@
 {
   "_readme": "Written once a day by tools/donate-stats/run.ts (see docs/donate/STATS.md). Per platform: its figures and when they were last verified. null = not verified, so the page leaves it out. Never put estimated numbers here.",
-  "updatedAt": null,
+  "updatedAt": "2026-12-08",
   "currency": "EUR",
   "platforms": {
     "paypal": {
@@ -28,21 +28,23 @@
     },
     "steam": {
       "name": "Steam",
-      "status": "not-configured",
+      "status": "manual",
       "verifiedAt": null,
-      "purchases": null,
-      "players": null,
-      "playersAsOf": null,
-      "playersStaleAfterDays": 45
+      "purchases": 173,
+      "players": 2054,
+      "playersAsOf": "2026-12-08",
+      "playersStaleAfterDays": 45,
+      "purchasesAsOf": "2026-12-08",
+      "purchasesStaleAfterDays": 45
     },
     "patreon": {
       "name": "Patreon",
-      "status": "not-configured",
-      "verifiedAt": null,
+      "status": "manual",
+      "verifiedAt": "2026-12-08",
       "staleAfterDays": 3650,
-      "supporters": null,
+      "supporters": 4,
       "contributions": null,
-      "monthlySupporters": null,
+      "monthlySupporters": 4,
       "monthlyAmount": null
     }
   }

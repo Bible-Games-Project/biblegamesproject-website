@@ -116,6 +116,11 @@
 
     if (renderGoal(platforms, currency)) anyShown = true;
     if (!anyShown) return;
+    // Figures known when the site is built (games released): shown with the others.
+    document.querySelectorAll('[data-stat][data-count]').forEach(function (card) {
+      card.classList.add('has-value');
+      countUp(card.querySelector('[data-value]'), Number(card.getAttribute('data-count')), function (n) { return new Intl.NumberFormat('en-IE').format(n); });
+    });
     var section = document.querySelector("[data-community]");
     if (section) section.hidden = false;
     var updated = document.querySelector('[data-stats-updated]');
