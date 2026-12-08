@@ -5,7 +5,7 @@
 // (Play Console → Download reports → "Copy Cloud Storage URI", e.g. pubsite_prod_rev_0123…).
 import { decodeText, http, json, jwt, num, parseTable, unzip } from "./lib";
 
-export async function googlePlay(serviceAccount: string, bucketUri: string) {
+export async function googlePlay(serviceAccount: string, bucketUri: string, exclude: string[] = []) {
   const sa = JSON.parse(serviceAccount);
   const now = Math.floor(Date.now() / 1000);
   const assertion = jwt("RS256", {}, {
@@ -36,7 +36,7 @@ export async function googlePlay(serviceAccount: string, bucketUri: string) {
 
   // Players: "Daily Device Installs" of every app and month.
   let players = 0;
-  for (const name of (await list("stats/installs/")).filter((n) => /_\d{6}_overview\.csv$/.test(n))) {
+  for (const name of (await list("stats/installs/")).filter((n) => /_\d{6}_overview\.csv$/.test(n) && !exclude.some((p) => n.includes(`_${p}_`)))) {
     for (const row of parseTable(decodeText(await download(name)))) players += num(row["Daily Device Installs"]);
   }
 
@@ -46,7 +46,7 @@ export async function googlePlay(serviceAccount: string, bucketUri: string) {
     for (const file of unzip(await download(name)).filter((f) => f.name.endsWith(".csv"))) {
       for (const row of parseTable(decodeText(file.data))) {
         const order = row["Order Number"], status = (row["Financial Status"] ?? "").toLowerCase();
-        if (!order) continue;
+        if (!order || exclude.includes(row["Product ID"] ?? "")) continue;
         if (status === "charged") charged.add(order);
         else if (status === "refund" || status.includes("chargeback")) refunded.add(order);
       }

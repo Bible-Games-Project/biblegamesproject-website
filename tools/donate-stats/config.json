@@ -1,5 +1,9 @@
 {
   "_readme": "Settings of the daily statistics job (tools/donate-stats/run.ts). Not secret.",
   "paypalStartDate": "2023-01-01",
-  "appStoreFirstYear": 2024
+  "appStoreFirstYear": 2024,
+  "googlePlayExclude": [
+    "com.biblegames.bgpadmin"
+  ],
+  "_googlePlayExclude": "Google Play packages that are not games (their installs and orders are not counted)."
 }

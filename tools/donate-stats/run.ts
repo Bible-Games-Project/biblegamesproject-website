@@ -51,7 +51,7 @@ await platform("paypal", "PayPal", ["supporters", "contributions", "monthlySuppo
   !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET), () => paypal(env, config.paypalStartDate));
 
 await platform("googlePlay", "Google Play", ["players", "purchases"],
-  !!(env.GOOGLE_PLAY_SERVICE_ACCOUNT && env.GOOGLE_PLAY_BUCKET), () => googlePlay(env.GOOGLE_PLAY_SERVICE_ACCOUNT!, env.GOOGLE_PLAY_BUCKET!));
+  !!(env.GOOGLE_PLAY_SERVICE_ACCOUNT && env.GOOGLE_PLAY_BUCKET), () => googlePlay(env.GOOGLE_PLAY_SERVICE_ACCOUNT!, env.GOOGLE_PLAY_BUCKET!, config.googlePlayExclude ?? []));
 
 await platform("appStore", "App Store", ["players", "purchases"],
   !!(env.ASC_ISSUER_ID && env.ASC_KEY_ID && env.ASC_PRIVATE_KEY && env.ASC_VENDOR_NUMBER), () => appStore(env, config.appStoreFirstYear));
