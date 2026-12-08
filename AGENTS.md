@@ -88,7 +88,8 @@ and is not a programmer: reply in Spanish, short and plain.
   How each figure is counted: `docs/donate/STATS.md`. If a platform shows `status: "error"`, read `lastError`.
 - Community counters (owner, 2026-12-02): players, supporters (donors + buyers), monthly supporters
   and a monthly support box, to push recurring giving. Money total is computed but not shown.
-  Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null until the owner gives it).
+  Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null: owner has no monthly goal for now, 2026-12-08).
+  Owner 2026-12-08: Co-Creator stays at 4 places; no "cover the fees" option; tax question parked for now.
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
   only used to draft /donate. Everything about the website is managed here.
 - Monthly levels (owner, 2026-12-03), shown as cards in the /donate support section; texts in
