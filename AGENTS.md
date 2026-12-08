@@ -59,7 +59,8 @@ and is not a programmer: reply in Spanish, short and plain.
   mission (real photo), counters (hidden until `static/data/stats.json` has a number), why, other ways to help, all games, FAQ, mobile sticky Donate button.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
-  `paypalClientId` and the plan IDs in `static/assets/donate/config.js` are filled in.
+  `paypalClientId` (Live, set 2026-12-08, account biblegamesproject@gmail.com) and the plan IDs in
+  `static/assets/donate/config.js` are filled in (plans still missing).
 - Counter bot: `tools/donate-stats/` (README lists the GitHub secrets), run daily at 03:30 UTC by
   `.github/workflows/donate-stats.yml`; it commits `static/data/stats.json` to main, so pull before
   pushing around that time. Steam lifetime users and Patreon are typed in `manual.json` from the

@@ -15,7 +15,7 @@
  *   ID is shown as "coming soon".
  */
 window.BGP_DONATE_CONFIG = {
-  paypalClientId: '',
+  paypalClientId: 'BAANgq3s2dL2NCHHSf7Uq9JBdfpM3Royln4_DaI9fXrYym7WDPOiJIt3vEl9n48AqRIp8ZymBfUOZzWADI', // Live, app "Bible Games Project web" (biblegamesproject@gmail.com)
   currency: 'EUR',
 
   oneTimeAmounts: [5, 10, 25, 50],
