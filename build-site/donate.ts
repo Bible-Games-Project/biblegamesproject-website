@@ -142,6 +142,31 @@ ${n.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(100vw - 2.5rem
 </div>
 </section>
 
+<section class="support" id="support" aria-labelledby="support-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${s.eyebrow}</p>
+<h2 id="support-title">${s.h2}</h2>
+<p class="section-lead">${s.lead}</p>
+</div>
+${tierBlock(t)}
+<div class="plans plans--single">
+<article class="plan reveal">
+<p class="plan__kicker">${s.once.kicker}</p>
+<h3>${s.once.h3}</h3>
+<p class="plan__text">${s.once.text}</p>
+<div class="quick-amounts" data-plan-amounts></div>
+<a class="btn btn--primary" href="#support" data-donate data-mode="once">${s.once.button}${ARROW}</a>
+<p class="plan__fine">${s.once.fine}</p>
+</article>
+</div>
+<p class="support__secure reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>${s.secure}</p>
+<noscript><p class="support__secure"><a href="${PAYPAL_CAMPAIGN}">${s.noscript}</a></p></noscript>
+</div>
+</section>
+
+${wallSection(t)}
+
 <section class="mission" aria-labelledby="mission-title">
 <div class="container mission__grid">
 <figure class="mission__art mission__art--photo reveal">
@@ -217,30 +242,6 @@ ${w.reasons
 </div>
 </section>
 
-<section class="support" id="support" aria-labelledby="support-title">
-<div class="container">
-<div class="section-head reveal">
-<p class="eyebrow eyebrow--red">${s.eyebrow}</p>
-<h2 id="support-title">${s.h2}</h2>
-<p class="section-lead">${s.lead}</p>
-</div>
-${tierBlock(t)}
-<div class="plans plans--single">
-<article class="plan reveal">
-<p class="plan__kicker">${s.once.kicker}</p>
-<h3>${s.once.h3}</h3>
-<p class="plan__text">${s.once.text}</p>
-<div class="quick-amounts" data-plan-amounts></div>
-<a class="btn btn--primary" href="#support" data-donate data-mode="once">${s.once.button}${ARROW}</a>
-<p class="plan__fine">${s.once.fine}</p>
-</article>
-</div>
-<p class="support__secure reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>${s.secure}</p>
-<noscript><p class="support__secure"><a href="${PAYPAL_CAMPAIGN}">${s.noscript}</a></p></noscript>
-</div>
-</section>
-
-${wallSection(t)}
 <section class="help" id="help" aria-labelledby="help-title">
 <div class="container">
 <div class="section-head reveal">

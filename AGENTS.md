@@ -55,8 +55,8 @@ and is not a programmer: reply in Spanish, short and plain.
 - `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
 - /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
-  Survivors), mission (real photo), counters (hidden until `static/data/stats.json` has a number),
-  why, support, other ways to help, all games, FAQ, mobile sticky Donate button.
+  Survivors), support (levels, moved up by the owner 2026-12-08 so they are not far down), Wall of Honour,
+  mission (real photo), counters (hidden until `static/data/stats.json` has a number), why, other ways to help, all games, FAQ, mobile sticky Donate button.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` and the plan IDs in `static/assets/donate/config.js` are filled in.
@@ -90,7 +90,7 @@ and is not a programmer: reply in Spanish, short and plain.
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
-- Wall of Honour (owner, 2026-12-03): section on /donate between support and help, built from
+- Wall of Honour (owner, 2026-12-03): section on /donate right after support, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.

@@ -354,7 +354,7 @@
 
 .why {
   padding: clamp(5rem, 11vw, 8.5rem) 0;
-  background: var(--paper);
+  background: var(--sand);
 }
 
 .section-head {
