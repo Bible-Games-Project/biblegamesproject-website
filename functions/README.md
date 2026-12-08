@@ -21,7 +21,7 @@ What it does:
 Settings: IDs in `_lib/config.ts` (plans must match `static/assets/donate/config.js`: the build checks).
 
 Set up in Cloudflare (Pages project → Settings):
-- Binding: KV namespace as `SUPPORTERS`.
+- Binding: KV namespace as `SUPPORTERS` (namespace `bgp-supporters`, production environment).
 - Secrets: `DISCORD_BOT_TOKEN`, `DISCORD_CLIENT_SECRET` (Discord developer portal → OAuth2),
   `OPENAI_API_KEY`, `PAYPAL_WEBHOOK_ID` (PayPal developer → Live app → Webhooks).
 - Discord portal → OAuth2 → Redirects: `https://<site>/api/discord/callback`;

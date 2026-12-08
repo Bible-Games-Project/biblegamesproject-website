@@ -54,8 +54,12 @@ and is not a programmer: reply in Spanish, short and plain.
   roles (created 2026-12-08, IDs in `functions/_lib/config.ts`), names for the games (`/api/supporters`),
   Wall of Honour (`/api/wall`, merged into the wall by page.js), team messages in the private #team channel.
   Supporters use `/supporter` (noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
-  doubtful ones go to #team with Accept/Reject buttons. Needs in Cloudflare: KV binding `SUPPORTERS` and the
-  secrets listed in the README; until then every /api/ address answers 503. Discord Interactions Endpoint URL
+  doubtful ones go to #team with Accept/Reject buttons. Cloudflare (2026-12-08, production env of the
+  Pages project): KV `bgp-supporters` bound as `SUPPORTERS`, secrets DISCORD_BOT_TOKEN + OPENAI_API_KEY set;
+  still missing PAYPAL_WEBHOOK_ID and DISCORD_CLIENT_SECRET. The console key CLOUDFLARE_API_TOKEN (account
+  bf129c5e79b2496cd5f888ebed71f88f) only has Workers KV Storage + Cloudflare Pages Edit: set Pages secrets
+  with PATCH /accounts/<id>/pages/projects/bgp-biblegamesproject-website (env_vars type secret_text; no curl
+  in the sandbox, use bun fetch); they apply from the next deploy. Discord Interactions Endpoint URL
   set to the preview's /api/discord/interactions (2026-12-08); another chat also uses this bot: never change
   that URL, the level roles or the bot token/Client Secret without telling the owner.
 
