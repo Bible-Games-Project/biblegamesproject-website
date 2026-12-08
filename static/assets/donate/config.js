@@ -24,7 +24,7 @@ window.BGP_DONATE_CONFIG = {
   maxAmount: 10000,
 
   monthlyTiers: [
-    { amount: 3, shortName: 'Friend', name: 'Friend of Bible Games Project', planId: '' },
+    { amount: 3, shortName: 'Friend', name: 'Friend of Bible Games Project', planId: 'P-3H208932KN112482BNML3O7Y' },
     { amount: 5, shortName: 'Supporter', name: 'Supporter of Bible Games Project', planId: '' },
     { amount: 10, shortName: 'Patron', name: 'Patron of Bible Games Project', planId: '', popular: true },
     { amount: 25, shortName: 'Benefactor', name: 'Benefactor of Bible Games Project', planId: '' },
