@@ -40,7 +40,7 @@ const page: Page = {
         { type: "p", html: "Android devices", strong: true, center: true },
         { type: "p", html: "iOS devices", strong: true, center: true },
         { type: "p", html: "Designed for kids, youth groups, adults, and church use.", strong: true, center: true },
-        { type: "social", networks: ["tiktok", "instagram", "youtube"] },
+        { type: "social", networks: ["tiktok", "instagram", "youtube", "discord"] },
       ],
     },
   ],
