@@ -1,5 +1,5 @@
 {
-  "_readme": "Wall of Honour on /donate. Only people who agreed to have their name shown. tier: null (gave before the monthly levels or another way), \"benefactor\", \"pillar\" or \"co-creator\". All appear together; higher levels first and larger.",
+  "_readme": "Wall of Honour on /donate, for Benefactor and up (owner 2026-12-09). Only people who agreed to have their name shown. tier: null = the 4 donors from before the monthly levels, kept as an exception by the owner (do not add new ones without a level); otherwise \"benefactor\", \"pillar\" or \"co-creator\". All appear together; higher levels first and larger.",
   "people": [
     { "name": "Diamond Kalley", "tier": null },
     { "name": "Alvaro Falcón", "tier": null },

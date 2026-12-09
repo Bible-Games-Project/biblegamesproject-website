@@ -126,7 +126,7 @@ and is not a programmer: reply in Spanish, short and plain.
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
-- Wall of Honour (owner, 2026-12-03): section on /donate right after support, built from
+- Wall of Honour (owner, 2026-12-03; Benefactor and up only, owner 2026-12-09: the 4 earlier donors with tier null stay as an exception, add no more): section on /donate right after support, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.
