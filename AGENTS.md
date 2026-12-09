@@ -132,3 +132,9 @@ and is not a programmer: reply in Spanish, short and plain.
   the proxy): the full apps have almost only Sabé family reviews, never use those; the Android demo
   `com.biblegamesproject.didacticjesusgame` has 123 (81 five-star); skip family and the 2023 wave of the owner's students.
   App Store RSS (itunes.apple.com/es): 4 five-star, Spanish/Catalan. Quotes go on the site only after the owner says yes.
+- Domain DNS (GoDaddy, nameservers ns11/ns12.domaincontrol.com, seen 2026-12-09, 13 records, page 2 not seen yet):
+  `@` A 15.197.225.128 + 3.33.251.168 (GoDaddy forwarding: biblegamesproject.com → www, target cut off in the paste),
+  `www` CNAME ghs.googlehosted.com (old Google Sites), `_domainconnect` CNAME, TXT `ca3-…` and a TXT with a site description.
+  Plan proposed to the owner: add www.biblegamesproject.com as a custom domain of the Pages project, then change only
+  the `www` CNAME to bgp-biblegamesproject-website.pages.dev; keep the forwarding and every other record. Not done: wait for a yes.
+- Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
