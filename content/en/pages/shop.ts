@@ -1,4 +1,5 @@
 import type { Page } from "../../../build-site/types";
+import { BOOKS } from "../../site";
 
 
 const page: Page = {
@@ -27,6 +28,18 @@ const page: Page = {
           { img: "bible-unlocked-cover", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "PLAY NOW", href: "/bible-unlocked" }, title: { tag: "h3", html: "Bible Unlocked" } },
           { img: "the-lost-sheep-cover-3", alt: "The Lost Sheep cover: a lamb on a path between red trees", href: "/the-lost-sheep", action: { text: "PLAY NOW", href: "/the-lost-sheep" }, title: { tag: "h3", html: "The Lost Sheep" } },
           { img: "didactic-jesus-cover-3", alt: "Didactic Jesus Game cover: a pixel-art village and a girl in a white coat", href: "/didactic-jesus", action: { text: "PLAY NOW", href: "/didactic-jesus" }, title: { tag: "h3", html: "Didactic Jesus" } },
+        ] },
+      ],
+    },
+    // Joan's books on Amazon (owner asked for a Books section, 2026-12-09). Covers from the Amazon pages.
+    {
+      id: "books",
+      blocks: [
+        { type: "heading", tag: "h2", html: "Books", center: true },
+        { type: "cards", columns: 3, items: [
+          { img: "book-gospi-story-of-jesus", alt: "Gospi Kids – The Story of Jesus book cover: Jesus in the river Jordan with a dove above him", href: BOOKS.gospiStoryOfJesus, action: { text: "Buy on Amazon", href: BOOKS.gospiStoryOfJesus }, title: { tag: "h3", html: "Gospi Kids – The Story of Jesus" } },
+          { img: "book-gospi-birth-of-jesus", alt: "Gospi Kids: The Birth of Jesus book cover: Mary and Joseph with baby Jesus in the manger", href: BOOKS.gospiBirthOfJesus, action: { text: "Buy on Amazon", href: BOOKS.gospiBirthOfJesus }, title: { tag: "h3", html: "Gospi Kids: The Birth of Jesus" } },
+          { img: "book-adam-and-eve", alt: "Adam and Eve: Growing Up with the Bible book cover: Adam and Eve under a tree in the Garden of Eden", href: BOOKS.adamAndEve, action: { text: "Buy on Amazon", href: BOOKS.adamAndEve }, title: { tag: "h3", html: "Adam and Eve: Growing Up with the Bible" } },
         ] },
       ],
     },

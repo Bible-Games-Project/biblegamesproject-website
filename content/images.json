@@ -457,5 +457,29 @@
    480,
    960
   ]
+ },
+ "book-gospi-story-of-jesus": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "book-gospi-birth-of-jesus": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "book-adam-and-eve": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   400,
+   800
+  ]
  }
 }

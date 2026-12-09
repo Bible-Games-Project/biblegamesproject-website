@@ -141,3 +141,6 @@ and is not a programmer: reply in Spanish, short and plain.
   Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Still to do: PayPal webhook URL, Discord redirect + interactions URLs, tick URL in donate-stats.yml, #donors-only message, Search Console + sitemap.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
+- Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
+  downloaded from the Amazon pages (Adam and Eve is a landscape Kindle cover, framed 4:5 on a blurred copy of itself). No prices
+  shown (they change by country). Adam and Eve is Kindle only; the two Gospi Kids books are paperbacks.

@@ -20,6 +20,13 @@ export const STEAM = {
   theLostSheep: "https://store.steampowered.com/app/2298350/The_Lost_Sheep/",
 };
 
+/** Joan Sabé Martínez's books (Amazon author page B0HPYD3N6H; checked on amazon.es 2026-12-09: two paperbacks, one Kindle). */
+export const BOOKS = {
+  gospiStoryOfJesus: "https://www.amazon.com/dp/B0HQ5FQHWL",
+  gospiBirthOfJesus: "https://www.amazon.com/dp/B0HPJPJ7RT",
+  adamAndEve: "https://www.amazon.com/dp/B0HP67M7MQ",
+};
+
 export const STORE = {
   didacticJesusAndroid: "https://play.google.com/store/apps/details?id=com.biblegamesproject.pro&pcampaignid=web_share",
   didacticJesusDemoAndroid: "https://play.google.com/store/apps/details?id=com.biblegamesproject.didacticjesusgame",
