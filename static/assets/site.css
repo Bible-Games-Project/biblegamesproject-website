@@ -464,3 +464,16 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
   .swipe-dots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(194,65,12,.25); transition: background .3s, transform .3s; }
   .swipe-dots span.is-on { background: var(--crimson); transform: scale(1.25); }
 }
+
+/* Home (owner 2026-12-09, like /donate): the photo of Pau and Joan across the whole width, right under the hero. */
+.figure--full { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); border-radius: 0; box-shadow: none; }
+.figure--full img { aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 30%; }
+.flow > .figure--full:first-child { margin-top: calc(-1 * var(--section-y)); }
+@media (max-width: 760px) { .figure--full img { aspect-ratio: 16 / 10; } }
+
+/* Home figures in their own dark band, like "Our community" on /donate. */
+#community.section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+.section--night .home-stats ul { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.section--night .home-stats__value { font-size: clamp(2.6rem, 7vw, 4.4rem); }
+.section--night .home-stats__label { margin-top: .7rem; }
+.section--night .home-stats li + li { border-left-color: rgba(255,255,255,.12); }

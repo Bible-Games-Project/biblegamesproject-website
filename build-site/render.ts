@@ -102,7 +102,7 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
     case "ul":
       return `<ul class="list reveal">${b.items.map((i) => `<li>${b.strong ? `<strong>${i}</strong>` : i}</li>`).join("")}</ul>`;
     case "image": {
-      const sizes = b.shape === "square" ? "(max-width: 600px) calc(100vw - 2.5rem), 448px" : narrow ? "(max-width: 800px) calc(100vw - 2.5rem), 736px" : "(max-width: 1180px) calc(100vw - 3rem), 1120px";
+      const sizes = b.shape === "full" ? "100vw" : b.shape === "square" ? "(max-width: 600px) calc(100vw - 2.5rem), 448px" : narrow ? "(max-width: 800px) calc(100vw - 2.5rem), 736px" : "(max-width: 1180px) calc(100vw - 3rem), 1120px";
       const inner = media(b.img, { alt: b.alt, sizes, ctx });
       const wrapped = b.href ? `<a class="media" ${linkAttrs(b.href)}>${inner}</a>` : `<div class="media">${inner}</div>`;
       return `<figure class="figure figure--${b.shape ?? "wide"} reveal">${wrapped}</figure>`;

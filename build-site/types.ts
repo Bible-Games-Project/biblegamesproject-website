@@ -10,7 +10,7 @@ export type Block =
   | { type: "heading"; tag: HeadingTag; html: string; center?: boolean }
   | { type: "p"; html: string; center?: boolean; strong?: boolean; lead?: boolean }
   | { type: "ul"; items: string[]; strong?: boolean }
-  | { type: "image"; img: string; alt: string; href?: string; shape?: "wide" | "square" }
+  | { type: "image"; img: string; alt: string; href?: string; shape?: "wide" | "square" | "full" }
   /** Wide frame that fades from one image (or light video) to the next, like a slideshow GIF. */
   | { type: "showcase"; items: { img: string; alt: string; href?: string }[] }
   | { type: "cards"; items: Card[]; columns?: 2 | 3 | 4 }
