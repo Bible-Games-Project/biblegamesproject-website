@@ -87,7 +87,7 @@ function card(c: Card, columns: number, ctx: Ctx): string {
   const mediaHtml = c.href
     ? `<a class="card__media media" ${linkAttrs(c.href)}>${image}</a>`
     : `<div class="card__media media">${image}</div>`;
-  const body = [c.action ? button(c.action) : "", c.title ? `<${c.title.tag} class="card__title">${c.title.html}</${c.title.tag}>` : ""].join("");
+  const body = [c.action ? button(c.action, /wishlist/i.test(c.action.text) ? "btn--wish" : "") : "", c.title ? `<${c.title.tag} class="card__title">${c.title.html}</${c.title.tag}>` : ""].join("");
   return `<li class="card reveal">${mediaHtml}${body ? `<div class="card__body">${body}</div>` : ""}</li>`;
 }
 
