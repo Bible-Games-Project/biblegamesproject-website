@@ -1152,8 +1152,9 @@ a.game__link--page:hover svg { transform: translateX(3px); }
 .tier-card:first-child .tier-card__perks { margin-top: 1.1rem; }
 .is-popular .tier-card__includes { color: rgba(255,255,255,.75); }
 .tier-card__join { margin-top: auto; align-self: stretch; justify-content: center; }
-.tier-card .btn--outline { color: var(--crimson-dark); border-color: var(--crimson); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-.tier-card .btn--outline:hover { background: #fcefe4; }
+/* Join buttons in the support colour (amber), like every Donate button (owner 2026-12-09). */
+.tier-card .btn--outline { color: var(--ink); border-color: var(--amber); background: rgba(245,165,36,.1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tier-card .btn--outline:hover { background: var(--amber); }
 
 .tier-card.is-popular {
   color: var(--white); border-color: transparent;

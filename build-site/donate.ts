@@ -68,7 +68,7 @@ function tierBlock(t: DonateTexts): string {
 ${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
 ${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
 <ul class="tier-card__perks">${perks.map((p) => `<li>${p}</li>`).join("")}</ul>
-<button type="button" class="btn ${pop ? "btn--light" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
+<button type="button" class="btn ${pop ? "btn--primary btn--give" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
 </li>`;
   }).join("\n");
   return `<div class="membership reveal">
@@ -125,7 +125,7 @@ export function donateBody(t: DonateTexts, ctx: Ctx): string {
 <h1 class="reveal" id="donate-hero-title">${h.h1}</h1>
 <p class="hero__lead reveal">${h.lead}</p>
 <div class="hero__actions reveal">
-<a class="btn btn--primary" href="#support" data-donate>${h.support}${ARROW}</a>
+<a class="btn btn--primary btn--give" href="#support" data-donate data-mode="monthly">${h.support}${ARROW}</a>
 <a class="btn btn--outline" href="#games">${h.explore}</a>
 </div>
 </div>
@@ -154,7 +154,7 @@ ${c.stats
 <p class="goal__title">${c.goal.title}${c.goal.purpose ? ` <span>· ${c.goal.purpose}</span>` : ""}</p>
 <p class="goal__amount"><strong data-goal-value></strong> <span>${c.goal.amount ? c.goal.ofGoal.replace("{goal}", `€${c.goal.amount}`) : c.goal.perMonth}</span></p>
 ${c.goal.amount ? `<div class="goal__bar" role="progressbar" aria-label="${c.goal.title}" aria-valuemin="0" aria-valuemax="${c.goal.amount}" aria-valuenow="0" data-goal-bar><span></span></div>` : ""}
-<a class="btn btn--primary goal__cta" href="#support">${c.goal.cta}</a>
+<a class="btn btn--primary btn--give goal__cta" href="#support">${c.goal.cta}</a>
 </div>
 <div class="stats__foot reveal">
 <p class="stats__updated" data-stats-updated>${c.pending}</p>
@@ -196,7 +196,7 @@ ${tierBlock(t)}
 <h3>${s.once.h3}</h3>
 <p class="plan__text">${s.once.text}</p>
 <div class="quick-amounts" data-plan-amounts></div>
-<a class="btn btn--primary" href="#support" data-donate data-mode="once">${s.once.button}${ARROW}</a>
+<a class="btn btn--primary btn--give" href="#support" data-donate data-mode="once">${s.once.button}${ARROW}</a>
 <p class="plan__fine">${s.once.fine}</p>
 </article>
 </div>
@@ -309,7 +309,7 @@ ${fq.items
 </div>
 </section>
 
-<div class="donate-sticky" data-sticky><a class="btn btn--primary" href="#support" data-donate>${t.sticky}${ARROW}</a></div>`;
+<div class="donate-sticky" data-sticky><a class="btn btn--primary btn--give" href="#support" data-donate>${t.sticky}${ARROW}</a></div>`;
 }
 
 export function donateDialog(t: DonateTexts): string {
@@ -332,7 +332,7 @@ export function donateDialog(t: DonateTexts): string {
 <p class="donate__fine">${d.monthlyFine}</p>
 </div>
 <p class="donate__error" data-error role="alert" hidden></p>
-<button class="btn btn--primary btn--block" type="button" data-continue>${d.continue}${ARROW}</button>
+<button class="btn btn--primary btn--give btn--block" type="button" data-continue>${d.continue}${ARROW}</button>
 <p class="donate__fine donate__fine--center">${d.continueFine}</p>
 </div>
 <div class="donate__step" data-step="pay" hidden>

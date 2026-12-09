@@ -67,7 +67,8 @@ const ICONS: Record<string, { path: string }> = {
 
 function button(a: Action, extraCls = ""): string {
   const style = a.style ?? "primary";
-  const cls = `btn btn--${style}${extraCls ? " " + extraCls : ""}`;
+  const give = a.href === "/donate" && style === "primary" ? " btn--give" : "";
+  const cls = `btn btn--${style}${give}${extraCls ? " " + extraCls : ""}`;
   if (!a.href || style === "soon") return `<span class="${cls}">${a.text}</span>`;
   return `<a class="${cls}" ${linkAttrs(a.href)}>${a.text}</a>`;
 }
@@ -136,7 +137,7 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
       // Same figures and labels as the counters of /donate (owner, 2026-12-09).
       const released = DONATE.games.items.filter((g) => g.status === "released").length;
       const items = DONATE.community.stats.map((s) => `<li data-home-stat="${s.key}"${s.key === "gamesReleased" ? ` data-count="${released}"` : ""}><span class="home-stats__value">—</span><span class="home-stats__label">${s.label}</span></li>`).join("");
-      return `<div class="home-stats reveal" data-home-stats hidden><ul>${items}</ul></div>`;
+      return `<div class="home-stats reveal" data-home-stats data-pending><ul>${items}</ul></div>`;
     }
     case "social":
       return socialList(b.networks, ctx, "reveal");

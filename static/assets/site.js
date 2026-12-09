@@ -154,14 +154,14 @@
           });
           if (any) values[key] = Math.floor(total);
         });
-        if (!Object.keys(values).length) return; // never show made-up numbers
+        if (!Object.keys(values).length) throw new Error('no figures'); // never show made-up numbers
         homeStats.querySelectorAll('[data-home-stat]').forEach(function (li) {
           var key = li.getAttribute('data-home-stat');
           var v = li.hasAttribute('data-count') ? Number(li.getAttribute('data-count')) : values[key];
           if (typeof v !== 'number') { li.hidden = true; return; }
           li.valueToShow = v;
         });
-        homeStats.hidden = false;
+        homeStats.removeAttribute('data-pending');
         var run = function () {
           homeStats.querySelectorAll('[data-home-stat]').forEach(function (li) {
             if (typeof li.valueToShow === 'number') countTo(li.querySelector('.home-stats__value'), li.valueToShow);
@@ -171,8 +171,27 @@
         var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); run(); } });
         io.observe(homeStats);
       })
-      .catch(function () { /* stay hidden */ });
+      .catch(function () { homeStats.hidden = true; homeStats.removeAttribute('data-pending'); });
+  } else if (homeStats) {
+    homeStats.hidden = true;
   }
+
+  /* In-page links (e.g. "See our games"): if something above the target changes size while the
+     page scrolls (an image or the figures loading), land on the target again. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-donate')) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    var fix = function () {
+      var want = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      var off = target.getBoundingClientRect().top - want;
+      if (Math.abs(off) > 4 && Math.abs(off) < 400) window.scrollBy({ top: off, behavior: 'auto' });
+    };
+    setTimeout(fix, 900);
+    setTimeout(fix, 1800);
+  });
 
   /* ---------- Footer year ---------- */
 
