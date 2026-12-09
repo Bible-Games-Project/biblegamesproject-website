@@ -248,6 +248,9 @@ p.is-center { max-width: 46rem; margin-left: auto; margin-right: auto; }
 .lead { font-size: clamp(1.1rem, 1.8vw, 1.28rem); line-height: 1.65; }
 /* A bold lead paragraph used as a small title on the old site ("Featured Christian Games"). */
 .lead--title { font-family: var(--serif); font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.2; }
+/* Small flame line under it, like the eyebrows of /donate (owner 2026-12-09: give the home the look of /donate). */
+.lead--title.is-center::after { content: ""; display: block; width: 3.2rem; height: 3px; margin: 1.1rem auto 0; border-radius: 3px; background: var(--flame); }
+.section--night .lead--title::after { display: none; }
 .section--night .lead--title { font-family: var(--sans); font-size: clamp(1.1rem, 1.8vw, 1.28rem); line-height: 1.65; }
 
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
@@ -429,15 +432,35 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 .home-stats[hidden], html:not(.js) .home-stats { display: none; }
 /* Keeps its place while the figures load, so "See our games" does not land too low (owner 2026-12-09). */
 .home-stats[data-pending] { visibility: hidden; }
-.home-stats ul { list-style: none; margin: 0; padding: 1.4rem 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; text-align: center; background: var(--sand); border: 1px solid var(--line); border-radius: 14px; }
+.home-stats ul { list-style: none; margin: 0; padding: 2.2rem 1rem 2rem; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(194,65,12,.42) 0%, rgba(194,65,12,0) 70%), var(--ink); border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(28,17,11,.6); }
 .home-stats li[hidden] { display: none; }
 .home-stats li { display: flex; flex-direction: column; gap: .2rem; }
-.home-stats li + li { border-left: 1px solid var(--line); }
-.home-stats__value { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1; color: var(--crimson-dark); font-variant-numeric: lining-nums tabular-nums; }
-.home-stats__label { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
-@media (max-width: 460px) { .home-stats ul { padding: 1.1rem .4rem; } .home-stats__label { font-size: .68rem; letter-spacing: .06em; } }
+.home-stats li + li { border-left: 1px solid rgba(255,255,255,.12); }
+.home-stats__value { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1; color: var(--white); font-variant-numeric: lining-nums tabular-nums; }
+.home-stats__label { margin-top: .35rem; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); }
+@media (max-width: 460px) { .home-stats ul { padding: 1.5rem .4rem 1.4rem; } .home-stats__label { font-size: .68rem; letter-spacing: .06em; } }
 
 /* Shop: book covers (portrait and landscape) in frames of the same shape. */
 #books .card__media { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: var(--sand); }
 #books .card__media picture, #books .card__media img { width: 100%; height: 100%; }
 #books .card__media img { object-fit: contain; }
+
+/* Phones: long lists of cards become one row you swipe sideways (owner 2026-12-09: /donate was
+   almost 19 screens long). The next card peeks in; the dots below are added by site.js. */
+@media (max-width: 600px) {
+  [data-swipe][data-swipe] {
+    display: flex; gap: .9rem; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -1.25rem; padding: .4rem 1.25rem 1rem; scroll-padding-inline: 1.25rem;
+  }
+  [data-swipe]::-webkit-scrollbar { display: none; }
+  [data-swipe][data-swipe] > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  /* The fade-in only watches the screen's height, so cards off to the side would stay hidden. */
+  .js-reveal [data-swipe] > .reveal, .js-reveal [data-swipe] .reveal { opacity: 1; animation: none; }
+}
+.swipe-dots { display: none; }
+@media (max-width: 600px) {
+  .swipe-dots { display: flex; justify-content: center; gap: .45rem; margin-top: .2rem; }
+  .swipe-dots span { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(194,65,12,.25); transition: background .3s, transform .3s; }
+  .swipe-dots span.is-on { background: var(--crimson); transform: scale(1.25); }
+}

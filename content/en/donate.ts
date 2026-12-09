@@ -57,7 +57,7 @@ export default {
               <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. We add the people who supported us on Patreon, as reported by Patreon. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted once as a supporter and once as a purchase.</p>
 
               <h3>Games released</h3>
-              <p>The games of ours you can play today, shown in “The Games Behind the Mission” below. Games in development are not counted until they are released.</p>
+              <p>The games of ours you can play today. Games in development are not counted until they are released.</p>
 
               <h3>Updates</h3>
               <p>The figures come from the official reports of PayPal, Google Play Console, App Store Connect and Steamworks, refreshed once a day. Some store reports are published a few days late, so the latest days may appear later. If a platform cannot be reached, we keep its last verified figure and mark it as possibly out of date. We never estimate or round up.</p>`,
@@ -274,7 +274,6 @@ export default {
       { q: "Can I cancel my monthly support?", a: "Yes, anytime, from your PayPal account." },
       { q: "Will I get a receipt?", a: "Yes. PayPal will send a receipt to your email." },
       { q: "Is my donation tax-deductible?", a: "No. Bible Games Project is not a registered charity or a company: we are two brothers, Pau and Joan Sabé, who make these games in our free time. Your donation is a personal gift that supports our work." },
-      { q: "What is my donation used for?", a: "Making and sharing our games: game development, art and animation, music and sound, translations, testing and publishing." },
     ],
   },
 

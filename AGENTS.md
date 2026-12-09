@@ -79,7 +79,10 @@ and is not a programmer: reply in Spanish, short and plain.
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
 - /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), counters (moved under the hero by the owner 2026-12-09), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
   Survivors), support (levels, moved up by the owner 2026-12-08 so they are not far down), Wall of Honour,
-  mission (real photo), why (counters are hidden until `static/data/stats.json` has a number), other ways to help, all games, FAQ, mobile sticky Donate button.
+  players' reviews, mission (real photo), why (counters are hidden until `static/data/stats.json` has a number), other ways to help, FAQ, mobile sticky Donate button.
+  Owner 2026-12-09 ("too many sections", 19 phone screens): the all-games section and the FAQ "What is my donation used for?" were removed
+  (`games.items` stays: it counts Games released); on phones `[data-swipe]` lists (levels, Right now, help, reviews) are one sideways row with dots (site.js).
+  Colours: Donate/support buttons amber (`btn--give`), play orange, wishlist on cards deep brown (`btn--wish`).
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` (Live, set 2026-12-08, account biblegamesproject@gmail.com) and the plan IDs in

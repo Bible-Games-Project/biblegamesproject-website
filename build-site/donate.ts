@@ -77,7 +77,7 @@ ${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
 <h3>${s.monthly.h3}</h3>
 <p class="plan__text">${s.monthly.text}</p>
 </div>
-<ol class="tier-cards">
+<ol class="tier-cards" data-swipe>
 ${cards}
 </ol>
 <p class="membership__fine">${tt.fine}</p>
@@ -126,7 +126,7 @@ export function donateBody(t: DonateTexts, ctx: Ctx): string {
 <p class="hero__lead reveal">${h.lead}</p>
 <div class="hero__actions reveal">
 <a class="btn btn--primary btn--give" href="#support" data-donate data-mode="monthly">${h.support}${ARROW}</a>
-<a class="btn btn--outline" href="#games">${h.explore}</a>
+<a class="btn btn--outline" href="/#games">${h.explore}</a>
 </div>
 </div>
 </div>
@@ -176,7 +176,7 @@ ${c.methodHtml}
 <h2 id="now-title">${n.h2}</h2>
 <p class="section-lead">${n.lead}</p>
 </div>
-<div class="game-grid game-grid--now">
+<div class="game-grid game-grid--now" data-swipe>
 ${n.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(100vw - 2.5rem), (max-width: 960px) calc(50vw - 2.5rem), 380px")).join("\n")}
 </div>
 </div>
@@ -266,7 +266,7 @@ ${w.reasons
 <h2 id="help-title">${hp.h2}</h2>
 <p class="section-lead">${hp.lead}</p>
 </div>
-<ul class="help-list">
+<ul class="help-list" data-swipe>
 ${hp.items
   .map((i) => `<li class="help-item reveal">
 <svg class="reason__icon" aria-hidden="true" viewBox="0 0 24 24">${ICONS[i.icon]}</svg>
@@ -279,19 +279,7 @@ ${i.link ? `<a class="game__link" href="${attr(i.link.url)}" rel="noopener" targ
 </div>
 </section>
 
-<section class="games" id="games" aria-labelledby="games-title">
-<div class="container">
-<div class="section-head reveal">
-<p class="eyebrow eyebrow--red">${gm.eyebrow}</p>
-<h2 id="games-title">${gm.h2}</h2>
-<p class="section-lead">${gm.lead}</p>
-</div>
-<div class="game-grid game-grid--all">
-${gm.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(50vw - 1.7rem), (max-width: 960px) calc(33vw - 2rem), 280px", true)).join("\n")}
-</div>
-</div>
-</section>
-
+<!-- Owner 2026-12-09: "too many sections". The list of all our games is on the home page (the hero's Explore button goes there). -->
 <section class="faq" id="faq" aria-labelledby="faq-title">
 <div class="container container--narrow">
 <div class="section-head reveal">

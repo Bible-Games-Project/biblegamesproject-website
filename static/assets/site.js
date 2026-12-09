@@ -176,6 +176,25 @@
     homeStats.hidden = true;
   }
 
+  /* Swipe rows on phones (CSS [data-swipe]): a dot per card under the row, the current one lit. */
+  document.querySelectorAll('[data-swipe]').forEach(function (row) {
+    var items = row.children;
+    if (items.length < 2) return;
+    var dots = document.createElement('div');
+    dots.className = 'swipe-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement('span'));
+    row.parentNode.insertBefore(dots, row.nextSibling);
+    var update = function () {
+      var w = items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0);
+      var at = w ? Math.round(row.scrollLeft / w) : 0;
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) at = items.length - 1;
+      for (var j = 0; j < dots.children.length; j++) dots.children[j].classList.toggle('is-on', j === at);
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    update();
+  });
+
   /* In-page links (e.g. "See our games"): if something above the target changes size while the
      page scrolls (an image or the figures loading), land on the target again. */
   document.addEventListener('click', function (e) {

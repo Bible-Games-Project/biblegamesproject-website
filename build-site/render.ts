@@ -149,7 +149,7 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
 /** Real player reviews (content/en/reviews.ts): stars, quote, name and a link to the store page. */
 export function reviewsList(): string {
   const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
-  return `<ul class="reviews">${REVIEWS.items
+  return `<ul class="reviews" data-swipe>${REVIEWS.items
     .map((r) => `<li class="review reveal"><figure><p class="review__stars" role="img" aria-label="${attr(REVIEWS.starsLabel.replace("{n}", String(r.stars)))}">${Array.from({ length: 5 }, (_, i) => `<span${i < r.stars ? ' class="is-on"' : ""}>${star}</span>`).join("")}</p><blockquote><p>“${r.quote}”</p></blockquote><figcaption><strong>${r.author}</strong><a href="${attr(r.href)}" target="_blank" rel="noopener">${r.source}</a></figcaption></figure></li>`)
     .join("")}</ul>`;
 }
