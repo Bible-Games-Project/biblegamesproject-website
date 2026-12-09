@@ -94,7 +94,9 @@ and is not a programmer: reply in Spanish, short and plain.
   173 net units; Patreon 4 ever = 4 now). Owner wants Google Play and App Store automated (keys → GitHub secrets).
   Google Play set 2026-12-08: repo secrets GOOGLE_PLAY_BUCKET + GOOGLE_PLAY_SERVICE_ACCOUNT (read-only service account
   web-stats@alien-outrider-497711-i7, invited in Play Console); do not use the org secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
-  (app publishing, more permissions). App Store not set yet.
+  (app publishing, more permissions). App Store set 2026-12-09: repo secrets ASC_ISSUER_ID, ASC_KEY_ID, ASC_VENDOR_NUMBER,
+  ASC_PRIVATE_KEY (team key "web-stats", Sales role only); do not use the org APP_STORE_CONNECT_* secrets.
+  First automatic run not checked yet: read googlePlay/appStore status in stats.json.
   Owner 2026-12-08: Co-Creator stays at 4 places; no "cover the fees" option; tax question parked for now.
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
   only used to draft /donate. Everything about the website is managed here.
