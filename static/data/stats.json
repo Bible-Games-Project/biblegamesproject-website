@@ -14,17 +14,21 @@
     },
     "googlePlay": {
       "name": "Google Play",
-      "status": "not-configured",
-      "verifiedAt": null,
       "players": null,
-      "purchases": null
+      "purchases": null,
+      "verifiedAt": null,
+      "status": "error",
+      "lastError": "Google Play reports list: HTTP 403 { \"error\": { \"code\": 403, \"message\": \"web-stats@alien-outrider-497711-i7.iam.gserviceaccount.com does not have storage.objects.list access to the Google Cloud Storage bucket. Permission 'storage.objects.list' denied on resource '//storage.googleapis.com/projects/_/",
+      "failedAt": "2026-12-09T17:09:10Z"
     },
     "appStore": {
       "name": "App Store",
-      "status": "not-configured",
-      "verifiedAt": null,
       "players": null,
-      "purchases": null
+      "purchases": null,
+      "verifiedAt": null,
+      "status": "error",
+      "lastError": "App Store sales report: HTTP 410 { \"errors\" : [ { \"id\" : \"74776852-9edc-4318-bf2d-0a84db1d2769\", \"status\" : \"410\", \"code\" : \"GONE_ERROR\", \"title\" : \"The requested resource is no longer available\", \"detail\" : \"Report is no longer available. Daily reports are available for 365 days, weekly reports for",
+      "failedAt": "2026-12-09T17:09:10Z"
     },
     "steam": {
       "name": "Steam",
