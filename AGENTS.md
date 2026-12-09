@@ -69,7 +69,7 @@ and is not a programmer: reply in Spanish, short and plain.
 
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
-- Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
+- Preview (and, since 2026-12-09, the live domain www.biblegamesproject.com): https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01).
 - `true-christ-cover-2026` (owner's new True Christ cover, 2026-12-09, made by hand like the poster, not in `image-sources.json`) is the True Christ
   card on home, shop, adults and the game's structured data. Category cards (owner 2026-12-09, for now): adults = True Christ,
   Exodus Survivors, The Lost Sheep; Sunday school = Eden to Heaven, Didactic Jesus; youth = Bible Unlocked, Bible Trivia Run, Testalume. Their top
@@ -136,8 +136,8 @@ and is not a programmer: reply in Spanish, short and plain.
   `@` A 15.197.225.128 + 3.33.251.168 (GoDaddy forwarding: biblegamesproject.com → https://www.biblegamesproject.com/),
   `www` CNAME ghs.googlehosted.com (old Google Sites), `_domainconnect` CNAME, TXT `ca3-…`, a TXT with a site description, google-site-verification TXT (keep: Search Console), and TXT
   `_acme-challenge.www` + `_cf-custom-hostname.www` from some earlier Cloudflare attempt (no Pages project in our account has a custom domain; owner asked).
-  www.biblegamesproject.com added as a custom domain of the Pages project (owner yes, 2026-12-09; pending "CNAME record not set").
-  Next: the owner changes only the `www` CNAME to bgp-biblegamesproject-website.pages.dev; keep the forwarding and every other record.
-  After that: PayPal webhook URL, Discord redirect + interactions URLs, tick URL in donate-stats.yml, #donors-only message, Search Console + sitemap.
+  LIVE since 2026-12-09 ~10:35 UTC: owner changed the `www` CNAME to bgp-biblegamesproject-website.pages.dev; custom domain
+  www.biblegamesproject.com active in the Pages project (production = main, so every push to main goes live on the domain).
+  Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Still to do: PayPal webhook URL, Discord redirect + interactions URLs, tick URL in donate-stats.yml, #donors-only message, Search Console + sitemap.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
