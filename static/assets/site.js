@@ -45,6 +45,35 @@
   /* ---------- Light videos (old GIFs) ---------- */
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Showcase: fades between the games of a page (stops while hovered or focused) ---------- */
+
+  document.querySelectorAll('[data-showcase]').forEach(function (box) {
+    var slides = box.querySelectorAll('.showcase__slide');
+    var dots = box.querySelectorAll('.showcase__dots button');
+    var current = 0, timer = null, held = false;
+    function show(n) {
+      var old = slides[current];
+      old.classList.remove('is-active'); old.setAttribute('aria-hidden', 'true');
+      var oldLink = old.querySelector('a'); if (oldLink) oldLink.setAttribute('tabindex', '-1');
+      dots[current].removeAttribute('aria-current');
+      current = (n + slides.length) % slides.length;
+      var now = slides[current];
+      now.classList.add('is-active'); now.removeAttribute('aria-hidden');
+      var link = now.querySelector('a'); if (link) link.removeAttribute('tabindex');
+      dots[current].setAttribute('aria-current', 'true');
+    }
+    function restart() {
+      clearInterval(timer);
+      if (!reduceMotion && slides.length > 1) timer = setInterval(function () { if (!held && !document.hidden) show(current + 1); }, 5000);
+    }
+    dots.forEach(function (dot, n) { dot.addEventListener('click', function () { show(n); restart(); }); });
+    box.addEventListener('mouseenter', function () { held = true; });
+    box.addEventListener('mouseleave', function () { held = false; });
+    box.addEventListener('focusin', function () { held = true; });
+    box.addEventListener('focusout', function () { held = false; });
+    restart();
+  });
   var saveData = navigator.connection && navigator.connection.saveData;
   var videos = document.querySelectorAll('video[data-src]');
 

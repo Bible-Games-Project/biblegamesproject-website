@@ -72,7 +72,9 @@ and is not a programmer: reply in Spanish, short and plain.
 - Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
 - `true-christ-cover-2026` (owner's new True Christ cover, 2026-12-09, made by hand like the poster, not in `image-sources.json`) is the True Christ
   card on home, shop, adults and the game's structured data. Category cards (owner 2026-12-09, for now): adults = True Christ,
-  Exodus Survivors, The Lost Sheep; Sunday school = Eden to Heaven, Didactic Jesus; youth = Bible Unlocked, Bible Trivia Run, Testalume.
+  Exodus Survivors, The Lost Sheep; Sunday school = Eden to Heaven, Didactic Jesus; youth = Bible Unlocked, Bible Trivia Run, Testalume. Their top
+  image is a "showcase" block (slideshow of real images of those games, owner asked 2026-12-09 for a GIF of the section's games;
+  only True Christ and The Lost Sheep have real footage).
 - `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
 - /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), counters (moved under the hero by the owner 2026-12-09), Right now (3 games in development: True Christ, Eden to Heaven, Exodus

@@ -379,3 +379,24 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Showcase: wide frame fading between the games of a page (render.ts "showcase", site.js). */
+.showcase { position: relative; aspect-ratio: 16 / 9; background: #1c110b; }
+.showcase__track { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.showcase__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0s linear 1s, visibility 0s linear 1s; }
+.showcase__slide.is-active { z-index: 1; opacity: 1; visibility: visible; transition: opacity 1s var(--ease); }
+.showcase__slide .media { position: absolute; inset: 0; display: block; overflow: hidden; }
+.showcase .showcase__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.showcase .showcase__slide--contain img:not(.showcase__back) { object-fit: contain; }
+.showcase .showcase__back { inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); filter: blur(26px) brightness(.62) saturate(1.15); }
+.showcase .showcase__slide.is-active img:not(.showcase__back) { animation: showcase-zoom 6s var(--ease) both; }
+@keyframes showcase-zoom { from { transform: scale(1.04); } to { transform: scale(1); } }
+.showcase__dots { position: absolute; left: 0; right: 0; bottom: .6rem; display: flex; justify-content: center; gap: .15rem; z-index: 2; }
+.showcase__dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.showcase__dots button::before { content: ""; width: 9px; height: 9px; border-radius: 5px; background: rgba(255,255,255,.55); box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: width .3s var(--ease), background .3s; }
+.showcase__dots button[aria-current="true"]::before { width: 24px; background: #fff; }
+.showcase__dots button:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .showcase__slide, .showcase__slide.is-active { transition: none; }
+  .showcase .showcase__slide.is-active img { animation: none; }
+}

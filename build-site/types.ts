@@ -11,6 +11,8 @@ export type Block =
   | { type: "p"; html: string; center?: boolean; strong?: boolean; lead?: boolean }
   | { type: "ul"; items: string[]; strong?: boolean }
   | { type: "image"; img: string; alt: string; href?: string; shape?: "wide" | "square" }
+  /** Wide frame that fades from one image (or light video) to the next, like a slideshow GIF. */
+  | { type: "showcase"; items: { img: string; alt: string; href?: string }[] }
   | { type: "cards"; items: Card[]; columns?: 2 | 3 | 4 }
   | { type: "gallery"; items: { img: string; alt: string; caption: string }[] }
   | { type: "video"; youtube: string; title: string }

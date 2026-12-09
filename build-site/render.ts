@@ -104,6 +104,20 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
       const wrapped = b.href ? `<a class="media" ${linkAttrs(b.href)}>${inner}</a>` : `<div class="media">${inner}</div>`;
       return `<figure class="figure figure--${b.shape ?? "wide"} reveal">${wrapped}</figure>`;
     }
+    case "showcase": {
+      const sizes = narrow ? "(max-width: 800px) calc(100vw - 2.5rem), 736px" : "(max-width: 1180px) calc(100vw - 3rem), 1120px";
+      const slides = b.items.map((s, i) => {
+        // Square covers and portrait images are shown whole on a blurred copy of themselves.
+        const fit = img(s.img).w / img(s.img).h < 1.4 ? "contain" : "cover";
+        const back = fit === "contain" ? picture(s.img, { alt: "", sizes, ctx, cls: "showcase__back", extra: ' aria-hidden="true"' }) : "";
+        const inner = back + media(s.img, { alt: s.alt, sizes, ctx });
+        const hidden = i ? ' tabindex="-1"' : "";
+        const box = s.href ? `<a class="media" ${linkAttrs(s.href)}${hidden}>${inner}</a>` : `<div class="media">${inner}</div>`;
+        return `<li class="showcase__slide showcase__slide--${fit}${i ? "" : " is-active"}"${i ? ' aria-hidden="true"' : ""}>${box}</li>`;
+      }).join("");
+      const dots = b.items.map((s, i) => `<button type="button" aria-label="${attr(s.alt)}"${i ? "" : ' aria-current="true"'}></button>`).join("");
+      return `<figure class="figure figure--wide showcase reveal" data-showcase><ul class="showcase__track">${slides}</ul><div class="showcase__dots">${dots}</div></figure>`;
+    }
     case "cards": {
       const cols = Math.min(b.columns ?? 3, b.items.length) as 1 | 2 | 3 | 4;
       return `<ul class="cards cards--${cols}">${b.items.map((c) => card(c, cols, ctx)).join("")}</ul>`;

@@ -24,7 +24,10 @@ const page: Page = {
         { type: "heading", tag: "h2", html: "Bible Games for Sunday School" },
         { type: "p", html: "Sunday School is one of the most important spaces for teaching the Bible to children and young learners." },
         { type: "p", html: "Our Christian Bible games are designed to support Sunday School teachers and ministries by offering interactive experiences that help bring Scripture to life in a modern and engaging way." },
-        { type: "image", img: "true-christ-gameplay", alt: "Gameplay of True Christ: Jesus walking along a sunny path among trees", href: STEAM.trueChrist, shape: "wide" },
+        { type: "showcase", items: [
+          { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross" },
+          { img: "didactic-jesus-hero", alt: "Didactic Jesus Game: a pixel-art village with people gathered below a rocky hill", href: "/didactic-jesus" },
+        ] },
       ],
     },
     {

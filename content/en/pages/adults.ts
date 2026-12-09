@@ -23,7 +23,11 @@ const page: Page = {
       blocks: [
         { type: "heading", tag: "h2", html: "Christian Games for Adults" },
         { type: "p", html: "Many Christian games focus on children, but adults can also explore Scripture through interactive experiences. Our Bible games for adults combine storytelling, exploration, and biblical inspiration to create meaningful gaming experiences that encourage reflection, learning, and personal growth." },
-        { type: "image", img: "true-christ-gameplay", alt: "Gameplay of True Christ: Jesus walking along a sunny path among trees", href: STEAM.trueChrist, shape: "wide" },
+        { type: "showcase", items: [
+          { img: "true-christ-gameplay", alt: "Gameplay of True Christ: Jesus walking along a sunny path among trees", href: STEAM.trueChrist },
+          { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors },
+          { img: "the-lost-sheep-landscape", alt: "The lost sheep crossing a snowy landscape under the northern lights in The Lost Sheep game", href: "/the-lost-sheep" },
+        ] },
       ],
     },
     {

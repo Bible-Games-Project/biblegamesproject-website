@@ -23,7 +23,11 @@ const page: Page = {
       blocks: [
         { type: "heading", tag: "h2", html: "Christian Games for Youth Groups" },
         { type: "p", html: "We create Christian Bible games that are ideal for youth group activities and youth ministry sessions. While our games are single-player experiences, they can be played individually or used in group discussions, making them perfect for learning, reflection, and shared conversation in church youth settings." },
-        { type: "image", img: "true-christ-gameplay", alt: "Gameplay of True Christ: Jesus walking along a sunny path among trees", href: STEAM.trueChrist, shape: "wide" },
+        { type: "showcase", items: [
+          { img: "bible-unlocked-hero", alt: "Bible Unlocked: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked" },
+          { img: "bible-trivia-run-hero", alt: "Bible Trivia Run: a white-bearded elder running past the game title", href: "/bible-trivia-run" },
+          { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill" },
+        ] },
       ],
     },
     {
