@@ -129,4 +129,6 @@ and is not a programmer: reply in Spanish, short and plain.
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.
 - Player reviews (checked 2026-12-09, not on the site yet): Steam's `appreviews` JSON redirects from the sandbox (only
   2 + 5 reviews anyway; ask the owner to paste them). Google Play (batchexecute UsvDTd via bun fetch; npm scrapers ignore
-  the proxy): almost all by the Sabé family, never use those. App Store RSS (itunes.apple.com/es): 4 five-star, Spanish/Catalan.
+  the proxy): the full apps have almost only Sabé family reviews, never use those; the Android demo
+  `com.biblegamesproject.didacticjesusgame` has 123 (81 five-star); skip family and the 2023 wave of the owner's students.
+  App Store RSS (itunes.apple.com/es): 4 five-star, Spanish/Catalan. Quotes go on the site only after the owner says yes.
