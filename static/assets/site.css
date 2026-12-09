@@ -416,3 +416,13 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 .review figcaption a:hover { color: var(--crimson); }
 .players { padding: clamp(3.5rem, 8vw, 6rem) 0; background: var(--sand); }
 .flow > * + .reviews, .players .reviews { margin-top: 2rem; }
+
+/* Community figures on the home page (same as /donate). */
+.home-stats[hidden] { display: none; }
+.home-stats ul { list-style: none; margin: 0; padding: 1.4rem 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; text-align: center; background: var(--sand); border: 1px solid var(--line); border-radius: 14px; }
+.home-stats li[hidden] { display: none; }
+.home-stats li { display: flex; flex-direction: column; gap: .2rem; }
+.home-stats li + li { border-left: 1px solid var(--line); }
+.home-stats__value { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 6vw, 2.9rem); line-height: 1; color: var(--crimson-dark); font-variant-numeric: lining-nums tabular-nums; }
+.home-stats__label { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+@media (max-width: 460px) { .home-stats ul { padding: 1.1rem .4rem; } .home-stats__label { font-size: .68rem; letter-spacing: .06em; } }

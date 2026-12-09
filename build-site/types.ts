@@ -18,6 +18,8 @@ export type Block =
   | { type: "video"; youtube: string; title: string }
   /** Player reviews from content/en/reviews.ts. */
   | { type: "reviews" }
+  /** The 3 community figures of /donate (filled in by site.js from data/stats.json; hidden until there is a figure). */
+  | { type: "stats" }
   | { type: "social"; networks: string[] }
   | { type: "actions"; items: Action[] };
 

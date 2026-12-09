@@ -3,6 +3,7 @@ import type { Action, Block, Card, Hero, Page, Section } from "./types";
 import { EMAIL, GAMES, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
 import imagesJson from "../content/images.json";
 import REVIEWS from "../content/en/reviews";
+import DONATE from "../content/en/donate";
 import { siDiscord, siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 export interface ImageInfo { w: number; h: number; widths: number[]; og?: string; video?: string }
@@ -131,6 +132,12 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
       return `<div class="yt reveal"><a href="https://www.youtube.com/watch?v=${b.youtube}" target="_blank" rel="noopener" data-yt="${b.youtube}" data-title="${attr(b.title)}" aria-label="${attr(ctx.ui.playVideo + ": " + b.title)}"><img src="https://i.ytimg.com/vi/${b.youtube}/hqdefault.jpg" width="480" height="360" alt="${attr(b.title)}" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>`;
     case "reviews":
       return reviewsList();
+    case "stats": {
+      // Same figures and labels as the counters of /donate (owner, 2026-12-09).
+      const released = DONATE.games.items.filter((g) => g.status === "released").length;
+      const items = DONATE.community.stats.map((s) => `<li data-home-stat="${s.key}"${s.key === "gamesReleased" ? ` data-count="${released}"` : ""}><span class="home-stats__value">—</span><span class="home-stats__label">${s.label}</span></li>`).join("");
+      return `<div class="home-stats reveal" data-home-stats hidden><ul>${items}</ul></div>`;
+    }
     case "social":
       return socialList(b.networks, ctx, "reveal");
     case "actions":

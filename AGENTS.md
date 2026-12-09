@@ -136,6 +136,8 @@ and is not a programmer: reply in Spanish, short and plain.
   `@` A 15.197.225.128 + 3.33.251.168 (GoDaddy forwarding: biblegamesproject.com → https://www.biblegamesproject.com/),
   `www` CNAME ghs.googlehosted.com (old Google Sites), `_domainconnect` CNAME, TXT `ca3-…`, a TXT with a site description, google-site-verification TXT (keep: Search Console), and TXT
   `_acme-challenge.www` + `_cf-custom-hostname.www` from some earlier Cloudflare attempt (no Pages project in our account has a custom domain; owner asked).
-  Plan proposed to the owner: add www.biblegamesproject.com as a custom domain of the Pages project, then change only
-  the `www` CNAME to bgp-biblegamesproject-website.pages.dev; keep the forwarding and every other record. Not done: wait for a yes.
+  www.biblegamesproject.com added as a custom domain of the Pages project (owner yes, 2026-12-09; pending "CNAME record not set").
+  Next: the owner changes only the `www` CNAME to bgp-biblegamesproject-website.pages.dev; keep the forwarding and every other record.
+  After that: PayPal webhook URL, Discord redirect + interactions URLs, tick URL in donate-stats.yml, #donors-only message, Search Console + sitemap.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
+- Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.

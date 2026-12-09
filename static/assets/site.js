@@ -125,6 +125,55 @@
     });
   });
 
+  /* ---------- Community figures on the home page (same sums as /donate, from data/stats.json) ---------- */
+
+  var homeStats = document.querySelector('[data-home-stats]');
+  if (homeStats && window.fetch) {
+    var FIELDS = { playersReached: ['players'], supporters: ['supporters', 'purchases'] };
+    var fmt = function (n) { return new Intl.NumberFormat('en-IE').format(n); };
+    var countTo = function (node, target) {
+      if (reduceMotion) { node.textContent = fmt(target); return; }
+      var start = null;
+      var step = function (ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / 1600);
+        node.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    fetch('/data/stats.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var platforms = (data && data.platforms) || {};
+        var values = {};
+        Object.keys(FIELDS).forEach(function (key) {
+          var total = 0, any = false;
+          Object.keys(platforms).forEach(function (id) {
+            FIELDS[key].forEach(function (f) { var v = (platforms[id] || {})[f]; if (typeof v === 'number' && isFinite(v)) { total += v; any = true; } });
+          });
+          if (any) values[key] = Math.floor(total);
+        });
+        if (!Object.keys(values).length) return; // never show made-up numbers
+        homeStats.querySelectorAll('[data-home-stat]').forEach(function (li) {
+          var key = li.getAttribute('data-home-stat');
+          var v = li.hasAttribute('data-count') ? Number(li.getAttribute('data-count')) : values[key];
+          if (typeof v !== 'number') { li.hidden = true; return; }
+          li.valueToShow = v;
+        });
+        homeStats.hidden = false;
+        var run = function () {
+          homeStats.querySelectorAll('[data-home-stat]').forEach(function (li) {
+            if (typeof li.valueToShow === 'number') countTo(li.querySelector('.home-stats__value'), li.valueToShow);
+          });
+        };
+        if (typeof window.IntersectionObserver !== 'function') { run(); return; }
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); run(); } });
+        io.observe(homeStats);
+      })
+      .catch(function () { /* stay hidden */ });
+  }
+
   /* ---------- Footer year ---------- */
 
   var year = document.getElementById('year');

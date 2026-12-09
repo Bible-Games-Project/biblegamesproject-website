@@ -25,6 +25,8 @@ const home: Page = {
         { type: "image", img: "pau-and-joan-sabe", alt: "Pau Sabé and Joan Sabé working on True Christ at their computers", shape: "wide" },
         { type: "p", html: "We are Pau Sabé and Joan Sabé, <strong>Christian indie developers </strong>creating interactive Bible-based video games that bring the Bible to life through gameplay.", lead: true },
         { type: "p", html: "<strong>Our mission is to help players explore Scripture</strong> through engaging Christian games designed for learning, reflection, and entertainment.", lead: true },
+        // The 3 figures of /donate (owner said yes on 2026-12-09).
+        { type: "stats" },
       ],
     },
     {
