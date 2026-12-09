@@ -127,3 +127,6 @@ and is not a programmer: reply in Spanish, short and plain.
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.
+- Player reviews (checked 2026-12-09, not on the site yet): Steam's `appreviews` JSON redirects from the sandbox (only
+  2 + 5 reviews anyway; ask the owner to paste them). Google Play (batchexecute UsvDTd via bun fetch; npm scrapers ignore
+  the proxy): almost all by the Sabé family, never use those. App Store RSS (itunes.apple.com/es): 4 five-star, Spanish/Catalan.
