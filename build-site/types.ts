@@ -43,8 +43,8 @@ export interface Hero {
 
 export interface Section {
   id?: string;            // anchor (e.g. "games" for /#games)
-  tone?: "paper" | "sand" | "night" | "image";
-  bg?: string;            // image key for tone "image"
+  tone?: "paper" | "sand" | "night" | "image" | "intro";
+  bg?: string;            // image key for tone "image" and "intro" (home intro: photo like the /donate hero)
   bgAlt?: string;
   narrow?: boolean;       // text column width
   blocks: Block[];

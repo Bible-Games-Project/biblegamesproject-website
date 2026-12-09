@@ -19,20 +19,19 @@ const home: Page = {
     action: { text: "See our games", href: "#games", style: "primary" },
   },
   sections: [
-    {
-      narrow: true,
-      blocks: [
-        { type: "image", img: "pau-and-joan-sabe", alt: "Pau Sabé and Joan Sabé working on True Christ at their computers", shape: "full" },
-        { type: "p", html: "We are Pau Sabé and Joan Sabé, <strong>Christian indie developers </strong>creating interactive Bible-based video games that bring the Bible to life through gameplay.", lead: true },
-        { type: "p", html: "<strong>Our mission is to help players explore Scripture</strong> through engaging Christian games designed for learning, reflection, and entertainment.", lead: true },
-      ],
-    },
-    // The 3 figures of /donate (owner said yes on 2026-12-09), in a dark band across the whole width like
-    // "Our community" on /donate (owner 2026-12-09). No heading: the home's headings stay as on the old site.
+    // Like the /donate hero + "Our community" (owner, 2026-12-09): the photo of Pau and Joan across the width, the two
+    // paragraphs on its dark left side and the 3 figures of /donate (owner said yes 2026-12-09) right below in the
+    // same dark block. No heading: the home's headings stay as on the old site.
     {
       id: "community",
-      tone: "night",
-      blocks: [{ type: "stats" }],
+      tone: "intro",
+      bg: "pau-and-joan-sabe",
+      bgAlt: "Pau Sabé and Joan Sabé working on True Christ at their computers",
+      blocks: [
+        { type: "p", html: "We are Pau Sabé and Joan Sabé, <strong>Christian indie developers </strong>creating interactive Bible-based video games that bring the Bible to life through gameplay.", lead: true },
+        { type: "p", html: "<strong>Our mission is to help players explore Scripture</strong> through engaging Christian games designed for learning, reflection, and entertainment.", lead: true },
+        { type: "stats" },
+      ],
     },
     {
       id: "games",

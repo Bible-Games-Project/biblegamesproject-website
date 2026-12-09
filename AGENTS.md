@@ -144,8 +144,8 @@ and is not a programmer: reply in Spanish, short and plain.
   Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Done 2026-12-09: Search Console + sitemap, tick URL in donate-stats.yml → www, Discord interactions URL → www (PATCH /applications/@me with the bot token), #donors-only message has the www /donate link. The bot token can NOT set OAuth2 redirects (PATCH ignores redirect_uris): the owner adds https://www.biblegamesproject.com/api/discord/callback in the Discord portal (redirectUri follows the page's own address, so /supporter on www needs it). PayPal webhook URL → www/api/paypal/webhook: owner edits it in developer.paypal.com (keep the same webhook so PAYPAL_WEBHOOK_ID stays valid).
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
-  Owner 2026-12-09: the Pau and Joan photo spans the full width under the hero (image shape `full`) and the figures are their own dark
-  section `#community` (no heading added). Same photo as /donate for now; when the owner sends a second photo, use one on each page.
+  Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two
+  paragraphs on its dark left side, the figures below in the same dark block; no heading added). Same photo as /donate for now; when the owner sends a second photo, use one on each page.
 - Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
   downloaded from the Amazon pages (Adam and Eve is a landscape Kindle cover, framed 4:5 on a blurred copy of itself). No prices
   shown (they change by country). Adam and Eve is Kindle only; the two Gospi Kids books are paperbacks.

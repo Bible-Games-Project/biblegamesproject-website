@@ -166,9 +166,23 @@ export function socialList(networks: string[], ctx: Ctx, cls = ""): string {
 
 function section(s: Section, ctx: Ctx): string {
   const tone = s.tone ?? "paper";
+  if (tone === "intro") return introSection(s, ctx);
   const bg = s.bg ? picture(s.bg, { alt: s.bgAlt ?? "", sizes: "100vw", cls: "section__bg", ctx }) : "";
   const narrow = s.narrow ?? false;
   return `<section class="section section--${tone}"${s.id ? ` id="${s.id}"` : ""}>${bg}<div class="container${narrow ? " container--narrow" : ""} flow">${s.blocks.map((b) => block(b, ctx, narrow)).join("\n")}</div></section>`;
+}
+
+/** Home intro like the /donate hero (owner, 2026-12-09): the photo across the whole width, the text on its dark
+ *  left side, and the figures (the "stats" block and what follows it) right below on the same dark background. */
+function introSection(s: Section, ctx: Ctx): string {
+  if (!s.bg) throw new Error("Section tone intro needs bg");
+  const split = s.blocks.findIndex((b) => b.type === "stats");
+  const top = split < 0 ? s.blocks : s.blocks.slice(0, split);
+  const below = split < 0 ? [] : s.blocks.slice(split);
+  const photo = picture(s.bg, { alt: s.bgAlt ?? "", sizes: "100vw", cls: "intro__bg", ctx });
+  const text = top.map((b) => block(b, ctx, true)).join("\n");
+  const figures = below.length ? `<div class="container intro__figures">${below.map((b) => block(b, ctx, false)).join("\n")}</div>` : "";
+  return `<section class="section section--intro"${s.id ? ` id="${s.id}"` : ""}><div class="intro__photo">${photo}<div class="intro__shade"></div><div class="container intro__grid"><div class="intro__content flow">${text}</div></div></div>${figures}</section>`;
 }
 
 function hero(h: Hero, ctx: Ctx): string {
