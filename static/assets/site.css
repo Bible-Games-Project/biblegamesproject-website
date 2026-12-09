@@ -98,6 +98,8 @@ a.btn:active { transform: translateY(0); }
 .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
 
 .btn--primary { background: var(--crimson); color: var(--white); box-shadow: 0 10px 30px -10px rgba(194,65,12, .7), inset 0 1px 0 rgba(255,255,255,.14); }
+.btn--primary[href="/donate"] { background: var(--amber); color: var(--ink); box-shadow: 0 10px 30px -10px rgba(245,165,36, .7), inset 0 1px 0 rgba(255,255,255,.3); }
+.btn--primary[href="/donate"]:hover { background: #f8b43f; box-shadow: 0 16px 40px -10px rgba(245,165,36, .8), inset 0 1px 0 rgba(255,255,255,.35); }
 .btn--primary:hover { background: var(--crimson-hover); box-shadow: 0 16px 40px -10px rgba(207,74,15, .8), inset 0 1px 0 rgba(255,255,255,.18); }
 .btn--light { background: var(--white); color: var(--crimson-dark); box-shadow: 0 12px 34px -10px rgba(0,0,0,.5); }
 .btn--light:hover { box-shadow: 0 18px 44px -10px rgba(0,0,0,.6); }
@@ -113,7 +115,8 @@ a.btn:active { transform: translateY(0); }
 
 /* ---------- Header ---------- */
 
-.topbar { background: var(--crimson-night); color: rgba(246,238,230,.82); font-size: .8rem; line-height: 1.5; text-align: center; }
+/* Same dark as the header (owner 2026-12-09: the red strip looked like an error message). */
+.topbar { background: var(--ink); color: rgba(246,238,230,.62); border-bottom: 1px solid rgba(255,255,255,.06); font-size: .8rem; line-height: 1.5; text-align: center; }
 .topbar p { padding: .55rem 0; }
 
 .site-header {
@@ -140,9 +143,10 @@ a.btn:active { transform: translateY(0); }
 .site-nav a:hover { color: var(--white); background: rgba(255,255,255,.07); }
 .site-nav a[aria-current="page"] { color: var(--amber); }
 .site-nav a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
-.site-nav .site-nav__donate { margin-left: .3rem; padding: .5rem 1rem; background: var(--crimson); color: var(--white); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
-.site-nav .site-nav__donate:hover { background: var(--crimson-hover); }
-.site-nav .site-nav__donate[aria-current="page"] { color: var(--white); }
+/* Donate buttons are amber (the flame's yellow), so they never look like the orange Play buttons (owner 2026-12-09). */
+.site-nav .site-nav__donate { margin-left: .3rem; padding: .5rem 1rem; background: var(--amber); color: var(--ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.site-nav .site-nav__donate:hover { background: #f8b43f; color: var(--ink); }
+.site-nav .site-nav__donate[aria-current="page"] { color: var(--ink); }
 
 .menu-toggle {
   display: none; align-items: center; gap: .5rem;

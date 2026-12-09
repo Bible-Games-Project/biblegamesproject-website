@@ -314,9 +314,10 @@
   vertical-align: .05em;
   background: var(--gold);
 }
-.status--released::before { background: #7fd49a; }
-.status--dev::before { background: var(--gold); }
-.status--soon::before { background: #c9b8ff; }
+/* Logo colours only (owner 2026-12-09). */
+.status--released::before { background: var(--amber); }
+.status--dev::before { background: #f05a0a; }
+.status--soon::before { background: rgba(246,238,230,.45); }
 
 .game__body {
   display: flex;
