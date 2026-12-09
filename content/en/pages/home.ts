@@ -17,6 +17,8 @@ const home: Page = {
     ],
     // Added at the owner's request (2026-12-02).
     action: { text: "See our games", href: "#games", style: "primary" },
+    // Fills the whole first screen like the /donate hero (owner, 2026-12-09).
+    full: true,
   },
   sections: [
     // Like the /donate hero + "Our community" (owner, 2026-12-09): the photo of Pau and Joan across the width, the two
