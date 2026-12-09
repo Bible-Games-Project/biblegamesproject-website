@@ -30,7 +30,7 @@ jobs:
       # paid month is over and refreshes the public name lists. Change the address when the site moves to the domain.
       - name: Rewards bot daily check
         continue-on-error: true
-        run: curl -fsS -X POST https://bgp-biblegamesproject-website.pages.dev/api/tick || echo "::warning::Rewards bot check failed (not set up yet?)"
+        run: curl -fsS -X POST https://www.biblegamesproject.com/api/tick || echo "::warning::Rewards bot check failed (not set up yet?)"
 
       - name: Read the platforms
         env:

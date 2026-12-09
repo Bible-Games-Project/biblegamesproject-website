@@ -61,7 +61,7 @@ and is not a programmer: reply in Spanish, short and plain.
   bf129c5e79b2496cd5f888ebed71f88f) only has Workers KV Storage + Cloudflare Pages Edit: set Pages secrets
   with PATCH /accounts/<id>/pages/projects/bgp-biblegamesproject-website (env_vars type secret_text; no curl
   in the sandbox, use bun fetch); they apply from the next deploy. Discord Interactions Endpoint URL
-  set to the preview's /api/discord/interactions (2026-12-08); another chat also uses this bot: never change
+  set to https://www.biblegamesproject.com/api/discord/interactions (2026-12-09, was the preview's); another chat also uses this bot: never change
   that URL, the level roles or the bot token/Client Secret without telling the owner.
   Donors' channel (owner, 2026-12-08, a Friend perk): category "🔒 DONORS" 1579954584535695462 with #donors
   1579954589023867111 (only the 6 level roles + Founder + Team) and #donors-only 1579954587383635998 (read-only teaser
@@ -138,7 +138,7 @@ and is not a programmer: reply in Spanish, short and plain.
   `_acme-challenge.www` + `_cf-custom-hostname.www` from some earlier Cloudflare attempt (no Pages project in our account has a custom domain; owner asked).
   LIVE since 2026-12-09 ~10:35 UTC: owner changed the `www` CNAME to bgp-biblegamesproject-website.pages.dev; custom domain
   www.biblegamesproject.com active in the Pages project (production = main, so every push to main goes live on the domain).
-  Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Still to do: PayPal webhook URL, Discord redirect + interactions URLs, tick URL in donate-stats.yml, #donors-only message, Search Console + sitemap.
+  Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Done 2026-12-09: Search Console + sitemap, tick URL in donate-stats.yml → www, Discord interactions URL → www (PATCH /applications/@me with the bot token), #donors-only message has the www /donate link. The bot token can NOT set OAuth2 redirects (PATCH ignores redirect_uris): the owner adds https://www.biblegamesproject.com/api/discord/callback in the Discord portal (redirectUri follows the page's own address, so /supporter on www needs it). PayPal webhook URL → www/api/paypal/webhook: owner edits it in developer.paypal.com (keep the same webhook so PAYPAL_WEBHOOK_ID stays valid).
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
 - Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
