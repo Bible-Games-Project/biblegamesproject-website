@@ -43,7 +43,7 @@ const home: Page = {
             { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", href: "/bible-games-for-adults", action: { text: "COMING SOON", href: "/bible-games-for-adults", style: "outline" } },
             { img: "bibledoo-cover", alt: "Bibledoo cover: a family playing a Bible board game at home", href: "/bible-games-for-kids", action: { text: "COMING SOON", href: "/bible-games-for-kids", style: "outline" } },
             { img: "bible-trivia-run-cover", alt: "Bible Trivia Run cover: a white-bearded elder running past the game title", href: "/bible-trivia-run", action: { text: "PLAY NOW", href: "/bible-trivia-run" } },
-            { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "COMING SOON", href: STEAM.exodusSurvivors, style: "outline" } },
+            { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "ADD TO YOUR WISHLIST", href: STEAM.exodusSurvivors } },
             { img: "true-christ-cover-2026", alt: "True Christ cover: Jesus on a hilltop looking out over valleys, mountains and a town", href: STEAM.trueChrist, action: { text: "ADD TO YOUR WISHLIST", href: STEAM.trueChrist } },
           ],
         },

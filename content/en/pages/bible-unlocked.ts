@@ -1,5 +1,5 @@
 import type { Page } from "../../../build-site/types";
-import { STEAM, STORE } from "../../site";
+import { STORE } from "../../site";
 
 const page: Page = {
   id: "bible-unlocked",
@@ -27,7 +27,7 @@ const page: Page = {
         { type: "p", html: "Players can engage with biblical themes in a modern way, discovering Scripture through gameplay, puzzles, and immersive environments." },
         { type: "p", html: "Bible Unlocked is a Bible-based video game that combines Christian storytelling with interactive gameplay." },
         { type: "p", html: "It is designed for players who want to experience the Bible in a new and engaging format, beyond traditional reading or teaching." },
-        { type: "image", img: "true-christ-gameplay-square", alt: "Gameplay of True Christ: Jesus climbing a rocky cliff", href: STEAM.trueChrist, shape: "square" },
+        { type: "image", img: "bible-unlocked-steam", alt: "A teacher and children playing Bible Unlocked in a classroom", href: STORE.bibleUnlockedAndroid, shape: "square" },
       ],
     },
     {
