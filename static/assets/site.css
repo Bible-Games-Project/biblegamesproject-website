@@ -400,3 +400,19 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
   .showcase__slide, .showcase__slide.is-active { transition: none; }
   .showcase .showcase__slide.is-active img { animation: none; }
 }
+
+/* Player reviews (home and /donate): real quotes from content/en/reviews.ts. */
+.reviews { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.review figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: .9rem; padding: 1.5rem 1.4rem 1.3rem; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: 14px; box-shadow: 0 10px 30px -22px rgba(28, 17, 11, .45); }
+.review__stars { display: flex; gap: .15rem; margin: 0; }
+.review__stars span { width: 1.1rem; height: 1.1rem; color: var(--line); }
+.review__stars span.is-on { color: var(--amber); }
+.review__stars svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.review blockquote { margin: 0; flex: 1; }
+.review blockquote p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; line-height: 1.35; color: var(--ink); }
+.review figcaption { display: flex; flex-direction: column; gap: .15rem; font-size: .88rem; color: var(--text-muted); }
+.review figcaption strong { color: var(--ink); font-weight: 600; }
+.review figcaption a { color: var(--crimson-dark); text-decoration: underline; text-underline-offset: 2px; }
+.review figcaption a:hover { color: var(--crimson); }
+.players { padding: clamp(3.5rem, 8vw, 6rem) 0; background: var(--sand); }
+.flow > * + .reviews, .players .reviews { margin-top: 2rem; }

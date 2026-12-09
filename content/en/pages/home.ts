@@ -50,6 +50,14 @@ const home: Page = {
         { type: "actions", items: [{ text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" }] },
       ],
     },
+    // Real player reviews (owner said yes on 2026-12-09). A <p> title like "Featured Christian Games", so no heading is added.
+    {
+      id: "reviews",
+      blocks: [
+        { type: "p", html: "What players say", strong: true, center: true, lead: true },
+        { type: "reviews" },
+      ],
+    },
     {
       tone: "night",
       narrow: true,

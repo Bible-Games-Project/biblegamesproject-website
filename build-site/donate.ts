@@ -3,7 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PAYPAL_CAMPAIGN } from "../content/site";
-import { attr, picture, type Ctx } from "./render";
+import { attr, picture, reviewsList, type Ctx } from "./render";
+import REVIEWS from "../content/en/reviews";
 import { TIERS } from "../functions/_lib/config";
 
 export type DonateTexts = typeof import("../content/en/donate").default;
@@ -205,6 +206,17 @@ ${tierBlock(t)}
 </section>
 
 ${wallSection(t)}
+
+<!-- Owner (2026-12-09): real player reviews, after the Wall of Honour. -->
+<section class="players" id="players" aria-labelledby="players-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow eyebrow--red">${REVIEWS.eyebrow}</p>
+<h2 id="players-title">${REVIEWS.title}</h2>
+</div>
+${reviewsList()}
+</div>
+</section>
 
 <section class="mission" aria-labelledby="mission-title">
 <div class="container mission__grid">

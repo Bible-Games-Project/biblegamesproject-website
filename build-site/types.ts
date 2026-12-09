@@ -16,6 +16,8 @@ export type Block =
   | { type: "cards"; items: Card[]; columns?: 2 | 3 | 4 }
   | { type: "gallery"; items: { img: string; alt: string; caption: string }[] }
   | { type: "video"; youtube: string; title: string }
+  /** Player reviews from content/en/reviews.ts. */
+  | { type: "reviews" }
   | { type: "social"; networks: string[] }
   | { type: "actions"; items: Action[] };
 

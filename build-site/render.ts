@@ -2,6 +2,7 @@
 import type { Action, Block, Card, Hero, Page, Section } from "./types";
 import { EMAIL, GAMES, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
 import imagesJson from "../content/images.json";
+import REVIEWS from "../content/en/reviews";
 import { siDiscord, siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 export interface ImageInfo { w: number; h: number; widths: number[]; og?: string; video?: string }
@@ -128,11 +129,21 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
         .join("")}</ul>`;
     case "video":
       return `<div class="yt reveal"><a href="https://www.youtube.com/watch?v=${b.youtube}" target="_blank" rel="noopener" data-yt="${b.youtube}" data-title="${attr(b.title)}" aria-label="${attr(ctx.ui.playVideo + ": " + b.title)}"><img src="https://i.ytimg.com/vi/${b.youtube}/hqdefault.jpg" width="480" height="360" alt="${attr(b.title)}" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>`;
+    case "reviews":
+      return reviewsList();
     case "social":
       return socialList(b.networks, ctx, "reveal");
     case "actions":
       return `<div class="actions reveal">${b.items.map((a) => button(a)).join("")}</div>`;
   }
+}
+
+/** Real player reviews (content/en/reviews.ts): stars, quote, name and a link to the store page. */
+export function reviewsList(): string {
+  const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
+  return `<ul class="reviews">${REVIEWS.items
+    .map((r) => `<li class="review reveal"><figure><p class="review__stars" role="img" aria-label="${attr(REVIEWS.starsLabel.replace("{n}", String(r.stars)))}">${Array.from({ length: 5 }, (_, i) => `<span${i < r.stars ? ' class="is-on"' : ""}>${star}</span>`).join("")}</p><blockquote><p>“${r.quote}”</p></blockquote><figcaption><strong>${r.author}</strong><a href="${attr(r.href)}" target="_blank" rel="noopener">${r.source}</a></figcaption></figure></li>`)
+    .join("")}</ul>`;
 }
 
 export function socialList(networks: string[], ctx: Ctx, cls = ""): string {

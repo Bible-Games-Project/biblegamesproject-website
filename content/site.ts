@@ -22,6 +22,7 @@ export const STEAM = {
 
 export const STORE = {
   didacticJesusAndroid: "https://play.google.com/store/apps/details?id=com.biblegamesproject.pro&pcampaignid=web_share",
+  didacticJesusDemoAndroid: "https://play.google.com/store/apps/details?id=com.biblegamesproject.didacticjesusgame",
   didacticJesusIos: "https://apps.apple.com/es/app/didactic-jesus-game-bible/id6740145520",
   theLostSheepAndroid: "https://play.google.com/store/apps/details?id=com.JoanSabe.TheLostSheep",
   theLostSheepIos: "https://apps.apple.com/es/app/the-lost-sheep-bible-game/id6740145333?platform=iphone",
