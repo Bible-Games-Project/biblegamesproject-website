@@ -32,11 +32,10 @@ const page: Page = {
         { type: "heading", tag: "h3", html: "FEATURED GAMES", center: true },
         { type: "p", html: "This collection features Christian video games inspired by biblical themes, designed for adults who enjoy story-driven experiences and faith-based content.", strong: true, center: true },
         { type: "p", html: "Whether you are looking for a unique way to engage with Scripture or simply enjoy meaningful games with Christian values, these titles offer an alternative to traditional entertainment.", strong: true, center: true },
-        { type: "cards", columns: 4, items: [
-          { img: "true-christ-cover-desert", alt: "True Christ cover: Jesus walking along a sunny road toward a walled town", href: STEAM.trueChrist, action: { text: "Add to your Steam wishlist", href: STEAM.trueChrist } },
-          { img: "bible-unlocked-cover-2", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "Play now", href: "/bible-unlocked" } },
+        { type: "cards", columns: 3, items: [
+          { img: "true-christ-cover-2026", alt: "True Christ cover: Jesus on a hilltop looking out over valleys, mountains and a town", href: STEAM.trueChrist, action: { text: "Add to your Steam wishlist", href: STEAM.trueChrist } },
+          { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "Add to your Steam wishlist", href: STEAM.exodusSurvivors } },
           { img: "the-lost-sheep-cover-2", alt: "The Lost Sheep cover: a lamb on a path between red trees", href: "/the-lost-sheep", action: { text: "Play now", href: "/the-lost-sheep" } },
-          { img: "didactic-jesus-cover-2", alt: "Didactic Jesus Game cover: a pixel-art village and a girl in a white coat", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
         ] },
       ],
     },

@@ -62,7 +62,7 @@ export const GAMES: Record<string, { name: string; platforms: string[]; links: s
     name: "True Christ",
     platforms: ["PC"],
     links: [STEAM.trueChrist],
-    image: "true-christ-cover",
+    image: "true-christ-cover-2026",
   },
 };
 

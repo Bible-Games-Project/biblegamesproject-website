@@ -70,11 +70,14 @@ and is not a programmer: reply in Spanish, short and plain.
 - Bible Unlocked has no Steam version for now: its Steam card was removed (owner, 2026-12-01).
 - `*.pages.dev` copies send `X-Robots-Tag: noindex` (see `_headers` in build.ts) so a preview never competes with the real domain.
 - Preview: https://bgp-biblegamesproject-website.pages.dev, rebuilt by `.github/workflows/preview-deploy.yml` (from bgp-admin) on every push to main (2026-12-01). Do not publish to the domain until the owner says so.
+- `true-christ-cover-2026` (owner's new True Christ cover, 2026-12-09, made by hand like the poster, not in `image-sources.json`) is the True Christ
+  card on home, shop, adults and the game's structured data. Category cards (owner 2026-12-09, for now): adults = True Christ,
+  Exodus Survivors, The Lost Sheep; Sunday school = Eden to Heaven, Didactic Jesus; youth = Bible Unlocked, Bible Trivia Run, Testalume.
 - `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
-- /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
+- /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), counters (moved under the hero by the owner 2026-12-09), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
   Survivors), support (levels, moved up by the owner 2026-12-08 so they are not far down), Wall of Honour,
-  mission (real photo), counters (hidden until `static/data/stats.json` has a number), why, other ways to help, all games, FAQ, mobile sticky Donate button.
+  mission (real photo), why (counters are hidden until `static/data/stats.json` has a number), other ways to help, all games, FAQ, mobile sticky Donate button.
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` (Live, set 2026-12-08, account biblegamesproject@gmail.com) and the plan IDs in

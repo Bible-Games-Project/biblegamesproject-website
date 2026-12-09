@@ -129,7 +129,43 @@ export function donateBody(t: DonateTexts, ctx: Ctx): string {
 </div>
 </div>
 </div>
-<a class="scroll-cue" href="#now" aria-label="${attr(h.readMore)}"><span></span></a>
+<a class="scroll-cue" href="#${showStats ? "community" : "now"}" aria-label="${attr(h.readMore)}"><span></span></a>
+</section>
+
+<!-- Owner (2026-12-09): the community figures go right under the hero. -->
+<section class="community" id="community" aria-labelledby="community-title"${showStats ? "" : " hidden"} data-community>
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow">${c.eyebrow}</p>
+<h2 id="community-title">${c.h2}</h2>
+</div>
+<div class="stats">
+${c.stats
+  .map((st) => `<article class="stat reveal" data-stat="${st.key}"${st.key === "gamesReleased" ? ` data-count="${gm.items.filter((g) => g.status === "released").length}"` : ""}>
+<p class="stat__value" data-value aria-live="polite">—</p>
+<h3 class="stat__label">${st.label}</h3>
+<p class="stat__desc">${st.desc}</p>
+<p class="stat__sources" data-sources></p>
+</article>`)
+  .join("\n")}
+</div>
+<div class="goal reveal" data-goal${c.goal.amount ? ` data-goal-amount="${c.goal.amount}"` : ""} hidden>
+<p class="goal__title">${c.goal.title}${c.goal.purpose ? ` <span>· ${c.goal.purpose}</span>` : ""}</p>
+<p class="goal__amount"><strong data-goal-value></strong> <span>${c.goal.amount ? c.goal.ofGoal.replace("{goal}", `€${c.goal.amount}`) : c.goal.perMonth}</span></p>
+${c.goal.amount ? `<div class="goal__bar" role="progressbar" aria-label="${c.goal.title}" aria-valuemin="0" aria-valuemax="${c.goal.amount}" aria-valuenow="0" data-goal-bar><span></span></div>` : ""}
+<a class="btn btn--primary goal__cta" href="#support">${c.goal.cta}</a>
+</div>
+<div class="stats__foot reveal">
+<p class="stats__updated" data-stats-updated>${c.pending}</p>
+<p class="stats__stale" data-stats-stale role="note"></p>
+<details class="method">
+<summary>${c.methodSummary}</summary>
+<div class="method__body">
+${c.methodHtml}
+</div>
+</details>
+</div>
+</div>
 </section>
 
 <section class="now" id="now" aria-labelledby="now-title">
@@ -184,40 +220,6 @@ ${m.paragraphs.map((p) => `<p>${p}</p>`).join("\n")}
 </div>
 </section>
 
-<section class="community" id="community" aria-labelledby="community-title"${showStats ? "" : " hidden"} data-community>
-<div class="container">
-<div class="section-head reveal">
-<p class="eyebrow">${c.eyebrow}</p>
-<h2 id="community-title">${c.h2}</h2>
-</div>
-<div class="stats">
-${c.stats
-  .map((st) => `<article class="stat reveal" data-stat="${st.key}"${st.key === "gamesReleased" ? ` data-count="${gm.items.filter((g) => g.status === "released").length}"` : ""}>
-<p class="stat__value" data-value aria-live="polite">—</p>
-<h3 class="stat__label">${st.label}</h3>
-<p class="stat__desc">${st.desc}</p>
-<p class="stat__sources" data-sources></p>
-</article>`)
-  .join("\n")}
-</div>
-<div class="goal reveal" data-goal${c.goal.amount ? ` data-goal-amount="${c.goal.amount}"` : ""} hidden>
-<p class="goal__title">${c.goal.title}${c.goal.purpose ? ` <span>· ${c.goal.purpose}</span>` : ""}</p>
-<p class="goal__amount"><strong data-goal-value></strong> <span>${c.goal.amount ? c.goal.ofGoal.replace("{goal}", `€${c.goal.amount}`) : c.goal.perMonth}</span></p>
-${c.goal.amount ? `<div class="goal__bar" role="progressbar" aria-label="${c.goal.title}" aria-valuemin="0" aria-valuemax="${c.goal.amount}" aria-valuenow="0" data-goal-bar><span></span></div>` : ""}
-<a class="btn btn--primary goal__cta" href="#support">${c.goal.cta}</a>
-</div>
-<div class="stats__foot reveal">
-<p class="stats__updated" data-stats-updated>${c.pending}</p>
-<p class="stats__stale" data-stats-stale role="note"></p>
-<details class="method">
-<summary>${c.methodSummary}</summary>
-<div class="method__body">
-${c.methodHtml}
-</div>
-</details>
-</div>
-</div>
-</section>
 
 <section class="why" id="why" aria-labelledby="why-title">
 <div class="container">

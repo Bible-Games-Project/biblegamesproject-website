@@ -33,10 +33,8 @@ const page: Page = {
         { type: "heading", tag: "h3", html: "FEATURED GAMES", center: true },
         { type: "p", html: "This section features Christian video games that can be used in Sunday School lessons, church classes, and Bible learning activities.", strong: true, center: true },
         { type: "p", html: "These games help children and students understand biblical stories through interactive gameplay, storytelling, and reflection.", strong: true, center: true },
-        { type: "cards", columns: 4, items: [
-          { img: "true-christ-cover-desert", alt: "True Christ cover: Jesus walking along a sunny road toward a walled town", href: STEAM.trueChrist, action: { text: "Add to your Steam wishlist", href: STEAM.trueChrist } },
-          { img: "bible-unlocked-cover-2", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "Play now", href: "/bible-unlocked" } },
-          { img: "the-lost-sheep-cover-2", alt: "The Lost Sheep cover: a lamb on a path between red trees", href: "/the-lost-sheep", action: { text: "Play now", href: "/the-lost-sheep" } },
+        { type: "cards", columns: 2, items: [
+          { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", action: { text: "Coming soon", style: "outline" } },
           { img: "didactic-jesus-cover-2", alt: "Didactic Jesus Game cover: a pixel-art village and a girl in a white coat", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
         ] },
       ],

@@ -32,11 +32,10 @@ const page: Page = {
         { type: "heading", tag: "h2", html: "FEATURED GAMES", center: true },
         { type: "p", html: "This section features Bible-based video games suitable for teenagers and youth ministry environments.", strong: true, center: true },
         { type: "p", html: "These games help young players explore Scripture, make decisions, and reflect on Christian values.", strong: true, center: true },
-        { type: "cards", columns: 4, items: [
-          { img: "true-christ-cover-desert", alt: "True Christ cover: Jesus walking along a sunny road toward a walled town", href: STEAM.trueChrist, action: { text: "Add to your Steam wishlist", href: STEAM.trueChrist } },
+        { type: "cards", columns: 3, items: [
           { img: "bible-unlocked-cover-2", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "Play now", href: "/bible-unlocked" } },
-          { img: "the-lost-sheep-cover-2", alt: "The Lost Sheep cover: a lamb on a path between red trees", href: "/the-lost-sheep", action: { text: "Play now", href: "/the-lost-sheep" } },
-          { img: "didactic-jesus-cover-2", alt: "Didactic Jesus Game cover: a pixel-art village and a girl in a white coat", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
+          { img: "bible-trivia-run-cover", alt: "Bible Trivia Run cover: a white-bearded elder running past the game title", href: "/bible-trivia-run", action: { text: "Play now", href: "/bible-trivia-run" } },
+          { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", action: { text: "Coming soon", style: "outline" } },
         ] },
       ],
     },
