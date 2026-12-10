@@ -154,3 +154,9 @@ and is not a programmer: reply in Spanish, short and plain.
 - Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
   downloaded from the Amazon pages (Adam and Eve is a landscape Kindle cover, framed 4:5 on a blurred copy of itself). No prices
   shown (they change by country). Adam and Eve is Kindle only; the two Gospi Kids books are paperbacks.
+- Google Analytics: the new site has no GA tag (GA stopped getting data on 2026-12-09); visits are Cloudflare Web Analytics
+  (readable with the console token via GraphQL `rumPageloadEventsAdaptiveGroups`). Adding GA would need a cookie banner and a privacy policy change.
+- Search Console (2026-12-10): `tools/search-console/` signs in as web-stats@alien-outrider-497711-i7.iam.gserviceaccount.com
+  (Search Console API enabled, key in the console as GOOGLE_SEARCH_CONSOLE_KEY, sites searchconsole/oauth2.googleapis.com allowed).
+  Sign-in works, but Search Console answers "email not found" when the owner adds that address as a Restricted user, so it
+  sees no property yet. Until it does, the owner exports reports to Excel and attaches them.
