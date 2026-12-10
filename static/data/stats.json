@@ -1,6 +1,6 @@
 {
   "_readme": "Written once a day by tools/donate-stats/run.ts (see docs/donate/STATS.md). Per platform: its figures and when they were last verified. null = not verified, so the page leaves it out. Never put estimated numbers here.",
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10T18:42:06Z",
   "currency": "EUR",
   "platforms": {
     "paypal": {
@@ -14,21 +14,17 @@
     },
     "googlePlay": {
       "name": "Google Play",
-      "players": null,
-      "purchases": null,
-      "verifiedAt": null,
-      "status": "error",
-      "lastError": "Google Play reports list: HTTP 403 { \"error\": { \"code\": 403, \"message\": \"web-stats@alien-outrider-497711-i7.iam.gserviceaccount.com does not have storage.objects.list access to the Google Cloud Storage bucket. Permission 'storage.objects.list' denied on resource '//storage.googleapis.com/projects/_/",
-      "failedAt": "2026-12-09T17:09:10Z"
+      "status": "ok",
+      "verifiedAt": "2026-12-10T18:42:06Z",
+      "players": 15095,
+      "purchases": 95
     },
     "appStore": {
       "name": "App Store",
-      "players": null,
-      "purchases": null,
-      "verifiedAt": null,
-      "status": "error",
-      "lastError": "App Store sales report: HTTP 410 { \"errors\" : [ { \"id\" : \"74776852-9edc-4318-bf2d-0a84db1d2769\", \"status\" : \"410\", \"code\" : \"GONE_ERROR\", \"title\" : \"The requested resource is no longer available\", \"detail\" : \"Report is no longer available. Daily reports are available for 365 days, weekly reports for",
-      "failedAt": "2026-12-09T17:09:10Z"
+      "status": "ok",
+      "verifiedAt": "2026-12-10T18:42:06Z",
+      "players": 436,
+      "purchases": 120
     },
     "steam": {
       "name": "Steam",
