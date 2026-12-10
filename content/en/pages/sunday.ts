@@ -37,7 +37,7 @@ const page: Page = {
         { type: "p", html: "This section features Christian video games that can be used in Sunday School lessons, church classes, and Bible learning activities.", strong: true, center: true },
         { type: "p", html: "These games help children and students understand biblical stories through interactive gameplay, storytelling, and reflection.", strong: true, center: true },
         { type: "cards", columns: 2, items: [
-          { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", action: { text: "Coming soon", style: "outline" } },
+          { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", href: STEAM.edenToHeaven, action: { text: "Add to your Steam wishlist", href: STEAM.edenToHeaven } },
           { img: "didactic-jesus-cover", alt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
         ] },
       ],

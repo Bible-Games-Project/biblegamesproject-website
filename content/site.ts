@@ -15,6 +15,7 @@ export const SOCIAL: Record<string, { name: string; url: string }> = {
 
 export const STEAM = {
   trueChrist: "https://store.steampowered.com/app/4244150/True_Christ/",
+  edenToHeaven: "https://store.steampowered.com/app/5646620/Eden_to_Heaven/",
   exodusSurvivors: "https://store.steampowered.com/app/4102420/Exodus_Survivors/",
   didacticJesus: "https://store.steampowered.com/app/2138140/Didactic_Jesus_Game/",
   theLostSheep: "https://store.steampowered.com/app/2298350/The_Lost_Sheep/",

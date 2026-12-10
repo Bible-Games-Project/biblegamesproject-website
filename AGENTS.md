@@ -169,3 +169,4 @@ and is not a programmer: reply in Spanish, short and plain.
   looping hero videos plus backdrop blur over them. Inside an iframe, videos, the showcase slideshow and all CSS animations
   (`.is-idle`) run only while the pointer is over it or it has focus (site.js `inUse`); visitors on the real site see no change.
   Owner still saw lag after that (2026-12-10): it may be bgp-admin itself (very long chat), not the site. Header and outline buttons have no backdrop-filter any more.
+- Eden to Heaven Steam page (owner yes 2026-12-10): `STEAM.edenToHeaven` (app 5646620); wishlist buttons on home and Sunday school (were "Coming soon") and "Wishlist on Steam" in /donate Right now.

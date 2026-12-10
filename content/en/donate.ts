@@ -85,7 +85,7 @@ export default {
         image: "eden-to-heaven-cover",
         imageAlt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross",
         href: "",
-        links: [],
+        links: [{ label: "Wishlist on Steam", url: STEAM.edenToHeaven }],
       },
       {
         title: "Exodus Survivors",

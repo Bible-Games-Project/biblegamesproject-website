@@ -47,7 +47,7 @@ const home: Page = {
             { img: "didactic-jesus-cover", alt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village", href: "/didactic-jesus", action: { text: "PLAY NOW", href: "/didactic-jesus" } },
             { img: "the-lost-sheep-cover", alt: "The Lost Sheep cover: Jesus embracing a lamb among red trees", href: "/the-lost-sheep", action: { text: "PLAY NOW", href: "/the-lost-sheep" } },
             { img: "bible-unlocked-cover", alt: "Bible Unlocked cover: a young man in a white tunic in a sunlit palace", href: "/bible-unlocked", action: { text: "PLAY NOW", href: "/bible-unlocked" } },
-            { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", href: "/sunday-school-games", action: { text: "COMING SOON", href: "/sunday-school-games", style: "outline" } },
+            { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", href: STEAM.edenToHeaven, action: { text: "ADD TO YOUR WISHLIST", href: STEAM.edenToHeaven } },
             { img: "testalume-cover", alt: "Testalume cover: a smiling flame character with three crosses on a hill", href: "/youth-group-games", action: { text: "COMING SOON", href: "/youth-group-games", style: "outline" } },
             { img: "bibledoo-cover", alt: "Bibledoo cover: a family playing a Bible board game at home", href: STORE.bibledooOnline, action: { text: "PLAY NOW", href: STORE.bibledooOnline } },
             { img: "bible-trivia-run-cover", alt: "Bible Trivia Run cover: a white-bearded elder running past the game title", href: "/bible-trivia-run", action: { text: "PLAY NOW", href: "/bible-trivia-run" } },
