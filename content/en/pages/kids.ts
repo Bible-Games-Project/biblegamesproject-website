@@ -9,6 +9,8 @@ const page: Page = {
   breadcrumb: "Bible Games for Kids",
   hero: {
     img: "kids-hero-bibledoo-family",
+    // The Bibledoo title is part of the picture: keep it next to the text, not under it (owner, 2026-12-10).
+    side: true,
     alt: "A family playing the Bibledoo Bible board game together at home",
     lines: [
       { tag: "h1", html: "Bible Games for Kids" },

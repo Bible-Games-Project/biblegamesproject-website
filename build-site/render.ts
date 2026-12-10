@@ -193,7 +193,7 @@ function hero(h: Hero, ctx: Ctx): string {
     })
     .join("\n");
   const action = h.action ? button(h.action, "reveal") : "";
-  return `<section class="page-hero${h.full ? " page-hero--full" : ""}"${h.focus ? ` style="--focus: ${h.focus}"` : ""}>
+  return `<section class="page-hero${h.full ? " page-hero--full" : ""}${h.side ? " page-hero--side" : ""}"${h.focus ? ` style="--focus: ${h.focus}"` : ""}>
 <div class="page-hero__media">${media(h.img, { alt: h.alt, sizes: "100vw", eager: true, ctx })}</div>
 <div class="page-hero__shade" aria-hidden="true"></div>
 <div class="container page-hero__content">

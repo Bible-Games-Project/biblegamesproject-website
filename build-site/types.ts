@@ -39,7 +39,8 @@ export interface Hero {
   lines: HeroLine[];
   action?: Action;
   focus?: string;         // CSS object-position for the background image
-  full?: boolean;         // fills the whole first screen, like the /donate hero (home, owner 2026-12-09)
+  full?: boolean;
+  side?: boolean;         // the image keeps its whole width on the right, not under the text (kids: the Bibledoo title, owner 2026-12-10)         // fills the whole first screen, like the /donate hero (home, owner 2026-12-09)
 }
 
 export interface Section {
