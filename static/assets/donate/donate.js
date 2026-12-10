@@ -331,7 +331,11 @@
     closeButtons();
     var rewards = $('[data-thanks-rewards]');
     rewards.hidden = !subscriptionId;
-    if (subscriptionId) rewards.href = '/supporter?sub=' + encodeURIComponent(subscriptionId);
+    if (subscriptionId) {
+      rewards.href = '/supporter?sub=' + encodeURIComponent(subscriptionId);
+      // Remembered like /supporter does, so /supporter opens their rewards on this browser even if they close this window now.
+      try { localStorage.setItem('bgp-subscription', subscriptionId); } catch (e) { /* private mode */ }
+    }
     $('[data-close]', $('[data-step="thanks"]')).className = 'btn ' + (subscriptionId ? 'btn--ghost' : 'btn--primary');
     $('[data-thanks-title]').textContent = title;
     $('[data-thanks-text]').textContent = text + (reference ? ' Reference: ' + reference + '.' : '');
@@ -351,6 +355,8 @@
     showStep('choose');
     document.documentElement.classList.add('dialog-open');
     dialog.showModal();
+    // A level card ("Join as Friend"…) already says which level: go straight to paying, "Change amount" goes back (Pau, 2026-12-10).
+    if (mode === 'monthly' && preset && preset.tier != null && tiers[Number(preset.tier)]) goToPay();
   }
 
   dialog.addEventListener('close', function () {
