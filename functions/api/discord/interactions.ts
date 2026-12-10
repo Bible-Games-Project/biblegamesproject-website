@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env, waitUntil }: Ctx) {
       changed = true;
       note = `✅ Aceptado por ${who}.`;
     } else {
-      // Rejected: the name is removed; the person can choose another one on /supporter.
+      // Rejected: the name is removed; the person can choose another one on /rewards.
       s.name = null;
       s.nameStatus = "none";
       s.wall = false;

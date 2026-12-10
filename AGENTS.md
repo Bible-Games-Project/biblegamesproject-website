@@ -53,7 +53,7 @@ and is not a programmer: reply in Spanish, short and plain.
   PayPal webhook (verified by certificate, no PayPal Secret: owner wants no access to money) → Discord level
   roles (created 2026-12-08, IDs in `functions/_lib/config.ts`), names for the games (`/api/supporters`),
   Wall of Honour (`/api/wall`, merged into the wall by page.js), team messages in the private #team channel.
-  Supporters use `/supporter` (noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
+  Supporters use `/rewards` (was `/supporter` until 2026-12-10, 301; noindex, English) with their PayPal subscription ID (I-…). Names: AI check,
   doubtful ones go to #team with Accept/Reject buttons. Cloudflare (2026-12-08, production env of the
   Pages project): KV `bgp-supporters` bound as `SUPPORTERS`, secrets DISCORD_BOT_TOKEN + DISCORD_CLIENT_SECRET + OPENAI_API_KEY + PAYPAL_WEBHOOK_ID set
   (Live webhook 13D2998236204953V, only the 7 events in the README: owner chose not to add more);
@@ -141,11 +141,11 @@ and is not a programmer: reply in Spanish, short and plain.
   `_acme-challenge.www` + `_cf-custom-hostname.www` from some earlier Cloudflare attempt (no Pages project in our account has a custom domain; owner asked).
   LIVE since 2026-12-09 ~10:35 UTC: owner changed the `www` CNAME to bgp-biblegamesproject-website.pages.dev; custom domain
   www.biblegamesproject.com active in the Pages project (production = main, so every push to main goes live on the domain).
-  Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Done 2026-12-09: Search Console + sitemap, tick URL in donate-stats.yml → www, Discord interactions URL → www (PATCH /applications/@me with the bot token), #donors-only message has the www /donate link. The bot token can NOT set OAuth2 redirects (PATCH ignores redirect_uris): the owner adds https://www.biblegamesproject.com/api/discord/callback in the Discord portal (redirectUri follows the page's own address, so /supporter on www needs it). PayPal webhook URL → www/api/paypal/webhook: owner edits it in developer.paypal.com (keep the same webhook so PAYPAL_WEBHOOK_ID stays valid).
+  Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Done 2026-12-09: Search Console + sitemap, tick URL in donate-stats.yml → www, Discord interactions URL → www (PATCH /applications/@me with the bot token), #donors-only message has the www /donate link. The bot token can NOT set OAuth2 redirects (PATCH ignores redirect_uris): the owner adds https://www.biblegamesproject.com/api/discord/callback in the Discord portal (redirectUri follows the page's own address, so /rewards on www needs it). PayPal webhook URL → www/api/paypal/webhook: owner edits it in developer.paypal.com (keep the same webhook so PAYPAL_WEBHOOK_ID stays valid).
 - Privacy policy `/privacy` (owner 2026-12-10 "hazlo tú"): `content/en/privacy.ts`, linked in the footer, not in the sitemap. It describes
   what the site really does: keep it true when anything new is collected. It says Cloudflare Web Analytics counts visits: the console
   token can NOT create the RUM site (403), the owner enables it in the dashboard (Pages project → Metrics → Web Analytics).
-  /supporter has two optional questions (`api/survey`, owner 2026-12-10), answers go to #team without name or ID.
+  /rewards has two optional questions (`api/survey`, owner 2026-12-10), answers go to #team without name or ID.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
   Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two

@@ -7,9 +7,9 @@ or refund money.
 What it does:
 - `api/paypal/webhook` — PayPal tells it when a monthly subscription starts, changes level, fails a
   payment or ends. Checked with PayPal's certificate signature (no secret needed, only the webhook ID).
-- `api/supporter` + `/supporter` page — the supporter (identified by their PayPal subscription ID, I-…)
+- `api/supporter` + `/rewards` page (was `/supporter`, 301) — the supporter (identified by their PayPal subscription ID, I-…)
   chooses their name for the games and, from Benefactor up, the Wall of Honour.
-- `api/survey` — two optional questions on `/supporter` (how they found us, why they support us), once per
+- `api/survey` — two optional questions on `/rewards` (how they found us, what moved them to help us), once per
   subscription; the answers go to the team's Discord channel with the level only (no name, no ID) and are not stored.
 - Names: AI check (OpenAI moderation + `gpt-5.4-mini`); anything doubtful goes to the team's Discord
   channel with Accept / Reject buttons (`api/discord/interactions`). Nothing is published before that.

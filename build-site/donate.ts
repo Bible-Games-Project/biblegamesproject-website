@@ -336,7 +336,7 @@ export function donateDialog(t: DonateTexts): string {
 <h2 data-thanks-title>${d.thanks}</h2>
 <p data-thanks-text></p>
 <p class="donate__fine donate__fine--center">${d.receipt}</p>
-<a class="btn btn--primary" href="/supporter" data-thanks-rewards hidden>${d.rewards}</a>
+<a class="btn btn--primary" href="/rewards" data-thanks-rewards hidden>${d.rewards}</a>
 <button class="btn btn--primary" type="button" data-close>${d.backHome}</button>
 </div>
 </dialog>

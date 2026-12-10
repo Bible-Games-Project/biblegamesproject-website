@@ -19,7 +19,7 @@ export interface Sub {
   /** Highest level ever held (for the wall: Benefactor and up). */
   topTier: Tier | null;
   discordId: string | null;
-  /** Answered the optional questions on /supporter (the answers go to #team only, they are not kept here). */
+  /** Answered the optional questions on /rewards (the answers go to #team only, they are not kept here). */
   surveyed: boolean;
   /** Time of the last PayPal event applied (older events arriving late are ignored). */
   lastEventAt: string | null;

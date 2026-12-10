@@ -1,4 +1,4 @@
-// Optional questions on /supporter (owner, 2026-12-10): "How did you find us?" and "Why do you support us?".
+// Optional questions on /rewards (owner, 2026-12-10): "How did you find us?" and "What moved you to help us?".
 // POST /api/survey {sub, found, why}. Only confirmed subscriptions, once each. The answers go to the team's
 // #team channel with the level only (no name, no subscription ID) and are not stored.
 import { type Ctx, SUB_RE, json, tierInfo } from "../_lib/config";
@@ -28,6 +28,6 @@ export async function onRequestPost({ request, env, waitUntil }: Ctx) {
 
   const level = tierInfo(s.tier)?.name ?? "a supporter";
   const quote = why ? "\n" + why.split("\n").map((l) => "> " + l).join("\n") : "";
-  waitUntil(tellTeam(env, `📝 A ${level} answered the optional questions.\nHow they found us: **${found || "(no answer)"}**${why ? "\nWhy they support us:" + quote : ""}`.slice(0, 1990)));
+  waitUntil(tellTeam(env, `📝 A ${level} answered the optional questions.\nHow they found us: **${found || "(no answer)"}**${why ? "\nWhat moved them to help us:" + quote : ""}`.slice(0, 1990)));
   return json({ ok: true }, 200, noStore);
 }

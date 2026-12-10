@@ -8,7 +8,7 @@ import { getSub, putSub } from "../../_lib/store";
 export async function onRequestGet({ request, env }: Ctx) {
   const url = new URL(request.url);
   const back = (result: string, sub?: string) =>
-    Response.redirect(new URL(`/supporter?discord=${result}${sub ? "&sub=" + sub : ""}`, request.url).toString(), 302);
+    Response.redirect(new URL(`/rewards?discord=${result}${sub ? "&sub=" + sub : ""}`, request.url).toString(), 302);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state") ?? "";
   if (!env.DISCORD_CLIENT_SECRET) return back("error");

@@ -1,4 +1,4 @@
-// The supporter's own form (after subscribing, or later on /supporter with their PayPal subscription ID):
+// The supporter's own form (after subscribing, or later on /rewards with their PayPal subscription ID):
 // GET  /api/supporter?sub=I-…   → what we have (level, name, Discord linked…)
 // POST /api/supporter {sub, name, wall} → saves the name for the games and the Wall of Honour choice.
 import { type Ctx, NAME_MAX, SUB_RE, json } from "../_lib/config";

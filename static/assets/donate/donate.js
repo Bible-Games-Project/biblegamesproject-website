@@ -332,8 +332,8 @@
     var rewards = $('[data-thanks-rewards]');
     rewards.hidden = !subscriptionId;
     if (subscriptionId) {
-      rewards.href = '/supporter?sub=' + encodeURIComponent(subscriptionId);
-      // Remembered like /supporter does, so /supporter opens their rewards on this browser even if they close this window now.
+      rewards.href = '/rewards?sub=' + encodeURIComponent(subscriptionId);
+      // Remembered like /rewards does, so /rewards opens their rewards on this browser even if they close this window now.
       try { localStorage.setItem('bgp-subscription', subscriptionId); } catch (e) { /* private mode */ }
     }
     $('[data-close]', $('[data-step="thanks"]')).className = 'btn ' + (subscriptionId ? 'btn--ghost' : 'btn--primary');

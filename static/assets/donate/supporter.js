@@ -1,5 +1,5 @@
 /*
- * /supporter: a monthly supporter chooses their name for the games (and the Wall of Honour)
+ * /rewards: a monthly supporter chooses their name for the games (and the Wall of Honour)
  * and connects Discord to get their role. Talks to the rewards bot (functions/api/).
  * The PayPal subscription ID (I-…) identifies the supporter; it is kept in this browser only.
  */

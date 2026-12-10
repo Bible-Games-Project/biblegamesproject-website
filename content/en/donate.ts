@@ -304,13 +304,13 @@ export default {
     thanks: "Thank you!",
     receipt: "PayPal will send a receipt to your email.",
     backHome: "Back to Bible Games Project",
-    /** Shown after a monthly subscription: leads to /supporter. */
+    /** Shown after a monthly subscription: leads to /rewards. */
     rewards: "Choose your name and get your Discord role",
   },
 
-  /** /supporter: where monthly supporters choose their name and connect Discord (not indexed). */
+  /** /rewards (was /supporter until 2026-12-10): where monthly supporters choose their name and connect Discord (not indexed). */
   supporter: {
-    slug: "supporter",
+    slug: "rewards",
     title: "Your monthly support | Bible Games Project",
     description: "Choose how your name appears in our games and get your Discord role.",
     h1: "Your monthly support",
@@ -344,7 +344,8 @@ export default {
     surveyFoundLabel: "How did you find us?",
     surveyFoundOptions: ["Steam", "Google Play", "App Store", "YouTube", "TikTok", "Instagram", "Discord", "A search engine (Google…)", "A friend or family member", "My church", "Other"],
     surveyChoose: "Choose…",
-    surveyWhyLabel: "Why do you support us?",
+    surveyWhyLabel: "What moved you to help us?",
+    surveyWhyHelp: "We would love to hear your story.",
     surveySend: "Send",
     surveyThanks: "Thank you for telling us!",
     manage:"To change or cancel your monthly support, go to your PayPal account.",

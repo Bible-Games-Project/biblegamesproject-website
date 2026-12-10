@@ -1,4 +1,4 @@
-// /supporter: monthly supporters choose their name for the games (and the Wall of Honour) and
+// /rewards: monthly supporters choose their name for the games (and the Wall of Honour) and
 // connect Discord to get their role. The page talks to the rewards bot in functions/api/.
 import type { DonateTexts } from "./donate";
 
@@ -51,7 +51,8 @@ export function supporterBody(t: DonateTexts): string {
 ${s.surveyFoundOptions.map((o) => `<option>${o}</option>`).join("\n")}
 </select>
 <label class="supporter__label" for="sup-why">${s.surveyWhyLabel}</label>
-<textarea class="supporter__input" id="sup-why" name="why" rows="4" maxlength="1000"></textarea>
+<p class="donate__fine" id="sup-why-help">${s.surveyWhyHelp}</p>
+<textarea class="supporter__input" id="sup-why" aria-describedby="sup-why-help" name="why" rows="4" maxlength="1000"></textarea>
 <button class="btn btn--primary" type="submit">${s.surveySend}</button>
 </form>
 <p class="supporter__note" data-sup-survey-note role="status" hidden></p>

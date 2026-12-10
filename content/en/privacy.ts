@@ -38,12 +38,12 @@ export default {
     {
       h2: "Monthly supporters' rewards",
       body: [
-        "On the rewards page (/supporter) you can, if you want:",
+        "On the rewards page (/rewards) you can, if you want:",
         [
           "Choose the name that will appear in our games. We review every name before it appears: an automatic check by OpenAI's moderation service, and doubtful names are seen by our team on our private Discord channel. Approved names are published in a list our games read, and they stay in the games they were added to.",
           "Ask to appear on the Wall of Honour of the donate page (Benefactor level and up).",
           "Connect your Discord account. We receive your Discord user ID and use it to add you to our Discord server and give you the role of your level.",
-          "Answer two optional questions (how you found us and why you support us). Your answers are sent to our private team channel on Discord with your level only, without your name or subscription ID, and they are not stored on our website.",
+          "Answer two optional questions (how you found us and what moved you to help us). Your answers are sent to our private team channel on Discord with your level only, without your name or subscription ID, and they are not stored on our website.",
         ],
         "These records are kept in Cloudflare's storage while they are needed for your rewards. You can change your name, remove it or leave the Wall of Honour on the same page at any time.",
       ],

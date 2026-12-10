@@ -25,6 +25,8 @@ const REDIRECTS: [string, string][] = [
   ["/game-2-the-lost-sheep", "/the-lost-sheep"],
   ["/game-3-true-christ", "/true-christ"],
   ["/church-christian-game-development", "/donate"],
+  // The rewards page was /supporter until 2026-12-10 (owner renamed it so it does not mix with the Supporter level).
+  ["/supporter", "/rewards"],
 ];
 
 /* ---------- start clean, copy static files ---------- */
@@ -121,7 +123,7 @@ for (const lang of LANGUAGES) {
     });
   }
 
-  /* ---------- /supporter (English only for now; not indexed, not in the sitemap) ---------- */
+  /* ---------- /rewards (English only for now; not indexed, not in the sitemap) ---------- */
   if (lang.code === "en") {
     const ctx: Ctx = { ui, v, used: new Set() };
     const s = donate.supporter;
