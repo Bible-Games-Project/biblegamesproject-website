@@ -201,26 +201,28 @@ a.btn:active { transform: translateY(0); }
 }
 .page-hero__content { display: flex; flex-direction: column; align-items: center; }
 .page-hero__content > * { max-width: 52rem; text-shadow: 0 2px 24px rgba(0,0,0,.55); }
-.hero-line--1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.7rem, 6.2vw, 5.2rem); line-height: 1.04; }
-.hero-line--2 { margin-top: .5rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.2; color: var(--amber-soft); }
-.hero-line--3 { margin-top: 1.3rem; max-width: 40rem; font-family: var(--sans); font-weight: 400; font-size: clamp(1.02rem, 1.6vw, 1.22rem); line-height: 1.6; letter-spacing: 0; color: rgba(255,255,255,.9); }
+/* Hero text in the style of the /donate hero (home 2026-12-10, every page on the owner's word the same day): big serif
+   title, the second line in gold italics like "Through Games.", the sentence below in plain text; on wide screens it
+   sits on the dark left side of the image. */
+.hero-line--1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.7rem, 6.2vw, 5.2rem); line-height: 1.02; }
+.hero-line--2 { margin-top: .35rem; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1.12; color: #ffd9a0; }
+.hero-line--3 { margin-top: 1.6rem; max-width: 34rem; font-family: var(--sans); font-weight: 400; font-size: clamp(1.02rem, 1.6vw, 1.22rem); line-height: 1.6; letter-spacing: 0; color: rgba(255,255,255,.88); }
 .hero-line--3 em, .hero-line em { font-style: normal; }
-.page-hero .btn { margin-top: 2.2rem; }
+.hero-line--2 em { font-style: italic; }
+.page-hero .btn { margin-top: 2.4rem; }
 .js-reveal .page-hero__content .reveal:nth-child(2) { animation-delay: .12s; }
 .js-reveal .page-hero__content .reveal:nth-child(3) { animation-delay: .26s; }
 .js-reveal .page-hero__content .reveal:nth-child(4) { animation-delay: .4s; }
-/* Home hero text in the style of the /donate hero (owner 2026-12-10): big serif title, the second line in gold
-   italics like "Through Games.", the sentence below in plain text; on wide screens on the dark left side. */
-.page-hero--full .hero-line--1 { font-size: clamp(2.9rem, 7vw, 5.6rem); line-height: 1.02; }
-.page-hero--full .hero-line--2 { margin-top: .15rem; font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.05; font-style: italic; font-weight: 500; color: #ffd9a0; }
-.page-hero--full .hero-line--3 { max-width: 34rem; margin-top: 1.6rem; color: rgba(255,255,255,.88); }
-.page-hero--full .btn { margin-top: 2.4rem; }
+/* Home: its second line is short ("| Church Games |"), so it is as big as on /donate. */
+.page-hero--full .hero-line--1 { font-size: clamp(2.9rem, 7vw, 5.6rem); }
+.page-hero--full .hero-line--2 { margin-top: .15rem; font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.05; }
 @media (min-width: 961px) {
-  .page-hero--full { text-align: left; }
-  .page-hero--full .page-hero__content { align-items: flex-start; }
-  .page-hero--full .page-hero__content > * { max-width: 40rem; }
-  .page-hero--full .page-hero__content > .hero-line--3 { max-width: 34rem; }
-  .page-hero--full .page-hero__shade {
+  .page-hero { text-align: left; }
+  .page-hero__content { align-items: flex-start; }
+  .page-hero__content > * { max-width: 40rem; }
+  .page-hero__content > .hero-line--3 { max-width: 34rem; }
+  .page-hero__content > .hero-line--1 { max-width: 48rem; }
+  .page-hero__shade {
     background:
       linear-gradient(90deg, var(--ink) 0%, rgba(28,17,11,.94) 28%, rgba(28,17,11,.7) 45%, rgba(28,17,11,.25) 65%, rgba(28,17,11,.08) 100%),
       linear-gradient(180deg, rgba(28,17,11,.45) 0%, rgba(28,17,11,0) 30%, rgba(28,17,11,.2) 70%, rgba(28,17,11,.85) 100%);
