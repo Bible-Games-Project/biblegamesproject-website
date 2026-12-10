@@ -10,6 +10,9 @@ const page: Page = {
   hero: {
     img: "adults-hero-playing",
     alt: "Adults playing a Christian video game together on the sofa",
+    // The game on the TV matters more than the people (owner, 2026-12-10): text on the right, the TV on the left.
+    right: true,
+    focus: "15% 35%",
     lines: [
       { tag: "h1", html: "Bible Games for Adults" },
       { tag: "h2", html: "| Christian Video Games for Faith &amp; Reflection |" },

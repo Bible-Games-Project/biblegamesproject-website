@@ -40,6 +40,7 @@ export interface Hero {
   action?: Action;
   focus?: string;         // CSS object-position for the background image
   full?: boolean;
+  right?: boolean;        // text on the right side on wide screens, so the left of the picture shows (adults: the game on the TV, owner 2026-12-10)
   side?: boolean;         // the image keeps its whole width on the right, not under the text (kids: the Bibledoo title, owner 2026-12-10)         // fills the whole first screen, like the /donate hero (home, owner 2026-12-09)
 }
 
