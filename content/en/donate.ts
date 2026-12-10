@@ -28,7 +28,7 @@ export default {
     h2: "A Growing Community of Players and Supporters",
     stats: [
       { key: "playersReached", label: "Players reached", desc: "People who have experienced the Bible and the Christian faith by playing our games." },
-      { key: "supporters", label: "Supporters", desc: "People who have contributed to making Bible Games Project possible." },
+      { key: "supporters", label: "Contributors", desc: "People who have contributed to making Bible Games Project possible." },
       // Owner (2026-12-08): no money total and no monthly supporters for now (still too few);
       // the third figure is the number of released games in `games.items` below.
       { key: "gamesReleased", label: "Games released", desc: "Christian games we have published so far." },
@@ -53,8 +53,8 @@ export default {
               </ul>
               <p>Google, Apple and Valve never tell us who their players are, so we cannot recognise the same person on two platforms or in two of our games. We add the platforms together and say so here, rather than claim to count unique people. Monthly active users are not added, because they measure who is playing now, not how many people we have reached.</p>
 
-              <h3>Supporters</h3>
-              <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. We add the people who supported us on Patreon, as reported by Patreon. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted once as a supporter and once as a purchase.</p>
+              <h3>Contributors</h3>
+              <p>Every PayPal donor counts once, identified by their PayPal account, whether they gave once, give every month, or both. Donors whose gifts were all refunded are not counted. We add the people who supported us on Patreon, as reported by Patreon. To this we add every paid purchase of our games on Google Play, the App Store and Steam, minus refunds. Free downloads are not purchases. The stores do not tell us who their buyers are, so a buyer who also donates is counted twice.</p>
 
               <h3>Games released</h3>
               <p>The games of ours you can play today. Games in development are not counted until they are released.</p>

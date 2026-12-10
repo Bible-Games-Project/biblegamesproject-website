@@ -97,7 +97,7 @@ and is not a programmer: reply in Spanish, short and plain.
 - Community counters (owner, 2026-12-02): players, supporters (donors + buyers), monthly supporters
   and a monthly support box, to push recurring giving. Money total is computed but not shown.
   Monthly goal: `community.goal.amount`/`purpose` in `content/en/donate.ts` (null: owner has no monthly goal for now, 2026-12-08).
-  Counters shown (owner 2026-12-08): Players reached, Supporters, Games released (no money total, monthly
+  Counters shown (owner 2026-12-08): Players reached, Supporters (label "Contributors" since 2026-12-10, owner: not to mix it up with the Supporter level), Games released (no money total, monthly
   supporters hidden until they grow). First figures typed by hand 2026-12-08 (Steam 1,994 + 60 unique users,
   173 net units; Patreon 4 ever = 4 now). Owner wants Google Play and App Store automated (keys → GitHub secrets).
   Google Play set 2026-12-08: repo secrets GOOGLE_PLAY_BUCKET + GOOGLE_PLAY_SERVICE_ACCOUNT (read-only service account
