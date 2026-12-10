@@ -165,3 +165,6 @@ and is not a programmer: reply in Spanish, short and plain.
   kids 43/2,307, adults 22/1,579, youth 11/991, sunday 2/777, christian-games-church-games 0/870. US first, then UK, Spain, Brazil.
   Owner agreed (2026-12-10): change no titles/descriptions until ~2026-12-28 (Google re-reading the new site), then compare
   and propose new titles/descriptions for sunday, youth and adults (low CTR) and something for "jesus games", for the owner's yes.
+- Lighter preview (owner 2026-12-10: bgp-admin lagged with the site open): measured idle main-thread work is <1%; the cost was the
+  looping hero videos plus backdrop blur over them. Videos now play inside an iframe only while the pointer is over it or it has
+  focus (site.js `framed`); visitors on the real site see no change. Header and outline buttons have no backdrop-filter any more.

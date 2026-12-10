@@ -86,21 +86,40 @@
   }
 
   if (videos.length && !reduceMotion && !saveData) {
+    // Inside another page (the bgp-admin preview), the looping videos only play while the person is
+    // using the preview (pointer over it or focused), so they never slow down the page around it.
+    var framed = window.self !== window.top;
+    var active = !framed || document.hasFocus();
+    var seen = [];
+    var update = function () {
+      videos.forEach(function (v) {
+        var want = seen.indexOf(v) >= 0 && active;
+        if (want && !v.src) startVideo(v);
+        else if (want && v.paused) v.play().catch(function () {});
+        else if (!want && v.src && !v.paused) v.pause();
+      });
+    };
+    if (framed) {
+      var setActive = function (on) { return function () { active = on || document.hasFocus(); update(); }; };
+      window.addEventListener('focus', setActive(true));
+      window.addEventListener('blur', setActive(false));
+      document.documentElement.addEventListener('mouseenter', setActive(true));
+      document.documentElement.addEventListener('mouseleave', setActive(false));
+    }
     var begin = function () {
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            var v = entry.target;
-            if (entry.isIntersecting) {
-              if (!v.src) startVideo(v); else if (v.paused) v.play().catch(function () {});
-            } else if (v.src && !v.paused) {
-              v.pause();
-            }
+            var i = seen.indexOf(entry.target);
+            if (entry.isIntersecting && i < 0) seen.push(entry.target);
+            else if (!entry.isIntersecting && i >= 0) seen.splice(i, 1);
           });
+          update();
         }, { rootMargin: '200px 0px' });
         videos.forEach(function (v) { io.observe(v); });
       } else {
-        videos.forEach(startVideo);
+        seen = Array.prototype.slice.call(videos);
+        update();
       }
     };
     // After the page has loaded, so the videos never compete with the first paint.
