@@ -163,5 +163,5 @@ and is not a programmer: reply in Spanish, short and plain.
   Baseline of the old site (owner's export, 3 months to 2026-12-07): ~4 clicks/day in Sept → ~12 in Nov, average position ~10,
   CTR ~3%. Queries: bible games 286 clicks/7,123 impressions, jesus games 36/1,412, christian games 29/1,299. Pages: home 696/20,279,
   kids 43/2,307, adults 22/1,579, youth 11/991, sunday 2/777, christian-games-church-games 0/870. US first, then UK, Spain, Brazil.
-  Proposed to the owner (2026-12-10, waiting for an answer): change no titles/descriptions until ~2026-12-28 (Google re-reading the new site), then compare
+  Owner agreed (2026-12-10): change no titles/descriptions until ~2026-12-28 (Google re-reading the new site), then compare
   and propose new titles/descriptions for sunday, youth and adults (low CTR) and something for "jesus games", for the owner's yes.
