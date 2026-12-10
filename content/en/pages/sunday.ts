@@ -38,7 +38,7 @@ const page: Page = {
         { type: "p", html: "These games help children and students understand biblical stories through interactive gameplay, storytelling, and reflection.", strong: true, center: true },
         { type: "cards", columns: 2, items: [
           { img: "eden-to-heaven-cover", alt: "Eden to Heaven cover: Adam in the Garden of Eden and Jesus walking toward a cross", action: { text: "Coming soon", style: "outline" } },
-          { img: "didactic-jesus-cover-2", alt: "Didactic Jesus Game cover: a pixel-art village and a girl in a white coat", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
+          { img: "didactic-jesus-cover", alt: "Didactic Jesus Game cover: Jesus with an outstretched hand above a seaside village", href: "/didactic-jesus", action: { text: "Play now", href: "/didactic-jesus" } },
         ] },
       ],
     },

@@ -42,7 +42,7 @@ const page: Page = {
         { type: "cards", columns: 3, items: [
           { img: "true-christ-cover-2026", alt: "True Christ cover: Jesus on a hilltop looking out over valleys, mountains and a town", href: STEAM.trueChrist, action: { text: "Add to your Steam wishlist", href: STEAM.trueChrist } },
           { img: "exodus-survivors-cover", alt: "Exodus Survivors cover: Moses leading his people through the parted Red Sea", href: STEAM.exodusSurvivors, action: { text: "Add to your Steam wishlist", href: STEAM.exodusSurvivors } },
-          { img: "the-lost-sheep-cover-2", alt: "The Lost Sheep cover: a lamb on a path between red trees", href: "/the-lost-sheep", action: { text: "Play now", href: "/the-lost-sheep" } },
+          { img: "the-lost-sheep-cover", alt: "The Lost Sheep cover: Jesus embracing a lamb among red trees", href: "/the-lost-sheep", action: { text: "Play now", href: "/the-lost-sheep" } },
         ] },
       ],
     },

@@ -10,7 +10,7 @@ const page: Page = {
   title: "Didactic Jesus – Christian Game About Jesus' Teachings",
   description: "An interactive Christian Bible game that explores the life, teachings, and message of Jesus through story-driven gameplay. For Windows, Mac, Android and iOS.",
   breadcrumb: "Didactic Jesus",
-  ogImage: "didactic-jesus-cover-3",
+  ogImage: "didactic-jesus-cover",
   hero: {
     img: "didactic-jesus-hero",
     alt: "Pixel-art village from the Didactic Jesus game",

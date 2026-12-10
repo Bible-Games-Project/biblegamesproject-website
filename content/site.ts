@@ -46,13 +46,13 @@ export const GAMES: Record<string, { name: string; platforms: string[]; links: s
     name: "Didactic Jesus",
     platforms: ["Windows", "Mac", "Android", "iOS"],
     links: [STEAM.didacticJesus, STORE.didacticJesusAndroid, STORE.didacticJesusIos],
-    image: "didactic-jesus-cover-3",
+    image: "didactic-jesus-cover",
   },
   theLostSheep: {
     name: "The Lost Sheep",
     platforms: ["Windows", "Mac", "Android", "iOS"],
     links: [STEAM.theLostSheep, STORE.theLostSheepAndroid, STORE.theLostSheepIos],
-    image: "the-lost-sheep-cover-3",
+    image: "the-lost-sheep-cover",
   },
   bibleUnlocked: {
     name: "Bible Unlocked",
