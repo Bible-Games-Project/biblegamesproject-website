@@ -250,7 +250,7 @@ export default {
   wall: {
     eyebrow: "Thank you",
     h2: "Wall of Honour",
-    // Owner 2026-12-09: the wall is for Benefactor and up (€25+); the 4 earlier donors in content/wall.json stay as an exception.
+    // Owner 2026-12-09: the wall is for Benefactor and up (€25+); the earlier donors in content/wall.json stay as an exception.
     lead: "Our Benefactors, Pillars and Co-Creators: monthly supporters from €25 whose generosity helps us bring the Bible to life through video games.",
   },
 

@@ -209,6 +209,23 @@ a.btn:active { transform: translateY(0); }
 .js-reveal .page-hero__content .reveal:nth-child(2) { animation-delay: .12s; }
 .js-reveal .page-hero__content .reveal:nth-child(3) { animation-delay: .26s; }
 .js-reveal .page-hero__content .reveal:nth-child(4) { animation-delay: .4s; }
+/* Home hero text in the style of the /donate hero (owner 2026-12-10): big serif title, the second line in gold
+   italics like "Through Games.", the sentence below in plain text; on wide screens on the dark left side. */
+.page-hero--full .hero-line--1 { font-size: clamp(2.9rem, 7vw, 5.6rem); line-height: 1.02; }
+.page-hero--full .hero-line--2 { margin-top: .15rem; font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.05; font-style: italic; font-weight: 500; color: #ffd9a0; }
+.page-hero--full .hero-line--3 { max-width: 34rem; margin-top: 1.6rem; color: rgba(255,255,255,.88); }
+.page-hero--full .btn { margin-top: 2.4rem; }
+@media (min-width: 961px) {
+  .page-hero--full { text-align: left; }
+  .page-hero--full .page-hero__content { align-items: flex-start; }
+  .page-hero--full .page-hero__content > * { max-width: 40rem; }
+  .page-hero--full .page-hero__content > .hero-line--3 { max-width: 34rem; }
+  .page-hero--full .page-hero__shade {
+    background:
+      linear-gradient(90deg, var(--ink) 0%, rgba(28,17,11,.94) 28%, rgba(28,17,11,.7) 45%, rgba(28,17,11,.25) 65%, rgba(28,17,11,.08) 100%),
+      linear-gradient(180deg, rgba(28,17,11,.45) 0%, rgba(28,17,11,0) 30%, rgba(28,17,11,.2) 70%, rgba(28,17,11,.85) 100%);
+  }
+}
 
 /* Animated media (old GIFs): a still image, with the light video faded in when it can play. */
 .media { position: relative; overflow: hidden; }

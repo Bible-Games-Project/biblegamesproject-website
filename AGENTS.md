@@ -104,7 +104,7 @@ and is not a programmer: reply in Spanish, short and plain.
   web-stats@alien-outrider-497711-i7, invited in Play Console); do not use the org secret GOOGLE_PLAY_SERVICE_ACCOUNT_JSON
   (app publishing, more permissions). App Store set 2026-12-09: repo secrets ASC_ISSUER_ID, ASC_KEY_ID, ASC_VENDOR_NUMBER,
   ASC_PRIVATE_KEY (team key "web-stats", Sales role only); do not use the org APP_STORE_CONNECT_* secrets.
-  First automatic run not checked yet: read googlePlay/appStore status in stats.json.
+  First run (2026-12-09): Google Play 403 (service account lacks bucket access: owner must give it account-wide "View app information and download bulk reports" in Play Console), App Store 410 (an expired report; since 2026-12-10 410 counts as "not available"). Read googlePlay/appStore status in stats.json.
   Owner 2026-12-08: Co-Creator stays at 4 places; no "cover the fees" option; tax question parked for now.
 - The Lady of Lourdes is not part of this site any more (owner, 2026-12-02): that game's repo was
   only used to draft /donate. Everything about the website is managed here.
@@ -126,7 +126,7 @@ and is not a programmer: reply in Spanish, short and plain.
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
-- Wall of Honour (owner, 2026-12-03; Benefactor and up only, owner 2026-12-09: the 4 earlier donors with tier null stay as an exception, add no more): section on /donate right after support, built from
+- Wall of Honour (owner, 2026-12-03; Benefactor and up only, owner 2026-12-09: the earlier donors with tier null stay as an exception, add no more; 2026-12-10 Diamond Kalley out, Núria Güell in, Núria Serrano first): section on /donate right after support, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.

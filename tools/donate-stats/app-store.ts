@@ -25,8 +25,16 @@ export async function appStore(env: Record<string, string | undefined>, firstYea
       "filter[frequency]": frequency, "filter[reportDate]": reportDate, "filter[reportSubType]": "SUMMARY",
       "filter[reportType]": "SALES", "filter[vendorNumber]": env.ASC_VENDOR_NUMBER!, "filter[version]": "1_0",
     });
-    const res = await http(`https://api.appstoreconnect.apple.com/v1/salesReports?${q}`,
-      { headers: { Authorization: `Bearer ${auth()}`, Accept: "application/a-gzip" } }, "App Store sales report");
+    let res: Response;
+    try {
+      res = await http(`https://api.appstoreconnect.apple.com/v1/salesReports?${q}`,
+        { headers: { Authorization: `Bearer ${auth()}`, Accept: "application/a-gzip" } }, `App Store sales report ${frequency} ${reportDate}`);
+    } catch (e) {
+      // 410: older than Apple keeps it (daily 365 days, monthly/yearly 5 years). Treat it as not available, so a
+      // missing yearly report falls back to the monthly ones instead of failing the whole run (2026-12-09 run).
+      if (/HTTP 410/.test(String(e))) { console.log(`App Store: ${frequency} ${reportDate} no longer available (410)`); return null; }
+      throw e;
+    }
     if (res.status === 404) return null;
     let buf = new Uint8Array(await res.arrayBuffer());
     if (buf[0] === 0x1f && buf[1] === 0x8b) buf = new Uint8Array(gunzipSync(buf));
