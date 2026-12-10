@@ -42,6 +42,20 @@ export function supporterBody(t: DonateTexts): string {
 <p class="supporter__note" data-sup-discord-note role="status" hidden></p>
 </div>
 
+<form class="supporter__card" data-sup-survey hidden>
+<h2 class="supporter__h2">${s.surveyTitle}</h2>
+<p class="donate__fine">${s.surveyText}</p>
+<label class="supporter__label" for="sup-found">${s.surveyFoundLabel}</label>
+<select class="supporter__input" id="sup-found" name="found">
+<option value="">${s.surveyChoose}</option>
+${s.surveyFoundOptions.map((o) => `<option>${o}</option>`).join("\n")}
+</select>
+<label class="supporter__label" for="sup-why">${s.surveyWhyLabel}</label>
+<textarea class="supporter__input" id="sup-why" name="why" rows="4" maxlength="1000"></textarea>
+<button class="btn btn--primary" type="submit">${s.surveySend}</button>
+</form>
+<p class="supporter__note" data-sup-survey-note role="status" hidden></p>
+
 <p class="donate__fine">${s.manage}</p>
 </div>
 </div>

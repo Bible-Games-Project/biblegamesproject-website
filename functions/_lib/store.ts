@@ -19,6 +19,8 @@ export interface Sub {
   /** Highest level ever held (for the wall: Benefactor and up). */
   topTier: Tier | null;
   discordId: string | null;
+  /** Answered the optional questions on /supporter (the answers go to #team only, they are not kept here). */
+  surveyed: boolean;
   /** Time of the last PayPal event applied (older events arriving late are ignored). */
   lastEventAt: string | null;
   updatedAt: string;
@@ -27,7 +29,7 @@ export interface Sub {
 export const now = () => new Date().toISOString();
 
 export function blank(id: string): Sub {
-  return { id, tier: null, status: "UNKNOWN", since: null, until: null, lastPaidAt: null, name: null, nameStatus: "none", wall: false, topTier: null, discordId: null, lastEventAt: null, updatedAt: now() };
+  return { id, tier: null, status: "UNKNOWN", since: null, until: null, lastPaidAt: null, name: null, nameStatus: "none", wall: false, topTier: null, discordId: null, surveyed: false, lastEventAt: null, updatedAt: now() };
 }
 
 export async function getSub(env: Env, id: string): Promise<Sub | null> {
@@ -118,5 +120,6 @@ export function describe(s: Sub) {
     wall: s.wall,
     canWall: !!s.topTier && WALL_TIERS.includes(s.topTier),
     discord: !!s.discordId,
+    surveyed: s.surveyed,
   };
 }

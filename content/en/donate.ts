@@ -338,6 +338,15 @@ export default {
     discordDone: "Your Discord account is connected and your role is on.",
     discordCancelled: "Discord was not connected. You can try again whenever you like.",
     discordError: "We could not connect your Discord account. Please try again.",
-    manage: "To change or cancel your monthly support, go to your PayPal account.",
+    /** Optional questions after subscribing (owner, 2026-12-10). Answers go to the team, without name or ID. */
+    surveyTitle: "Two optional questions",
+    surveyText: "They help us understand who walks with us. You can skip them.",
+    surveyFoundLabel: "How did you find us?",
+    surveyFoundOptions: ["Steam", "Google Play", "App Store", "YouTube", "TikTok", "Instagram", "Discord", "A search engine (Google…)", "A friend or family member", "My church", "Other"],
+    surveyChoose: "Choose…",
+    surveyWhyLabel: "Why do you support us?",
+    surveySend: "Send",
+    surveyThanks: "Thank you for telling us!",
+    manage:"To change or cancel your monthly support, go to your PayPal account.",
   },
 };

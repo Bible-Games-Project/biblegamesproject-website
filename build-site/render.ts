@@ -340,7 +340,7 @@ ${socialList(Object.keys(SOCIAL), o.ctx)}
 </div>
 </div>
 <nav class="site-footer__nav" aria-label="${attr(ui.footerNav)}"><ul>${footerItems}</ul></nav>
-<div class="site-footer__meta"><span>© <span id="year">${new Date().getFullYear()}</span> ${ui.copyright}</span>${o.footerNote ? `<span>${o.footerNote}</span>` : ""}</div>
+<div class="site-footer__meta"><span>© <span id="year">${new Date().getFullYear()}</span> ${ui.copyright}</span><a href="${ui.privacy.href}">${ui.privacy.text}</a>${o.footerNote ? `<span>${o.footerNote}</span>` : ""}</div>
 </div>
 </footer>
 ${o.afterFooter ?? ""}</body>

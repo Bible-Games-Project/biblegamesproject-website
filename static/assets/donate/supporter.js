@@ -18,6 +18,8 @@
   var nameNote = $('[data-sup-name-note]');
   var discordBtn = $('[data-sup-discord]');
   var discordNote = $('[data-sup-discord-note]');
+  var surveyForm = $('[data-sup-survey]');
+  var surveyNote = $('[data-sup-survey-note]');
   var sub = null;
   var waitTimer = null;
 
@@ -65,7 +67,28 @@
     discordBtn.href = '/api/discord/login?sub=' + encodeURIComponent(sub);
     discordBtn.hidden = !d.current;
     if (d.discord && !discordNote.textContent) show(discordNote, T.discordDone);
+
+    surveyForm.hidden = !!d.surveyed;
   }
+
+  // Optional questions, answered once per subscription.
+  surveyForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var found = surveyForm.elements.found.value;
+    var why = surveyForm.elements.why.value.trim();
+    if (!found && !why) return;
+    var btn = surveyForm.querySelector('button');
+    btn.disabled = true;
+    fetch('/api/survey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sub: sub, found: found, why: why }),
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { surveyForm.hidden = true; show(surveyNote, T.surveyThanks); })
+      .catch(function () { show(surveyNote, T.error); })
+      .then(function () { btn.disabled = false; });
+  });
 
   findForm.addEventListener('submit', function (e) {
     e.preventDefault();

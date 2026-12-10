@@ -142,6 +142,10 @@ and is not a programmer: reply in Spanish, short and plain.
   LIVE since 2026-12-09 ~10:35 UTC: owner changed the `www` CNAME to bgp-biblegamesproject-website.pages.dev; custom domain
   www.biblegamesproject.com active in the Pages project (production = main, so every push to main goes live on the domain).
   Forwarding and every other record kept. The pages.dev address still works (noindex), so nothing broke. Done 2026-12-09: Search Console + sitemap, tick URL in donate-stats.yml → www, Discord interactions URL → www (PATCH /applications/@me with the bot token), #donors-only message has the www /donate link. The bot token can NOT set OAuth2 redirects (PATCH ignores redirect_uris): the owner adds https://www.biblegamesproject.com/api/discord/callback in the Discord portal (redirectUri follows the page's own address, so /supporter on www needs it). PayPal webhook URL → www/api/paypal/webhook: owner edits it in developer.paypal.com (keep the same webhook so PAYPAL_WEBHOOK_ID stays valid).
+- Privacy policy `/privacy` (owner 2026-12-10 "hazlo tú"): `content/en/privacy.ts`, linked in the footer, not in the sitemap. It describes
+  what the site really does: keep it true when anything new is collected. It says Cloudflare Web Analytics counts visits: the console
+  token can NOT create the RUM site (403), the owner enables it in the dashboard (Pages project → Metrics → Web Analytics).
+  /supporter has two optional questions (`api/survey`, owner 2026-12-10), answers go to #team without name or ID.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
   Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two

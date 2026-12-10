@@ -25,6 +25,7 @@ export default {
   newTab: "(opens in a new tab)",
   playVideo: "Play video",
   copyright: "Bible Games Project",
+  privacy: { text: "Privacy policy", href: "/privacy" },
   notFoundTitle: "Page not found",
   notFoundText: "The page you are looking for does not exist or has moved.",
   notFoundHome: "Go to the home page",

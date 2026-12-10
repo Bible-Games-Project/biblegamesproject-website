@@ -12,6 +12,7 @@ import {
 } from "./render";
 import { donateBody, donateDialog } from "./donate";
 import { supporterBody } from "./supporter";
+import privacy from "../content/en/privacy";
 
 const ROOT = path.join(import.meta.dir, "..");
 const DIST = path.join(ROOT, "dist");
@@ -132,6 +133,19 @@ for (const lang of LANGUAGES) {
       bodyClass: "page-supporter",
       head: `<link rel="stylesheet" href="/assets/donate/donate.css?v=${v["donate.css"]}">\n`,
       scripts: `<script src="/assets/donate/supporter.js?v=${v["supporter.js"]}" defer></script>\n`,
+    }));
+  }
+
+  /* ---------- /privacy (English only for now; owner asked for it 2026-12-10; not in the sitemap) ---------- */
+  if (lang.code === "en") {
+    const ctx: Ctx = { ui, v, used: new Set() };
+    const p = privacy;
+    const para = (b: string | string[]) => typeof b === "string" ? `<p>${b}</p>` : `<ul>${b.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+    write(fileFor(lang.prefix, p.slug), layout({
+      ctx, lang: lang.hreflang, dir: lang.dir, ogLocale: ui.ogLocale,
+      title: p.title, description: p.description,
+      canonical: urlOf(p.slug), path: lang.prefix + "/" + p.slug, jsonLd: [org],
+      body: `<section class="section section--paper privacy"><div class="container container--narrow flow"><h1>${p.h1}</h1><p class="privacy__updated">${p.updated}</p><p class="lead">${p.lead}</p>${p.sections.map((s) => `<h2>${s.h2}</h2>${s.body.map(para).join("")}`).join("")}</div></section>`,
     }));
   }
 

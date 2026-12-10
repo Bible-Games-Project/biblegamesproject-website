@@ -360,6 +360,16 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 .site-footer a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
 .site-footer__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .82rem; color: rgba(246,238,230,.5); }
 
+.site-footer__meta a { color: inherit; }
+.site-footer__meta a:hover { color: var(--amber); }
+
+/* ---------- Privacy policy ---------- */
+
+.privacy h2 { margin-top: 2.4rem; font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.privacy__updated { font-size: .9rem; color: rgba(28,17,11,.6); }
+.privacy ul { padding-left: 1.3rem; }
+.privacy li + li { margin-top: .6rem; }
+
 /* ---------- Not found ---------- */
 
 .not-found { text-align: center; }
