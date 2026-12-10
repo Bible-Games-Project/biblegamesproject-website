@@ -166,5 +166,6 @@ and is not a programmer: reply in Spanish, short and plain.
   Owner agreed (2026-12-10): change no titles/descriptions until ~2026-12-28 (Google re-reading the new site), then compare
   and propose new titles/descriptions for sunday, youth and adults (low CTR) and something for "jesus games", for the owner's yes.
 - Lighter preview (owner 2026-12-10: bgp-admin lagged with the site open): measured idle main-thread work is <1%; the cost was the
-  looping hero videos plus backdrop blur over them. Videos now play inside an iframe only while the pointer is over it or it has
-  focus (site.js `framed`); visitors on the real site see no change. Header and outline buttons have no backdrop-filter any more.
+  looping hero videos plus backdrop blur over them. Inside an iframe, videos, the showcase slideshow and all CSS animations
+  (`.is-idle`) run only while the pointer is over it or it has focus (site.js `inUse`); visitors on the real site see no change.
+  Owner still saw lag after that (2026-12-10): it may be bgp-admin itself (very long chat), not the site. Header and outline buttons have no backdrop-filter any more.

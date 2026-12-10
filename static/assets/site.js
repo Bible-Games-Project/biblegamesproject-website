@@ -46,6 +46,20 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Inside another page (the bgp-admin preview) nothing moves unless the person is using the preview:
+  // pointer over it or focused. On the real site this is always true.
+  var framed = window.self !== window.top;
+  var pointerIn = false;
+  function inUse() { return !framed || pointerIn || document.hasFocus(); }
+  if (framed) {
+    document.documentElement.classList.add('is-framed');
+    document.documentElement.addEventListener('mouseenter', function () { pointerIn = true; document.documentElement.classList.remove('is-idle'); });
+    document.documentElement.addEventListener('mouseleave', function () { pointerIn = false; if (!document.hasFocus()) document.documentElement.classList.add('is-idle'); });
+    window.addEventListener('blur', function () { if (!pointerIn) document.documentElement.classList.add('is-idle'); });
+    window.addEventListener('focus', function () { document.documentElement.classList.remove('is-idle'); });
+    if (!inUse()) document.documentElement.classList.add('is-idle');
+  }
+
   /* ---------- Showcase: fades between the games of a page (stops while hovered or focused) ---------- */
 
   document.querySelectorAll('[data-showcase]').forEach(function (box) {
@@ -65,7 +79,7 @@
     }
     function restart() {
       clearInterval(timer);
-      if (!reduceMotion && slides.length > 1) timer = setInterval(function () { if (!held && !document.hidden) show(current + 1); }, 5000);
+      if (!reduceMotion && slides.length > 1) timer = setInterval(function () { if (!held && !document.hidden && inUse()) show(current + 1); }, 5000);
     }
     dots.forEach(function (dot, n) { dot.addEventListener('click', function () { show(n); restart(); }); });
     box.addEventListener('mouseenter', function () { held = true; });
@@ -86,12 +100,10 @@
   }
 
   if (videos.length && !reduceMotion && !saveData) {
-    // Inside another page (the bgp-admin preview), the looping videos only play while the person is
-    // using the preview (pointer over it or focused), so they never slow down the page around it.
-    var framed = window.self !== window.top;
-    var active = !framed || document.hasFocus();
+    // In the bgp-admin preview the looping videos only play while the preview is in use (see inUse).
     var seen = [];
     var update = function () {
+      var active = inUse();
       videos.forEach(function (v) {
         var want = seen.indexOf(v) >= 0 && active;
         if (want && !v.src) startVideo(v);
@@ -100,11 +112,8 @@
       });
     };
     if (framed) {
-      var setActive = function (on) { return function () { active = on || document.hasFocus(); update(); }; };
-      window.addEventListener('focus', setActive(true));
-      window.addEventListener('blur', setActive(false));
-      document.documentElement.addEventListener('mouseenter', setActive(true));
-      document.documentElement.addEventListener('mouseleave', setActive(false));
+      ['focus', 'blur'].forEach(function (e) { window.addEventListener(e, function () { setTimeout(update, 0); }); });
+      ['mouseenter', 'mouseleave'].forEach(function (e) { document.documentElement.addEventListener(e, function () { setTimeout(update, 0); }); });
     }
     var begin = function () {
       if ('IntersectionObserver' in window) {

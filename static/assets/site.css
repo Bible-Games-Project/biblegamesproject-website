@@ -420,6 +420,8 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 .card.reveal:nth-child(3n), .gallery .reveal:nth-child(4n+3) { animation-delay: .16s; }
 .gallery .reveal:nth-child(4n) { animation-delay: .24s; }
 
+/* bgp-admin preview not in use (site.js inUse): freeze every animation. */
+.is-idle *, .is-idle *::before, .is-idle *::after { animation-play-state: paused !important; }
 @keyframes slow-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 
 /* ---------- Responsive ---------- */
