@@ -24,6 +24,9 @@ const CONTENT: Record<string, typeof en> = { en };
 const REDIRECTS: [string, string][] = [
   ["/game-2-the-lost-sheep", "/the-lost-sheep"],
   ["/game-3-true-christ", "/true-christ"],
+  // Old Google Sites addresses Search Console still lists as 404 (owner's report, 2026-12-14).
+  ["/game-1-didactic-jesus", "/didactic-jesus"],
+  ["/home", "/"],
   ["/church-christian-game-development", "/donate"],
   // The rewards page was /supporter until 2026-12-10 (owner renamed it so it does not mix with the Supporter level).
   ["/supporter", "/rewards"],

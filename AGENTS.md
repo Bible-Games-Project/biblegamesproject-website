@@ -32,8 +32,9 @@ and is not a programmer: reply in Spanish, short and plain.
   ink #1c110b, paper #fbf7f2, sand #f5ece2. The variables are still named `--crimson*`.
   (full list at the top of `static/assets/site.css`). Fonts: Cormorant Garamond + Inter, self-hosted.
 - Canonical of `/christian-games-church-games` is `/` (same content).
-- 301s: `/game-2-the-lost-sheep` → `/the-lost-sheep`, `/game-3-true-christ` → `/true-christ`,
+- 301s: `/game-2-the-lost-sheep` → `/the-lost-sheep`, `/game-3-true-christ` → `/true-christ`, `/game-1-didactic-jesus` → `/didactic-jesus`, `/home` → `/` (2026-12-14),
   `/church-christian-game-development` → `/donate` (the game-development page was retired).
+  Old `/join` and `/who-we-are` were already 404 on the old site: left as 404 (Search Console report 2026-12-14).
 - "Request a custom Bible game" banners removed; the "SUPPORT THE MISSION" buttons (were "Donate to support the mission"
   until the owner's 2026-12-14 wording) go to `/donate`. The /donate hero has no "Explore Our Games" button any more (owner 2026-12-14).
 
