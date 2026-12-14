@@ -17,7 +17,7 @@ const page: Page = {
       { tag: "h2", html: "| Christian Games for Children |" },
       { tag: "h3", html: "Interactive Christian Bible games designed for kids, families, and Sunday School learning.", em: true },
     ],
-    action: { text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" },
+    action: { text: "SUPPORT THE MISSION", href: "/donate", style: "primary" },
   },
   sections: [
     {

@@ -19,7 +19,6 @@ export default {
     h1: "Bringing Faith to Life <em>Through Games.</em>",
     lead: "We create meaningful Christian games that inspire, educate and bring people closer to the Bible and the Christian faith.",
     support: "Support Our Mission",
-    explore: "Explore Our Games",
     readMore: "Read more",
   },
 

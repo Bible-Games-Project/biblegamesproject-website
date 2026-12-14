@@ -59,16 +59,31 @@ function tierBlock(t: DonateTexts): string {
   const botMismatch = TIERS.length !== paid.length || TIERS.some((b, i) => b.name !== paid[i].shortName || b.amount !== paid[i].amount || b.planId !== paid[i].planId || b.places !== tt.items[i].places);
   if (botMismatch) throw new Error("donate: TIERS in functions/_lib/config.ts differ from monthlyTiers in config.js or the places in content/en/donate.ts");
   const euro = (n: number) => `€${n}`;
+  // One small emblem per level (decoration only): heart, star, key (secret codes), gem, pillar, crown.
+  const ICONS = [
+    '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>',
+    '<path d="M4 4h16M5 7h14M7 7v11M12 7v11M17 7v11M5 18h14M4 21h16"/>',
+    '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
+  ];
   const cards = tt.items.map((it, i) => {
     const perks = i === 0 ? [...tt.all, ...it.perks] : it.perks;
     const pop = "popular" in it && it.popular;
-    return `<li class="tier-card${pop ? " is-popular" : ""}${it.places ? " tier-card--limited" : ""}">
-<p class="tier-card__name">${it.name}${pop ? ` <span class="tier-card__badge">${tt.popular}</span>` : ""}</p>
+    return `<li class="tier-card tier-card--${i + 1}${pop ? " is-popular" : ""}${it.places ? " tier-card--limited" : ""}">
+${pop ? `<span class="tier-card__badge">${tt.popular}</span>` : ""}
+<div class="tier-card__head">
+<svg class="tier-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[i] ?? ICONS[0]}</svg>
+<p class="tier-card__name">${it.name}</p>
 <p class="tier-card__price"><strong>${euro(it.amount)}</strong><span>${tt.perMonth}</span></p>
 ${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
+</div>
+<div class="tier-card__body">
 ${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
 <ul class="tier-card__perks">${perks.map((p) => `<li>${p}</li>`).join("")}</ul>
-<button type="button" class="btn ${pop ? "btn--primary btn--give" : "btn--outline"} tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
+<button type="button" class="btn btn--primary btn--give tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
+</div>
 </li>`;
   }).join("\n");
   return `<div class="membership reveal">
@@ -126,7 +141,6 @@ export function donateBody(t: DonateTexts, ctx: Ctx): string {
 <p class="hero__lead reveal">${h.lead}</p>
 <div class="hero__actions reveal">
 <a class="btn btn--primary btn--give" href="#support" data-donate data-mode="monthly">${h.support}${ARROW}</a>
-<a class="btn btn--outline" href="/#games">${h.explore}</a>
 </div>
 </div>
 </div>

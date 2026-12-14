@@ -15,7 +15,7 @@ const page: Page = {
       { tag: "h2", html: "| Christian Games for Teens &amp; Youth Ministry |" },
       { tag: "h3", html: "Interactive Bible-based video games designed for youth groups, church youth ministry, and teen Bible learning.", em: true },
     ],
-    action: { text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" },
+    action: { text: "SUPPORT THE MISSION", href: "/donate", style: "primary" },
   },
   sections: [
     {

@@ -1128,45 +1128,90 @@ a.game__link--page:hover svg { transform: translateX(3px); }
 .membership__head h3 { font-size: clamp(1.8rem, 3vw, 2.2rem); color: var(--ink); margin-bottom: .6rem; }
 .membership__head .plan__text { margin-bottom: 0; }
 
-.tier-card__perks li { position: relative; padding-left: 1.5rem; }
-.tier-card__perks li::before {
-  content: ""; position: absolute; left: .1rem; top: .45em; width: .75rem; height: .4rem;
-  border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg);
-}
-
-.tier-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+/* Level cards (owner 2026-12-14: "too simple, they don't attract"): a coloured head per level that
+   deepens from amber (Friend) to night brown (Co-Creator), an emblem, gold edges on the limited levels. */
+.tier-cards { list-style: none; margin: 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1.25rem; align-items: stretch; }
 .tier-card {
-  display: flex; flex-direction: column;
-  padding: 1.8rem 1.6rem 1.6rem;
-  background: var(--white); border: 1px solid #eadccd; border-radius: 20px;
+  --head: linear-gradient(140deg, #f7b544 0%, #ea8a1c 100%); --head-ink: var(--ink); --edge: #f0d9c2; --tick: #ea8a1c;
+  position: relative; display: flex; flex-direction: column;
+  background: var(--white); border: 1px solid var(--edge); border-radius: 22px;
+  box-shadow: 0 18px 40px -28px rgba(92,36,14,.55);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.tier-card__name { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--red-600); }
-.tier-card__badge { font-size: .62rem; letter-spacing: .1em; padding: .25rem .55rem; border-radius: 999px; background: var(--gold); color: var(--ink); }
-.tier-card__price { margin: .5rem 0 .2rem; color: var(--ink); }
-.tier-card__price strong { font-family: var(--serif); font-weight: 600; font-size: 2.6rem; line-height: 1; }
-.tier-card__price span { font-size: .9rem; color: var(--text-muted); margin-left: .2rem; }
-.tier-card__places { align-self: flex-start; margin-top: .4rem; font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; background: #fcefe4; color: var(--crimson-dark); }
-.tier-card__perks { list-style: none; margin: .7rem 0 1.6rem; padding: 0; display: grid; gap: .55rem; font-size: .95rem; line-height: 1.5; color: var(--text); }
-.tier-card__perks li::before { border-color: var(--crimson); }
-.tier-card__includes { margin-top: 1.1rem; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
-.tier-card:first-child .tier-card__perks { margin-top: 1.1rem; }
-.is-popular .tier-card__includes { color: rgba(255,255,255,.75); }
+.tier-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgba(92,36,14,.7); }
+.tier-card--2 { --head: linear-gradient(140deg, #ef8a26 0%, #d4561a 100%); --head-ink: var(--white); --tick: #d4561a; }
+.tier-card--3 { --head: linear-gradient(140deg, #c2410c 0%, #8f2f0f 100%); --head-ink: var(--white); --tick: var(--crimson); }
+.tier-card--4 { --head: linear-gradient(140deg, #9a3412 0%, #5e1f0d 100%); --head-ink: var(--white); --tick: #9a3412; }
+.tier-card--5 { --head: linear-gradient(140deg, #6b2410 0%, #2f1008 100%); --head-ink: var(--white); --tick: #6b2410; }
+.tier-card--6 { --head: radial-gradient(circle at 85% 0%, #6b2410 0%, transparent 60%), linear-gradient(140deg, #3d1509 0%, #1c110b 100%); --head-ink: var(--white); --tick: #3d1509; }
+
+.tier-card__head {
+  position: relative; overflow: hidden;
+  padding: 1.5rem 1.5rem 1.35rem; border-radius: 21px 21px 0 0;
+  background: var(--head); color: var(--head-ink);
+}
+/* a soft light sweep across every head */
+.tier-card__head::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 45%);
+}
+.tier-card__icon {
+  position: absolute; right: 1.1rem; top: 1.1rem; width: 3.1rem; height: 3.1rem; padding: .7rem;
+  border-radius: 50%; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.tier-card--1 .tier-card__icon { background: rgba(255,255,255,.35); border-color: rgba(28,17,11,.15); }
+.tier-card__name { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: inherit; opacity: .92; }
+.tier-card__price { margin: .45rem 0 0; color: inherit; }
+.tier-card__price strong { font-family: var(--serif); font-weight: 600; font-size: 3rem; line-height: 1; }
+.tier-card__price span { font-size: .9rem; margin-left: .25rem; opacity: .8; }
+.tier-card__places {
+  display: inline-flex; align-items: center; gap: .4rem; margin: .7rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+  padding: .25rem .7rem; border-radius: 999px; background: rgba(245,165,36,.18); color: var(--gold); border: 1px solid rgba(245,165,36,.5);
+}
+.tier-card__places::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(245,165,36,.25); }
+
+.tier-card__body { display: flex; flex-direction: column; flex: 1; padding: 1.3rem 1.5rem 1.5rem; }
+.tier-card__includes { margin: 0 0 .2rem; font-size: .85rem; font-weight: 600; color: var(--text-muted); }
+.tier-card__perks { list-style: none; margin: .7rem 0 1.6rem; padding: 0; display: grid; gap: .65rem; font-size: .95rem; line-height: 1.5; color: var(--text); }
+.tier-card__perks li { position: relative; padding-left: 2rem; }
+.tier-card__perks li::before {
+  content: ""; position: absolute; left: 0; top: .1em; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--tick);
+}
+.tier-card__perks li::after {
+  content: ""; position: absolute; left: .4rem; top: .5em; width: .55rem; height: .3rem;
+  border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg);
+}
+.tier-card--1 .tier-card__perks li::after { border-color: var(--ink); }
 .tier-card__join { margin-top: auto; align-self: stretch; justify-content: center; }
-/* Join buttons in the support colour (amber), like every Donate button (owner 2026-12-09). */
-.tier-card .btn--outline { color: var(--ink); border-color: var(--amber); background: rgba(245,165,36,.1); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.tier-card .btn--outline:hover { background: var(--amber); }
 
+/* Most popular: raised, an amber ring and a ribbon on top */
 .tier-card.is-popular {
-  color: var(--white); border-color: transparent;
-  background: linear-gradient(165deg, var(--red-600) 0%, var(--red-800) 70%, var(--red-900) 100%);
-  box-shadow: 0 30px 60px -30px rgba(92,36,14, .75);
+  border: 2px solid var(--amber); transform: translateY(-.6rem);
+  box-shadow: 0 0 0 6px rgba(245,165,36,.18), 0 34px 60px -30px rgba(92,36,14,.85);
 }
-.is-popular .tier-card__name { color: var(--gold); }
-.is-popular .tier-card__price, .is-popular .tier-card__perks { color: var(--white); }
-.is-popular .tier-card__price span { color: rgba(255,255,255,.75); }
-.is-popular .tier-card__perks li::before { border-color: var(--gold); }
+.tier-card.is-popular:hover { transform: translateY(-1rem); }
+.tier-card__badge {
+  position: absolute; z-index: 2; top: 0; left: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+  font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: .4rem .9rem; border-radius: 999px; background: var(--amber); color: var(--ink);
+  box-shadow: 0 8px 18px -8px rgba(92,36,14,.7);
+}
 
-.tier-card--limited { border-color: rgba(245,165,36,.55); }
+/* Limited places: a thin gold edge, like a premium card */
+.tier-card--limited {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--white), var(--white)) padding-box,
+              linear-gradient(160deg, #f8d27a 0%, #f5a524 40%, #9a3412 100%) border-box;
+}
+.tier-card--limited .tier-card__head { border-radius: 20px 20px 0 0; }
+.tier-card--limited .tier-card__name { color: #fbd78a; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-card, .tier-card:hover, .tier-card.is-popular, .tier-card.is-popular:hover { transition: none; }
+  .tier-card:hover { transform: none; }
+}
 
 .membership__fine { max-width: 760px; margin: 1.6rem auto 0; text-align: center; font-size: .88rem; color: var(--text-muted); }
 
@@ -1262,6 +1307,8 @@ a.game__link--page:hover svg { transform: translateX(3px); }
   .reason__num { display: none; }
   .reason h3 { font-size: 1.25rem; margin-bottom: .25rem; }
   .reason p { font-size: .9rem; line-height: 1.5; }
-  .tier-card { padding: 1.5rem 1.3rem 1.4rem; }
-  .is-popular.tier-card { box-shadow: 0 16px 30px -22px rgba(92,36,14,.75); }
+  .tier-card__head { padding: 1.3rem 1.25rem 1.15rem; }
+  .tier-card__body { padding: 1.15rem 1.25rem 1.3rem; }
+  .tier-card.is-popular, .tier-card.is-popular:hover { transform: none; }
+  .tier-cards[data-swipe][data-swipe] { padding-top: 1.2rem; } /* room for the "Most popular" ribbon */
 }

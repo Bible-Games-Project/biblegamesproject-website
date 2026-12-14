@@ -55,7 +55,7 @@ const home: Page = {
             { img: "true-christ-cover-2026", alt: "True Christ cover: Jesus on a hilltop looking out over valleys, mountains and a town", href: STEAM.trueChrist, action: { text: "ADD TO YOUR WISHLIST", href: STEAM.trueChrist } },
           ],
         },
-        { type: "actions", items: [{ text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" }] },
+        { type: "actions", items: [{ text: "SUPPORT THE MISSION", href: "/donate", style: "primary" }] },
       ],
     },
     // Real player reviews (owner said yes on 2026-12-09). A <p> title like "Featured Christian Games", so no heading is added.

@@ -18,7 +18,7 @@ const page: Page = {
       { tag: "h2", html: "| Christian Video Games for Faith &amp; Reflection |" },
       { tag: "h3", html: "Interactive Bible-based video games designed for adults seeking meaningful stories, biblical themes, and engaging gameplay.", em: true },
     ],
-    action: { text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" },
+    action: { text: "SUPPORT THE MISSION", href: "/donate", style: "primary" },
   },
   sections: [
     {

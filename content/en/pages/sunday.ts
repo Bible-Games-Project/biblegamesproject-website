@@ -15,7 +15,7 @@ const page: Page = {
       { tag: "h2", html: "| Bible Games for Church Classes &amp; Kids Ministry |" },
       { tag: "h3", html: "Interactive Bible-based video games designed for Sunday School lessons, church education, and Christian learning environments." },
     ],
-    action: { text: "DONATE TO SUPPORT THE MISSION", href: "/donate", style: "primary" },
+    action: { text: "SUPPORT THE MISSION", href: "/donate", style: "primary" },
   },
   sections: [
     {

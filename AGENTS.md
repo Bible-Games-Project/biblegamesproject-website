@@ -34,7 +34,8 @@ and is not a programmer: reply in Spanish, short and plain.
 - Canonical of `/christian-games-church-games` is `/` (same content).
 - 301s: `/game-2-the-lost-sheep` → `/the-lost-sheep`, `/game-3-true-christ` → `/true-christ`,
   `/church-christian-game-development` → `/donate` (the game-development page was retired).
-- "Request a custom Bible game" banners removed; "Donate to support the mission" buttons go to `/donate`.
+- "Request a custom Bible game" banners removed; the "SUPPORT THE MISSION" buttons (were "Donate to support the mission"
+  until the owner's 2026-12-14 wording) go to `/donate`. The /donate hero has no "Explore Our Games" button any more (owner 2026-12-14).
 
 ## Phases
 
@@ -117,6 +118,8 @@ and is not a programmer: reply in Spanish, short and plain.
   Tester role on Discord stays for everyone). Friend €3, Supporter €5, Patron €10, Benefactor €25 (72
   places), Pillar €50 (12), Co-Creator €100 (4). Rewards bot: see its note above; Steam key pool not built yet. Owner rejected: loyalty rewards, yearly plan, physical rewards, art/prayer perks,
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
+  Card look (owner 2026-12-14, "too simple"): coloured head per level, amber → night brown, a decorative emblem
+  (heart, star, key, gem, pillar, crown), gold edge on limited levels, every Join button amber. Texts unchanged.
   Cards say "All the benefits of the previous levels, plus:" (no tier name: owner, it looked like only the one below) and list only their own perks (owner, 2026-12-04;
   listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
   perk was dropped (too small to read, owner 2026-12-04). Names go into all the games in development while the
@@ -126,7 +129,7 @@ and is not a programmer: reply in Spanish, short and plain.
   in development (not on the next game: it would clash with Co-Creator). Planned: games read supporter names
   from a file the bot publishes on the site (Steam docs: the default branch can not
   be set live automatically, so a daily rebuild+upload would still need a manual click).
-- Wall of Honour (owner, 2026-12-03; Benefactor and up only, owner 2026-12-09: the earlier donors with tier null stay as an exception, add no more; 2026-12-10 Diamond Kalley out, Núria Güell in, Núria Serrano first): section on /donate right after support, built from
+- Wall of Honour (owner, 2026-12-03; Benefactor and up only, owner 2026-12-09: the earlier donors with tier null stay as an exception, add no more; 2026-12-10 Diamond Kalley out, Núria Güell in, Núria Serrano first; 2026-12-14 Josep Serrano out, Maria Serrano in): section on /donate right after support, built from
   `content/wall.json` (names only with the person's permission, written exactly as the owner gives
   them). Everyone in one list, never split into "early" or past donors; `tier` null for past donors,
   `benefactor`/`pillar`/`co-creator` sort first and larger. Hidden when the list is empty.
@@ -148,6 +151,8 @@ and is not a programmer: reply in Spanish, short and plain.
   RUM site created 09:18 UTC, Pages adds the cloudflareinsights beacon on each deploy after that).
   /rewards has two optional questions (`api/survey`, owner 2026-12-10), answers go to #team without name or ID.
 - Player reviews on the site (owner yes 2026-12-09): `content/en/reviews.ts`, shown on home and /donate.
+- Counters (home + /donate) write the real figure first and only then count up, with a timer that puts the
+  figure back: they used to start at 0 and stayed at 0 when the browser skipped the animation (owner saw "0 0 0", 2026-12-14).
 - Home page shows the /donate counters under the intro (owner yes 2026-12-09): block `stats`, filled by site.js from stats.json.
   Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two
   paragraphs on its dark left side, the figures below in the same dark block; no heading added). Same photo as /donate for now; when the owner sends a second photo, use one on each page.

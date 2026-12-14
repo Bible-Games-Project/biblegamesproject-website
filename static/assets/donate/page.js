@@ -165,12 +165,15 @@
 
   function countUp(node, target, format) {
     if (reduceMotion || typeof window.IntersectionObserver !== 'function') { node.textContent = format(target); return; }
-    node.textContent = format(0);
+    // The real figure is written first: if the browser never runs the animation (hidden tab,
+    // preview frame, screenshot tools), it stays there instead of a 0.
+    node.textContent = format(target);
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
       var start = null;
       var duration = 1800;
+      setTimeout(function () { node.textContent = format(target); }, duration + 400);
       function step(ts) {
         if (start === null) start = ts;
         var p = Math.min((ts - start) / duration, 1);
@@ -179,7 +182,7 @@
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
-    }, { threshold: 0.5 });
+    }, { threshold: 0.01 });
     io.observe(node);
   }
 

@@ -160,7 +160,9 @@
     var FIELDS = { playersReached: ['players'], supporters: ['supporters', 'purchases'] };
     var fmt = function (n) { return new Intl.NumberFormat('en-IE').format(n); };
     var countTo = function (node, target) {
-      if (reduceMotion) { node.textContent = fmt(target); return; }
+      node.textContent = fmt(target); // the real figure first, so it never stays at 0
+      if (reduceMotion) return;
+      setTimeout(function () { node.textContent = fmt(target); }, 2000);
       var start = null;
       var step = function (ts) {
         if (start === null) start = ts;
@@ -188,6 +190,9 @@
           var v = li.hasAttribute('data-count') ? Number(li.getAttribute('data-count')) : values[key];
           if (typeof v !== 'number') { li.hidden = true; return; }
           li.valueToShow = v;
+        });
+        homeStats.querySelectorAll('[data-home-stat]').forEach(function (li) {
+          if (typeof li.valueToShow === 'number') li.querySelector('.home-stats__value').textContent = fmt(li.valueToShow);
         });
         homeStats.removeAttribute('data-pending');
         var run = function () {
