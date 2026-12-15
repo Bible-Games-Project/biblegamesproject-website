@@ -4,6 +4,8 @@ import { EMAIL, GAMES, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
 import imagesJson from "../content/images.json";
 import REVIEWS from "../content/en/reviews";
 import DONATE from "../content/en/donate";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { siDiscord, siInstagram, siTiktok, siYoutube } from "simple-icons";
 
 export interface ImageInfo { w: number; h: number; widths: number[]; og?: string; video?: string }
@@ -53,12 +55,15 @@ export function picture(name: string, o: ImgOpts): string {
   return `<img${o.cls ? ` class="${o.cls}"` : ""} src="${imgUrl(name, fallback)}" srcset="${srcset}" sizes="${o.sizes}" width="${info.w}" height="${info.h}" alt="${attr(o.alt)}"${loading} decoding="async"${o.extra ?? ""}>`;
 }
 
+/** Videos are cached for 30 days: a hash of the file in the URL makes browsers fetch a re-cut one at once. */
+const videoUrl = (p: string) => p + "?v=" + createHash("sha1").update(readFileSync(new URL("../static" + p, import.meta.url))).digest("hex").slice(0, 10);
+
 /** Image, plus the light video that replaces an old animated GIF (started by site.js). */
 function media(name: string, o: ImgOpts): string {
   const info = img(name);
   const still = picture(name, o);
   if (!info.video) return still;
-  return `${still}<video muted loop playsinline preload="none" data-src="${info.video}" aria-hidden="true" tabindex="-1"></video>`;
+  return `${still}<video muted loop playsinline preload="none" data-src="${videoUrl(info.video)}" aria-hidden="true" tabindex="-1"></video>`;
 }
 
 const ICONS: Record<string, { path: string }> = {
