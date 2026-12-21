@@ -1,6 +1,6 @@
 {
   "_readme": "Written once a day by tools/donate-stats/run.ts (see docs/donate/STATS.md). Per platform: its figures and when they were last verified. null = not verified, so the page leaves it out. Never put estimated numbers here.",
-  "updatedAt": "2026-12-20T09:37:55Z",
+  "updatedAt": "2026-12-21T10:59:01Z",
   "currency": "EUR",
   "platforms": {
     "paypal": {
@@ -15,16 +15,16 @@
     "googlePlay": {
       "name": "Google Play",
       "status": "ok",
-      "verifiedAt": "2026-12-20T09:37:55Z",
-      "players": 15451,
-      "purchases": 99
+      "verifiedAt": "2026-12-21T10:59:01Z",
+      "players": 15498,
+      "purchases": 100
     },
     "appStore": {
       "name": "App Store",
       "status": "ok",
-      "verifiedAt": "2026-12-20T09:37:55Z",
-      "players": 467,
-      "purchases": 123
+      "verifiedAt": "2026-12-21T10:59:01Z",
+      "players": 474,
+      "purchases": 125
     },
     "steam": {
       "name": "Steam",
