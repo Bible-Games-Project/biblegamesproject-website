@@ -121,6 +121,8 @@ and is not a programmer: reply in Spanish, short and plain.
   a "Recommended" badge, the names Visionary and Storyteller, "from your second month" on Steam keys.
   Card look (owner 2026-12-14, "too simple"): coloured head per level, amber → night brown, a decorative emblem
   (heart, star, key, gem, pillar, crown), gold edge on limited levels, every Join button amber. Texts unchanged.
+  Donate dialog, Monthly (owner 2026-12-21): the picked level's card (same head + perks, tierHead/tierPerks in donate.ts) sits on the right
+  on screens ≥861px (dialog widens to 900px); narrower, donate.js moves the perks right under the picked level (no head).
   Cards say "All the benefits of the previous levels, plus:" (no tier name: owner, it looked like only the one below) and list only their own perks (owner, 2026-12-04;
   listing every lower perk was tried and rejected). "Most popular" sits on Patron €10 for now (owner, 2026-12-04). The apostle-clothing
   perk was dropped (too small to read, owner 2026-12-04). Names go into all the games in development while the

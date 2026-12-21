@@ -50,6 +50,35 @@ function configTiers(): { amount: number; shortName: string; planId?: string }[]
   return win.BGP_DONATE_CONFIG?.monthlyTiers ?? [];
 }
 
+type TierTexts = DonateTexts["support"]["tiers"];
+// One small emblem per level (decoration only): heart, star, key (secret codes), gem, pillar, crown.
+const TIER_ICONS = [
+  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>',
+  '<path d="M4 4h16M5 7h14M7 7v11M12 7v11M17 7v11M5 18h14M4 21h16"/>',
+  '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
+];
+
+/** Coloured head of a level card (emblem, name, price, limited places): used on the page and in the dialog. */
+function tierHead(tt: TierTexts, i: number): string {
+  const it = tt.items[i];
+  return `<div class="tier-card__head">
+<svg class="tier-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${TIER_ICONS[i] ?? TIER_ICONS[0]}</svg>
+<p class="tier-card__name">${it.name}</p>
+<p class="tier-card__price"><strong>€${it.amount}</strong><span>${tt.perMonth}</span></p>
+${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
+</div>`;
+}
+
+/** The level's own perks (the first level also lists the shared ones; the others say "All the benefits of the previous levels, plus:"). */
+function tierPerks(tt: TierTexts, i: number): string {
+  const perks = i === 0 ? [...tt.all, ...tt.items[0].perks] : tt.items[i].perks;
+  return `${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
+<ul class="tier-card__perks">${perks.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+}
+
 function tierBlock(t: DonateTexts): string {
   const s = t.support, tt = s.tiers;
   const paid = configTiers();
@@ -58,30 +87,13 @@ function tierBlock(t: DonateTexts): string {
   // The rewards bot (functions/_lib/config.ts) must know the same levels, PayPal plans and limited places.
   const botMismatch = TIERS.length !== paid.length || TIERS.some((b, i) => b.name !== paid[i].shortName || b.amount !== paid[i].amount || b.planId !== paid[i].planId || b.places !== tt.items[i].places);
   if (botMismatch) throw new Error("donate: TIERS in functions/_lib/config.ts differ from monthlyTiers in config.js or the places in content/en/donate.ts");
-  const euro = (n: number) => `€${n}`;
-  // One small emblem per level (decoration only): heart, star, key (secret codes), gem, pillar, crown.
-  const ICONS = [
-    '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-    '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
-    '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16M15 4l-3 16"/>',
-    '<path d="M4 4h16M5 7h14M7 7v11M12 7v11M17 7v11M5 18h14M4 21h16"/>',
-    '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
-  ];
   const cards = tt.items.map((it, i) => {
-    const perks = i === 0 ? [...tt.all, ...it.perks] : it.perks;
     const pop = "popular" in it && it.popular;
     return `<li class="tier-card tier-card--${i + 1}${pop ? " is-popular" : ""}${it.places ? " tier-card--limited" : ""}">
 ${pop ? `<span class="tier-card__badge">${tt.popular}</span>` : ""}
-<div class="tier-card__head">
-<svg class="tier-card__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[i] ?? ICONS[0]}</svg>
-<p class="tier-card__name">${it.name}</p>
-<p class="tier-card__price"><strong>${euro(it.amount)}</strong><span>${tt.perMonth}</span></p>
-${it.places ? `<p class="tier-card__places">${tt.places.replace("{n}", String(it.places))}</p>` : ""}
-</div>
+${tierHead(tt, i)}
 <div class="tier-card__body">
-${i > 0 ? `<p class="tier-card__includes">${tt.includes}</p>` : ""}
-<ul class="tier-card__perks">${perks.map((p) => `<li>${p}</li>`).join("")}</ul>
+${tierPerks(tt, i)}
 <button type="button" class="btn btn--primary btn--give tier-card__join" data-donate data-mode="monthly" data-tier="${i}">${tt.join.replace("{tier}", it.name)}</button>
 </div>
 </li>`;
@@ -314,11 +326,25 @@ ${fq.items
 <div class="donate-sticky" data-sticky><a class="btn btn--primary btn--give" href="#support" data-donate>${t.sticky}${ARROW}</a></div>`;
 }
 
+/** Benefits of the level picked in the dialog (owner 2026-12-21): beside the list on wide screens, under the picked level on phones (donate.js moves it). */
+function dialogPerks(t: DonateTexts): string {
+  const tt = t.support.tiers;
+  return `<div class="donate__perks" data-tier-perks aria-live="polite">
+${tt.items.map((it, i) => `<div class="donate__perk tier-card tier-card--${i + 1}${it.places ? " tier-card--limited" : ""}" data-perks="${i}" hidden>
+${tierHead(tt, i)}
+<div class="tier-card__body">
+${tierPerks(tt, i)}
+</div>
+</div>`).join("\n")}
+</div>`;
+}
+
 export function donateDialog(t: DonateTexts): string {
   const d = t.dialog;
   return `<dialog class="donate" id="donate-dialog" aria-labelledby="donate-title">
 <button class="donate__close" type="button" data-close aria-label="${attr(d.close)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="donate__step" data-step="choose">
+<div class="donate__step donate__choose" data-step="choose">
+<div class="donate__main">
 <p class="eyebrow eyebrow--red">${d.eyebrow}</p>
 <h2 id="donate-title">${d.title}</h2>
 <div class="toggle" role="tablist" aria-label="${attr(d.typeLabel)}">
@@ -336,6 +362,8 @@ export function donateDialog(t: DonateTexts): string {
 <p class="donate__error" data-error role="alert" hidden></p>
 <button class="btn btn--primary btn--give btn--block" type="button" data-continue>${d.continue}${ARROW}</button>
 <p class="donate__fine donate__fine--center">${d.continueFine}</p>
+</div>
+${dialogPerks(t)}
 </div>
 <div class="donate__step" data-step="pay" hidden>
 <button class="donate__back" type="button" data-back><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>${d.back}</button>

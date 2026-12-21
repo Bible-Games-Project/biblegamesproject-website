@@ -115,7 +115,27 @@
     $$('.tier-option', tiersBox).forEach(function (b) {
       b.setAttribute('aria-checked', String(Number(b.dataset.tier) === state.tierIndex));
     });
+    syncPerks();
   }
+
+  /* Benefits of the picked level: beside the list on wide screens, right under the picked level otherwise. */
+  var perksBox = $('[data-tier-perks]');
+  var perksHome = perksBox && perksBox.parentNode;
+  var wide = window.matchMedia('(min-width: 861px)');
+  function syncPerks() {
+    dialog.classList.toggle('is-monthly', state.mode === 'monthly');
+    if (!perksBox) return;
+    $$('[data-perks]', perksBox).forEach(function (p) {
+      p.hidden = Number(p.dataset.perks) !== state.tierIndex;
+    });
+    if (wide.matches) {
+      if (perksBox.parentNode !== perksHome) perksHome.appendChild(perksBox);
+    } else {
+      var picked = $('.tier-option[aria-checked="true"]', tiersBox);
+      if (picked && picked.nextSibling !== perksBox) tiersBox.insertBefore(perksBox, picked.nextSibling);
+    }
+  }
+  if (wide.addEventListener) wide.addEventListener('change', syncPerks);
 
   /* Returns the amount to charge for a one-time donation, or null (with an error shown). */
   function readOnceAmount() {
