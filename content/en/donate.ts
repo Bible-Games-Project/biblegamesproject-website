@@ -154,7 +154,7 @@ export default {
       {
         title: "Bibledoo",
         description: "Interactive Christian Bible games designed for kids, families, and Sunday School learning.",
-        status: "",
+        status: "released",
         image: "bibledoo-cover",
         imageAlt: "Bibledoo cover: a family playing a Bible board game at home",
         href: "/bible-games-for-kids",
