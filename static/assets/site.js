@@ -131,9 +131,17 @@
         update();
       }
     };
-    // After the page has loaded, so the videos never compete with the first paint.
+    // A video at the top of the page starts as soon as its still image is shown (owner 2026-12-21: it took
+    // long to appear); the others wait for the page to load, so they never compete with the first paint.
+    var heroStill = document.querySelector('.page-hero__media video[data-src]') && document.querySelector('.page-hero__media img');
     if (document.readyState === 'complete') begin();
-    else window.addEventListener('load', begin, { once: true });
+    else if (heroStill && heroStill.complete) begin();
+    else if (heroStill) {
+      var once = false, go = function () { if (!once) { once = true; begin(); } };
+      heroStill.addEventListener('load', go, { once: true });
+      heroStill.addEventListener('error', go, { once: true });
+      window.addEventListener('load', go, { once: true });
+    } else window.addEventListener('load', begin, { once: true });
   }
 
   /* ---------- YouTube ---------- */
