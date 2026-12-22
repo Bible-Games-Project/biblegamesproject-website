@@ -85,8 +85,8 @@ and is not a programmer: reply in Spanish, short and plain.
   Owner 2026-12-09 ("too many sections", 19 phone screens): the all-games section and the FAQ "What is my donation used for?" were removed
   (`games.items` stays: it counts Games released); on phones `[data-swipe]` lists (levels, Right now, help, reviews) are one sideways row with dots (site.js).
   Colours: Donate/support buttons amber (`btn--give`), play orange, wishlist on cards deep brown (`btn--wish`).
-- /donate support heading (owner 2026-12-22): dark band over `games-mosaic-1920/960.webp`, a mosaic of the real game covers
-  (made with sharp from the covers in assets/img; remake it when a game is added). Cards stay on the light background.
+- /donate support section (owner 2026-12-22): the whole section (heading, level cards, one-time card) sits on a dark, seamlessly tiling
+  mosaic of the real game covers, `games-mosaic-1800/900.webp` (made with sharp from the covers in assets/img; remake it when a game is added).
 - Donations are not tax-deductible (two brothers, no company): the FAQ says so.
 - Patreon will be replaced by PayPal monthly plans (owner, 2026-12-02). Keep the Patreon links until
   `paypalClientId` (Live, set 2026-12-08, account biblegamesproject@gmail.com) and the plan IDs in

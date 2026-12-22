@@ -209,17 +209,13 @@ ${n.items.map((g) => gameCard(g, t, ctx, "(max-width: 600px) calc(100vw - 2.5rem
 </section>
 
 <section class="support" id="support" aria-labelledby="support-title">
-<!-- Owner 2026-12-22: a background behind the heading, a mosaic of the real covers of our games (games-mosaic-*.webp, made from the covers in assets/img). -->
-<div class="support__band">
+<!-- Owner 2026-12-22: the whole section sits on a dark mosaic of the real covers of our games (games-mosaic-*.webp, made from the covers in assets/img). -->
 <div class="container">
 <div class="section-head reveal">
 <p class="eyebrow eyebrow--red">${s.eyebrow}</p>
 <h2 id="support-title">${s.h2}</h2>
 <p class="section-lead">${s.lead}</p>
 </div>
-</div>
-</div>
-<div class="container">
 ${tierBlock(t)}
 <div class="plans plans--single">
 <article class="plan reveal">
