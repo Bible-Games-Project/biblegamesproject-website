@@ -540,14 +540,15 @@
 
 /* ---------- Support our mission ---------- */
 
-/* The whole section sits on a dark mosaic of our games' covers (owner 2026-12-22). The mosaic tiles seamlessly. */
+/* The whole section sits on a dark mosaic of our games' covers (owner 2026-12-22). Every row is shuffled differently, so
+   no pattern repeats (owner asked); the image is tall enough for the whole section. */
 .support {
   --shade: linear-gradient(180deg, rgba(28,17,11,.9) 0%, rgba(61,21,9,.84) 30%, rgba(61,21,9,.84) 70%, rgba(28,17,11,.92) 100%);
   padding: clamp(5rem, 11vw, 8.5rem) 0;
-  background: var(--shade), url("/assets/img/games-mosaic-1800.webp") center top / 1350px auto repeat, var(--crimson-night);
+  background: var(--shade), url("/assets/img/games-mosaic.webp") center top / 1350px auto repeat, var(--crimson-night);
 }
 @media (max-width: 700px) {
-  .support { background: var(--shade), url("/assets/img/games-mosaic-900.webp") center top / 675px auto repeat, var(--crimson-night); }
+  .support { background-size: auto, 1000px auto, auto; }
 }
 .support .eyebrow--red, .support .membership__head .plan__kicker { color: var(--amber); }
 .support .section-head h2, .support .membership__head h3 { color: var(--white); text-shadow: 0 2px 24px rgba(0,0,0,.45); }
