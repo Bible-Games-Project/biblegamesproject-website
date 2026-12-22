@@ -541,8 +541,28 @@
 /* ---------- Support our mission ---------- */
 
 .support {
-  padding: clamp(5rem, 11vw, 8.5rem) 0;
+  padding: 0 0 clamp(5rem, 11vw, 8.5rem);
   background: var(--sand);
+}
+/* Heading on a dark band over a mosaic of our games' covers (owner 2026-12-22) */
+.support__band {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(5rem, 10vw, 7.5rem) 0 clamp(4.5rem, 9vw, 6.5rem);
+  margin-bottom: clamp(3.5rem, 7vw, 5rem);
+  background: var(--crimson-night) url("/assets/img/games-mosaic-1920.webp") center / cover no-repeat;
+}
+.support__band::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 75% at 50% 50%, rgba(28,17,11,.55) 0%, rgba(28,17,11,0) 100%),
+    linear-gradient(180deg, rgba(61,21,9,.86) 0%, rgba(61,21,9,.78) 50%, rgba(28,17,11,.92) 100%);
+}
+.support__band .section-head { margin-bottom: 0; }
+.support__band .eyebrow--red { color: var(--amber); }
+.support__band .section-head h2 { color: var(--white); text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.support__band .section-lead { color: rgba(255,255,255,.86); }
+@media (max-width: 960px) {
+  .support__band { background-image: url("/assets/img/games-mosaic-960.webp"); }
 }
 
 .plans {
