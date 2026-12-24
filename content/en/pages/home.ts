@@ -7,9 +7,12 @@ const home: Page = {
   title: "Christian Games & Bible Games | Bible Games Project",
   description: "Interactive Bible-based video games for kids, families, churches, and youth groups, made by Christian indie developers to bring the Bible to life through gameplay.",
   breadcrumb: "Christian Games | Church Games",
+  // Link previews keep the True Christ picture (it has its own 1200×630 version).
+  ogImage: "home-true-christ-landscape",
   hero: {
-    img: "home-true-christ-landscape",
-    alt: "Jesus walking along a sunny path among trees in the video game True Christ",
+    // Owner 2026-12-24: his reel of our games and of Pau and Joan at work (was the True Christ clip, still on /shop).
+    img: "home-reel",
+    alt: "Scenes from our Bible video games, and Pau Sabé and Joan Sabé at work",
     lines: [
       { tag: "h1", html: "Christian Games" },
       { tag: "h1", html: "| Church Games |" },

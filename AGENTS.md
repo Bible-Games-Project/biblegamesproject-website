@@ -79,7 +79,7 @@ and is not a programmer: reply in Spanish, short and plain.
   only True Christ and The Lost Sheep have real footage).
 - `true-christ-poster` (donate "Right now") is a square crop of the owner's own image
   (True-Christ-Stone-Logo.png, 2026-12-02); it is not in `image-sources.json`.
-- /donate order: hero (photo of Pau and Joan, owner 2026-12-04; also `og.jpg`), counters (moved under the hero by the owner 2026-12-09), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
+- /donate order: hero (Pau and Joan at work, render, owner 2026-12-24; also `og.jpg`), counters (moved under the hero by the owner 2026-12-09), Right now (3 games in development: True Christ, Eden to Heaven, Exodus
   Survivors), support (levels, moved up by the owner 2026-12-08 so they are not far down), Wall of Honour,
   players' reviews, mission (real photo), why (counters are hidden until `static/data/stats.json` has a number), other ways to help, FAQ, mobile sticky Donate button.
   Owner 2026-12-09 ("too many sections", 19 phone screens): the all-games section and the FAQ "What is my donation used for?" were removed
@@ -163,7 +163,7 @@ and is not a programmer: reply in Spanish, short and plain.
   Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two
   paragraphs on its dark left side, the figures below in the same dark block; no heading added). Same photo as /donate for now; when the owner sends a second photo, use one on each page.
   Owner 2026-12-24: the home intro shows his YouTube video PRUG_C4V65Q ("Two brothers making games for Christ", his own thumbnail
-  `two-brothers-video`) on the right instead of the photo (he says the photo of Pau and Joan is AI-made); it plays in place (youtube-nocookie). /donate hero still has the photo.
+  `two-brothers-video`) on the right instead of the photo (he says the photo of Pau and Joan is AI-made); it plays in place (youtube-nocookie). /donate hero: `pau-and-joan-office` (owner 2026-12-24, his render of the two at work in the style of our games, also `og.jpg`); the AI photo is only left in the /donate mission section.
 - Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
   downloaded from the Amazon pages (Adam and Eve is a landscape Kindle cover, framed 4:5 on a blurred copy of itself). No prices
   shown (they change by country). Adam and Eve is Kindle only; the two Gospi Kids books are paperbacks.
@@ -182,5 +182,6 @@ and is not a programmer: reply in Spanish, short and plain.
   looping hero videos plus backdrop blur over them. Inside an iframe, videos, the showcase slideshow and all CSS animations
   (`.is-idle`) run only while the pointer is over it or it has focus (site.js `inUse`); visitors on the real site see no change.
   Owner still saw lag after that (2026-12-10): it may be bgp-admin itself (very long chat), not the site. Header and outline buttons have no backdrop-filter any more.
-- Home/shop True Christ hero video (owner 2026-12-15): starts on the running clip at normal speed (half-speed slow motion was tried, owner 2026-12-21: "se ve a cámara lenta", rejected; the source has only ~0.6 s of it), crf 29 (~1.1 MB); then the rest, and the climbing clip last, fading into the running as in the original, so the loop is seamless (owner 2026-12-15). Original = git b232930^. Stills = its first frame. Video URLs carry ?v=<hash> (render.ts) because /assets/video is cached 30 days. A hero video starts as soon as its still image has loaded, not after the whole page (site.js).
+- Home hero (owner 2026-12-24): his reel `home-reel` (our games + Pau and Joan at work, 14 s, crf 31, no sound); link previews keep `home-true-christ-landscape` (ogImage).
+- Shop (was also home until 2026-12-24) True Christ hero video (owner 2026-12-15): starts on the running clip at normal speed (half-speed slow motion was tried, owner 2026-12-21: "se ve a cámara lenta", rejected; the source has only ~0.6 s of it), crf 29 (~1.1 MB); then the rest, and the climbing clip last, fading into the running as in the original, so the loop is seamless (owner 2026-12-15). Original = git b232930^. Stills = its first frame. Video URLs carry ?v=<hash> (render.ts) because /assets/video is cached 30 days. A hero video starts as soon as its still image has loaded, not after the whole page (site.js).
 - Eden to Heaven Steam page (owner yes 2026-12-10): `STEAM.edenToHeaven` (app 5646620); wishlist buttons on home and Sunday school (were "Coming soon") and "Wishlist on Steam" in /donate Right now.

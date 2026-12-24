@@ -489,5 +489,14 @@
    640,
    1280
   ]
+ },
+ "home-reel": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   960,
+   1280
+  ],
+  "video": "/assets/video/home-reel.mp4"
  }
 }

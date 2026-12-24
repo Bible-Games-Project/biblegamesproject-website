@@ -20,8 +20,8 @@
   position: absolute;
   inset: 0 0 0 30%;
   z-index: -2;
-  /* Real photo of Pau and Joan (owner, 2026-12-04): on the right, the text sits on the dark left side. */
-  background: url("/assets/img/pau-and-joan-sabe-1280.webp") 40% 30% / cover no-repeat;
+  /* Pau and Joan at work, in the style of our games (owner 2026-12-24, replaced the AI-made photo): on the right, the text on the dark left side. */
+  background: url("/assets/img/pau-and-joan-office-1280.webp") 4% 50% / cover no-repeat;
   transform-origin: 60% 40%;
   animation: slow-zoom 28s var(--ease) both;
 }
@@ -991,7 +991,7 @@ html.dialog-open { overflow: hidden; }
 
 @media (max-width: 600px) {
   .hero { --band: 97vw; }
-  .hero__bg { background-image: url("/assets/img/pau-and-joan-sabe-640.webp"); background-size: 175% auto; }
+  .hero__bg { background-image: url("/assets/img/pau-and-joan-office-640.webp"); background-size: 175% auto; }
   .hero__grid { padding: 3.5rem 0 3rem; }
   .page-donate main .btn { width: 100%; justify-content: center; padding: 1.1rem 1.5rem; }
   .game-grid { grid-template-columns: 1fr; gap: 1.1rem; }
