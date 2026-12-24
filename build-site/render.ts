@@ -135,7 +135,7 @@ export function block(b: Block, ctx: Ctx, narrow: boolean): string {
         .map((g) => `<li class="reveal"><figure>${picture(g.img, { alt: g.alt, sizes: "(max-width: 960px) calc(50vw - 2rem), 265px", ctx })}<figcaption>${g.caption}</figcaption></figure></li>`)
         .join("")}</ul>`;
     case "video":
-      return `<div class="yt reveal"><a href="https://www.youtube.com/watch?v=${b.youtube}" target="_blank" rel="noopener" data-yt="${b.youtube}" data-title="${attr(b.title)}" aria-label="${attr(ctx.ui.playVideo + ": " + b.title)}"><img src="https://i.ytimg.com/vi/${b.youtube}/hqdefault.jpg" width="480" height="360" alt="${attr(b.title)}" loading="lazy" decoding="async"><span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>`;
+      return `<div class="yt reveal"><a href="https://www.youtube.com/watch?v=${b.youtube}" target="_blank" rel="noopener" data-yt="${b.youtube}" data-title="${attr(b.title)}" aria-label="${attr(ctx.ui.playVideo + ": " + b.title)}">${b.img ? picture(b.img, { alt: b.title, sizes: "(max-width: 960px) 92vw, 680px", ctx }) : `<img src="https://i.ytimg.com/vi/${b.youtube}/hqdefault.jpg" width="480" height="360" alt="${attr(b.title)}" loading="lazy" decoding="async">`}<span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a></div>`;
     case "reviews":
       return reviewsList();
     case "stats": {
@@ -180,13 +180,16 @@ function section(s: Section, ctx: Ctx): string {
 /** Home intro like the /donate hero (owner, 2026-12-09): the photo across the whole width, the text on its dark
  *  left side, and the figures (the "stats" block and what follows it) right below on the same dark background. */
 function introSection(s: Section, ctx: Ctx): string {
-  if (!s.bg) throw new Error("Section tone intro needs bg");
   const split = s.blocks.findIndex((b) => b.type === "stats");
   const top = split < 0 ? s.blocks : s.blocks.slice(0, split);
   const below = split < 0 ? [] : s.blocks.slice(split);
-  const photo = picture(s.bg, { alt: s.bgAlt ?? "", sizes: "100vw", cls: "intro__bg", ctx });
-  const text = top.map((b) => block(b, ctx, true)).join("\n");
+  const video = top.find((b) => b.type === "video");
+  const text = top.filter((b) => b !== video).map((b) => block(b, ctx, true)).join("\n");
   const figures = below.length ? `<div class="container intro__figures">${below.map((b) => block(b, ctx, false)).join("\n")}</div>` : "";
+  // With a video (owner 2026-12-24: our video instead of the photo): text on the left, the video on the right.
+  if (video) return `<section class="section section--intro section--intro-video"${s.id ? ` id="${s.id}"` : ""}><div class="container intro__split"><div class="intro__content flow">${text}</div><div class="intro__video">${block(video, ctx, false)}</div></div>${figures}</section>`;
+  if (!s.bg) throw new Error("Section tone intro needs bg or a video block");
+  const photo = picture(s.bg, { alt: s.bgAlt ?? "", sizes: "100vw", cls: "intro__bg", ctx });
   return `<section class="section section--intro"${s.id ? ` id="${s.id}"` : ""}><div class="intro__photo">${photo}<div class="intro__shade"></div><div class="container intro__grid"><div class="intro__content flow">${text}</div></div></div>${figures}</section>`;
 }
 

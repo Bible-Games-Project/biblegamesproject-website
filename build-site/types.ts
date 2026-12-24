@@ -15,7 +15,8 @@ export type Block =
   | { type: "showcase"; items: { img: string; alt: string; href?: string }[] }
   | { type: "cards"; items: Card[]; columns?: 2 | 3 | 4 }
   | { type: "gallery"; items: { img: string; alt: string; caption: string }[] }
-  | { type: "video"; youtube: string; title: string }
+  /** img: our own thumbnail (content/images.json) instead of YouTube's. */
+  | { type: "video"; youtube: string; title: string; img?: string }
   /** Player reviews from content/en/reviews.ts. */
   | { type: "reviews" }
   /** The 3 community figures of /donate (filled in by site.js from data/stats.json; hidden until there is a figure). */

@@ -566,6 +566,15 @@ a.card__media:focus-visible { outline: 3px solid var(--amber); outline-offset: -
 .section--intro .home-stats li { padding: clamp(2rem, 4vw, 3rem) .5rem; }
 .section--intro .home-stats__value { font-size: clamp(2.6rem, 6.4vw, 5.2rem); }
 .section--intro .home-stats__label { margin-top: .8rem; letter-spacing: .2em; }
+/* With our video instead of the photo (owner 2026-12-24): text left, video right; on tablets and phones the video on top. */
+.intro__split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(4.5rem, 8vw, 6.5rem) 0 clamp(3.5rem, 6vw, 5rem); }
+.section--intro-video .yt { box-shadow: 0 30px 70px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(245,165,36,.25); }
+.section--intro-video .yt img { opacity: 1; }
+@media (max-width: 960px) {
+  .intro__split { grid-template-columns: 1fr; padding: 3rem 0 2.5rem; }
+  .intro__video { order: -1; }
+  .section--intro-video .intro__content { margin: 0 auto; text-align: center; }
+}
 @media (max-width: 960px) {
   /* Tablets and phones, like /donate: the photo is a band at the top, the text sits below it, centred. */
   .section--intro { --band: 67vw; }

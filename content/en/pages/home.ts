@@ -27,9 +27,9 @@ const home: Page = {
     {
       id: "community",
       tone: "intro",
-      bg: "pau-and-joan-sabe",
-      bgAlt: "Pau Sabé and Joan Sabé working on True Christ at their computers",
+      // Owner 2026-12-24: our video (his own thumbnail) instead of the photo of Pau and Joan; it plays here, from YouTube.
       blocks: [
+        { type: "video", youtube: "BPIzmcPDI6A", title: "Two brothers making games for Christ", img: "two-brothers-video" },
         { type: "p", html: "We are Pau Sabé and Joan Sabé, <strong>Christian indie developers </strong>creating interactive Bible-based video games that bring the Bible to life through gameplay.", lead: true },
         { type: "p", html: "<strong>Our mission is to help players explore Scripture</strong> through engaging Christian games designed for learning, reflection, and entertainment.", lead: true },
         { type: "stats" },
