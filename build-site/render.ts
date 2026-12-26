@@ -59,7 +59,7 @@ export function picture(name: string, o: ImgOpts): string {
 const videoUrl = (p: string) => p + "?v=" + createHash("sha1").update(readFileSync(new URL("../static" + p, import.meta.url))).digest("hex").slice(0, 10);
 
 /** Image, plus the light video that replaces an old animated GIF (started by site.js). */
-function media(name: string, o: ImgOpts): string {
+export function media(name: string, o: ImgOpts): string {
   const info = img(name);
   const still = picture(name, o);
   if (!info.video) return still;

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { PAYPAL_CAMPAIGN } from "../content/site";
-import { attr, picture, reviewsList, type Ctx } from "./render";
+import { attr, media, picture, reviewsList, type Ctx } from "./render";
 import REVIEWS from "../content/en/reviews";
 import { TIERS } from "../functions/_lib/config";
 
@@ -247,8 +247,8 @@ ${reviewsList()}
 
 <section class="mission" aria-labelledby="mission-title">
 <div class="container mission__grid">
-<figure class="mission__art mission__art--photo reveal">
-${picture(m.image, { alt: m.imageAlt, sizes: "(max-width: 960px) calc(100vw - 2.5rem), 560px", ctx })}
+<figure class="mission__art mission__art--photo media reveal">
+${media(m.image, { alt: m.imageAlt, sizes: "(max-width: 960px) calc(100vw - 2.5rem), 560px", ctx })}
 </figure>
 <div class="mission__text reveal">
 <p class="eyebrow">${m.eyebrow}</p>

@@ -498,5 +498,14 @@
    1280
   ],
   "video": "/assets/video/home-reel.mp4"
+ },
+ "brothers-at-work": {
+  "w": 800,
+  "h": 450,
+  "widths": [
+   640,
+   800
+  ],
+  "video": "/assets/video/brothers-at-work.mp4"
  }
 }

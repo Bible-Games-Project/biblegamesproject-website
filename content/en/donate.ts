@@ -189,8 +189,8 @@ export default {
   },
 
   mission: {
-    image: "pau-and-joan-sabe",
-    imageAlt: "Pau Sabé and Joan Sabé working on True Christ at their computers",
+    image: "brothers-at-work",
+    imageAlt: "Pau Sabé and Joan Sabé at work in their office, in the style of our games",
     eyebrow: "Who we are",
     h2: "Two Brothers, One Mission",
     paragraphs: [

@@ -1037,7 +1037,8 @@ a.game__link--page:hover svg { transform: translateX(3px); }
 .game--compact .game__links { padding-top: .8rem; }
 .game--compact .game__link { font-size: .85rem; }
 
-.mission__art--photo img { aspect-ratio: 16 / 11; object-position: 50% 40%; }
+/* Our animation of Pau and Joan at work (owner 2026-12-26, was an AI photo): whole 16:9 picture, never cropped. */
+.mission__art--photo img, .mission__art--photo.mission__art img { aspect-ratio: 16 / 9; object-position: 50% 50%; }
 
 .help { padding: clamp(5rem, 11vw, 8.5rem) 0; background: var(--paper); }
 .help-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }

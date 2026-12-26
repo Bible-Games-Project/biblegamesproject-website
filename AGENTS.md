@@ -163,7 +163,7 @@ and is not a programmer: reply in Spanish, short and plain.
   Owner 2026-12-09: the home intro is built like the /donate hero + "Our community" (section tone `intro`: photo on the right, the two
   paragraphs on its dark left side, the figures below in the same dark block; no heading added). Same photo as /donate for now; when the owner sends a second photo, use one on each page.
   Owner 2026-12-24: the home intro shows his YouTube video PRUG_C4V65Q ("Two brothers making games for Christ", his own thumbnail
-  `two-brothers-video`) on the right instead of the photo (he says the photo of Pau and Joan is AI-made); it plays in place (youtube-nocookie). /donate hero: `pau-and-joan-office` (owner 2026-12-24, his render of the two at work in the style of our games, also `og.jpg`); the AI photo is only left in the /donate mission section.
+  `two-brothers-video`) on the right instead of the photo (he says the photo of Pau and Joan is AI-made); it plays in place (youtube-nocookie). /donate hero: `pau-and-joan-office` (owner 2026-12-24, his render of the two at work in the style of our games, also `og.jpg`); /donate mission section ("Two Brothers, One Mission"): the owner animation `brothers-at-work` (his GIF of the two in the office, 2026-12-26, as a light video); the AI photo `pau-and-joan-sabe` is not shown any more.
 - Shop "Books" section (owner asked 2026-12-09): Joan's 3 books, links in `BOOKS` (content/site.ts, amazon.com/dp/ASIN), covers
   downloaded from the Amazon pages (Adam and Eve is a landscape Kindle cover, framed 4:5 on a blurred copy of itself). No prices
   shown (they change by country). Adam and Eve is Kindle only; the two Gospi Kids books are paperbacks.
