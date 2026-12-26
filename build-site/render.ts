@@ -1,6 +1,6 @@
 // Turns the page data in content/<language>/ into HTML. One layout for every page.
 import type { Action, Block, Card, Hero, Page, Section } from "./types";
-import { EMAIL, GAMES, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
+import { EMAIL, GAMES, PLAY_LINKS, SITE_NAME, SITE_URL, SOCIAL } from "../content/site";
 import imagesJson from "../content/images.json";
 import REVIEWS from "../content/en/reviews";
 import DONATE from "../content/en/donate";
@@ -75,7 +75,9 @@ function button(a: Action, extraCls = ""): string {
   const give = a.href === "/donate" && style === "primary" ? " btn--give" : "";
   const cls = `btn btn--${style}${give}${extraCls ? " " + extraCls : ""}`;
   if (!a.href || style === "soon") return `<span class="${cls}">${a.text}</span>`;
-  return `<a class="${cls}" ${linkAttrs(a.href)}>${a.text}</a>`;
+  const play = /^play now$/i.test(a.text) ? PLAY_LINKS[a.href] : undefined;
+  const stores = play ? (["pc", "android", "ios"] as const).filter((k) => play[k]).map((k) => ` data-play-${k}="${attr(play[k]!)}"`).join("") : "";
+  return `<a class="${cls}" ${linkAttrs(a.href)}${stores}>${a.text}</a>`;
 }
 
 /* ---------- blocks ---------- */

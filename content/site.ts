@@ -41,6 +41,16 @@ export const STORE = {
   bibledooOnline: "https://bgp-bible-games-for-kids.pages.dev/",
 };
 
+/** Where "Play now" takes a visitor (owner 2026-12-26: one step less): Android → Google Play, iPhone/iPad → App Store,
+ *  a computer → Steam. With no link for the device, the button keeps going to the game's page on this site, which
+ *  is also what the HTML says (Google sees the same links as before; site.js swaps them only on a real click). */
+export const PLAY_LINKS: Record<string, { pc?: string; android?: string; ios?: string }> = {
+  "/didactic-jesus": { pc: STEAM.didacticJesus, android: STORE.didacticJesusAndroid, ios: STORE.didacticJesusIos },
+  "/the-lost-sheep": { pc: STEAM.theLostSheep, android: STORE.theLostSheepAndroid, ios: STORE.theLostSheepIos },
+  "/bible-unlocked": { android: STORE.bibleUnlockedAndroid, ios: STORE.bibleUnlockedIos },
+  "/bible-trivia-run": { android: STORE.bibleTriviaRunAndroid, ios: STORE.bibleTriviaRunIos },
+};
+
 /** Facts for the VideoGame structured data of each game page (only what the site states). */
 export const GAMES: Record<string, { name: string; platforms: string[]; links: string[]; image: string }> = {
   didacticJesus: {

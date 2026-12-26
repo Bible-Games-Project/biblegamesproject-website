@@ -144,6 +144,24 @@
     } else window.addEventListener('load', begin, { once: true });
   }
 
+  /* ---------- Play now: straight to the store of the visitor's device (owner 2026-12-26) ----------
+     The link itself goes to the game's page; with a store link for this device, a click goes there instead. */
+
+  var ua = navigator.userAgent || '';
+  var device = /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? 'ios'
+    : /Mobi/i.test(ua) ? '' : 'pc';
+  document.querySelectorAll('a[data-play-android], a[data-play-ios], a[data-play-pc]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var url = device && link.getAttribute('data-play-' + device);
+      if (!url || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
+      e.preventDefault();
+      // Phones: same tab, so the store app opens. Computers: a new tab, like every other store link on the site.
+      if (device === 'pc') { var w = window.open(url, '_blank'); if (w) w.opener = null; else location.href = url; }
+      else location.href = url;
+    });
+  });
+
   /* ---------- YouTube ---------- */
 
   document.querySelectorAll('.yt a[data-yt]').forEach(function (link) {
